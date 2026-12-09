@@ -1,0 +1,32 @@
+# bureauofobservation.com
+
+The website of the Bureau of Observation, served by GitHub Pages from this user-site repository under the custom domain in
+`CNAME`. Project sites of the same account appear under the same domain: `Amxile/katachi` is the KATACHI specimen page at
+`/katachi/` (the address inside every KATACHI QR code; it must keep working).
+
+## Pages
+
+- `index.html`: the front page (masthead, the bureau, the station, records, the seal, sign-off strip). A KATACHI specimen link
+  (format 1, `#1…`) that reaches the root is sent on to `/katachi/` with its fragment.
+- `rinko/index.html`: RINKŌ SCOPE, the introduction page behind the QR code at the station. RINKŌ itself opens after the exhibition.
+
+## Rules (from the bureau's identity decisions, `Amxile/bureau-of-observation`)
+
+- Pages speak inside the bureau's world; real names appear only in the legal line at the foot (W-1).
+- No city, country or local time zone; the address is EARTH · SOL · 51R; times are UTC date-time groups (W-2).
+- Latin text in S-1 (the house lettering, V1), Chinese in Cubic 11. No system faces. Citations use spaces, not slashes.
+
+## Build
+
+`python3 tools/build_fonts.py` (needs `fonttools`, `skia-pathops`, `brotli`) writes `fonts/s1-v1.woff2` from
+`tools/s1_master_5x7.txt` and subsets `tools/Cubic_11.ttf` to the characters the pages use, into `fonts/cubic11-site.woff2`.
+Run it again after changing any Chinese text. The site has no other build step.
+
+## Assets
+
+`assets/seal.svg` (bureau seal, line mark), `assets/patch.png` (station patch, sand, rendered from the SVG at 160 px),
+`assets/coord.svg` (station coordinate glyph, recoloured for the dark page): from `Amxile/bureau-of-observation/marks/`.
+
+## Licences
+
+Site text, marks and S-1: (C) 2026 Jeffrey Lee, all rights reserved. Cubic 11: see `licenses/Cubic-11-OFL.txt`.

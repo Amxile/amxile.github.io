@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="45 45 510 510" width="600" height="600">
+<title>C2 concept 1 - RN ladder window, rising, runs to frame ring</title>
+<desc>Window onto the infinite Reissner-Nordstrom ladder, 8 straight strokes. Bottom: our exterior universe pair and the bifurcation of r+ (cut by the ring). Centre-low: black-hole region II. Upper centre: the throat between the two r=0 singularities (vertical). Top: white-hole region II prime opening toward the next universes. Diagonals are horizons r+ and r- (45 deg); the ladder is cut by the seal ring, implying it continues to further universes above and below. Lines end at r=246.5 so they meet the compose frame ring (R30); deliberate deviation from the r=220 rule.</desc>
+
+<g fill="none" stroke="#ece7da" stroke-width="13" stroke-linecap="square" stroke-linejoin="miter">
+<circle cx="300" cy="300" r="249.06"/><!-- = compose frame ring R30; coincides after compose -->
+<path d="M217.66,532.34 L400.00,350.00 L400.00,150.00 L303.53,53.53"/>
+<path d="M296.47,53.53 L200.00,150.00 L200.00,350.00 L382.34,532.34"/>
+<path d="M102.50,447.50 L447.50,102.50"/>
+<path d="M152.50,102.50 L497.50,447.50"/>
+</g>
+</svg>
