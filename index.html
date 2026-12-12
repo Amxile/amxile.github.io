@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BUREAU OF OBSERVATION</title>
 <meta name="theme-color" content="#0b0b0a">
-<meta name="description" content="The instruments of the Bureau of Observation have not been issued. Leave a receiving address.">
+<meta name="description" content="The instruments of the Bureau of Observation have not been released. Leave a receiving address.">
 <link rel="icon" href="/assets/seal.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/s1-v1.woff2" as="font" type="font/woff2" crossorigin>
 <script>
@@ -160,10 +160,10 @@ footer .more { margin-top: 18px; }
   <div class="log" id="log"></div>
 
   <div class="notice">
-    <p class="h">THE INSTRUMENTS HAVE NOT BEEN ISSUED.</p>
-    <p class="zh">儀器尚未發放。</p>
-    <p class="sub">LEAVE A RECEIVING ADDRESS. WHEN THE INSTRUMENTS ARE ISSUED, THE BUREAU WILL TRANSMIT ONCE.</p>
-    <p class="sub zh">留下你的信箱。儀器發放的那一天，觀測局會寄一封信給你，只寄這一封。</p>
+    <p class="h">THE INSTRUMENTS HAVE NOT BEEN RELEASED.</p>
+    <p class="zh">儀器尚未公開。</p>
+    <p class="sub">LEAVE A RECEIVING ADDRESS. WHEN THERE IS NEWS OF THE INSTRUMENTS, THE BUREAU WILL WRITE.</p>
+    <p class="sub zh">留下您的信箱。儀器公開或有新消息時，觀測局會寫信通知您。</p>
   </div>
 
   <h2><span>IN CUSTODY</span><span class="zh">保管中的儀器</span></h2>
@@ -184,27 +184,27 @@ footer .more { margin-top: 18px; }
     <div class="name"><span class="redact w10">WITHHELD</span></div>
     <div class="cls"><span class="redact w6">WITHHELD</span></div>
     <div class="st">IN CALIBRATION</div>
-    <div class="denied" id="denied">NOT DECLASSIFIED · <span class="zh">還不能公開</span></div>
+    <div class="denied" id="denied">NOT DECLASSIFIED · <span class="zh">尚未解密</span></div>
   </div>
 
   <div class="form" id="form">
     <div class="stamp">INGESTED</div>
     <form id="f" novalidate>
-      <div class="lbl">RECEIVING ADDRESS <span class="zh">你的信箱</span></div>
+      <div class="lbl">RECEIVING ADDRESS <span class="zh">您的信箱</span></div>
       <div class="hp" aria-hidden="true"><label>LEAVE EMPTY <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
       <div class="field"><span>&gt;</span><input type="email" id="email" placeholder="name@example.com" autocomplete="email" inputmode="email" required></div>
       <div class="err" id="err"></div>
       <button type="submit">REGISTER<span class="zh">登記</span></button>
-      <div class="terms">ACCESS: NOREPLY · ONCE. THE ADDRESS IS KEPT FOR THIS TRANSMISSION ONLY.
-        <span class="zh">我們只會寄這一封，不會再寄其他信；你的信箱也只用在這一封。</span></div>
-      <div class="privacy">THE ADDRESS IS NOT SHARED. TO REMOVE IT, WRITE TO TOMISAKE@ICLOUD.COM.<span class="zh">信箱不會提供給任何人。想刪除登記，請寫信到 tomisake@icloud.com。</span></div>
+      <div class="terms">ACCESS: NOREPLY. THE ADDRESS IS USED ONLY FOR NEWS OF THE INSTRUMENTS.
+        <span class="zh">只在有新消息時寫信給您，不寄廣告；您的信箱也只用在這裡。</span></div>
+      <div class="privacy">THE ADDRESS IS NOT SHARED. TO REMOVE IT, WRITE TO TOMISAKE@ICLOUD.COM.<span class="zh">您的信箱不會提供給任何人。想刪除登記，請寫信到 tomisake@icloud.com。</span></div>
     </form>
     <div class="tx" id="tx">TRANSMITTING TO STATION RES 51R<canvas id="msg"></canvas><div class="cap" id="cap"></div></div>
     <div class="receipt" id="rc"><canvas id="msg2"></canvas>
       <div class="row"><span>INGEST</span><b id="rc-t"></b></div>
       <div class="row"><span>RECORD</span><b id="rc-n"></b></div>
       <div class="row"><span>FIXITY</span><b id="rc-h"></b></div>
-      <div class="row"><span>ACCESS</span><b>NOREPLY · ONCE</b></div>
+      <div class="row"><span>ACCESS</span><b>NOREPLY</b></div>
       <div class="big">RECEIVED. WHEN THERE IS NEWS, YOU WILL HEAR IT FIRST.</div>
       <div class="big zh">收到了。有任何新消息，會第一時間通知您。</div>
       <div class="terms" id="rc-again" style="display:none">THIS ADDRESS WAS ALREADY RECEIVED. <span class="zh">這個信箱之前已經登記過了。</span></div>
@@ -297,7 +297,7 @@ footer .more { margin-top: 18px; }
     for (var i = 0; i < 1679; i++) if (AB[i] === '1') c.fillRect((i % AW) * P, Math.floor(i / AW) * P, P, P);
   }
 
-  // Mock registration: nothing leaves the page.
+  // Registration: the address is posted to the station (Cloudflare Worker + D1).
   function h32(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   var f = document.getElementById('f'), em = document.getElementById('email'), err = document.getElementById('err');
   f.addEventListener('submit', function (e) {
