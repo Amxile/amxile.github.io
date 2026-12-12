@@ -122,8 +122,43 @@ footer .more { margin-top: 18px; }
   text-align: center; padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); letter-spacing: .1em; }
 .sample .zh { font-size: 12px; }
 
+
+/* v7: hero first, instruments with previews, what registering gives */
+.hero { text-align: left; margin-top: 28px; }
+.kick { font-size: 11px; letter-spacing: .2em; color: var(--sig); margin: 0 0 14px; }
+h1 { font-weight: normal; font-size: clamp(22px, 6vw, 34px); line-height: 1.45; letter-spacing: .08em; margin: 0; }
+.h1zh { font-size: clamp(22px, 6vw, 32px); line-height: 1.5; margin: 6px 0 12px; }
+.lede { color: var(--dim); font-size: 13px; line-height: 1.9; margin: 0 0 6px; }
+.lede.zh { font-size: 16px; color: #bdb6a6; margin-bottom: 0; }
+.hero .form { margin-top: 18px; padding-top: 16px; }
+.down, .again { display: inline-block; margin-top: 22px; font-size: 11px; letter-spacing: .18em; color: var(--dim); text-decoration: none; border-bottom: 1px solid var(--faint); }
+.down .zh, .again .zh { margin-left: 10px; font-size: 13px; }
+.grid { display: grid; gap: 18px; }
+.card { border-top: 1px solid var(--rule); padding: 18px 0 8px; position: relative; }
+.card .pv { display: block; width: 100%; aspect-ratio: 16 / 9; background: #050505; border: 1px solid var(--rule); margin-bottom: 14px; }
+.card .cit { font-size: 11px; color: var(--dim); letter-spacing: .12em; }
+.card .name { font-size: 17px; letter-spacing: .1em; }
+.card .cls { font-size: 16px; color: var(--dim); }
+.card p { margin: 10px 0 0; font-size: 12px; color: var(--dim); line-height: 1.9; }
+.card p.zh { font-size: 15px; color: #bdb6a6; margin-top: 2px; }
+.card .st { position: absolute; right: 0; top: 18px; margin: 10px; font-size: 10px; letter-spacing: .18em; border: 1px solid var(--faint); color: var(--dim); background: rgba(5,5,5,.8); padding: 0 8px; line-height: 22px; }
+.card.x .st { color: var(--sig); border-color: #6a6250; }
+.card .denied { grid-column: auto; }
+.get { list-style: none; padding: 0; margin: 0; counter-reset: g; }
+.get li { border-top: 1px solid var(--rule); padding: 14px 0 14px 44px; position: relative; display: flex; flex-direction: column; }
+.get li::before { counter-increment: g; content: '0' counter(g); position: absolute; left: 0; top: 14px; font-size: 11px; color: var(--sig); letter-spacing: .1em; }
+.get b { font-weight: normal; font-size: 14px; letter-spacing: .14em; }
+.get span { font-size: 12px; color: var(--dim); line-height: 1.9; }
+.get span.zh { font-size: 15px; color: #bdb6a6; }
+.seal { width: 76px; height: 76px; margin: 28px auto 10px; }
+.mast .l2, .mast .l3 { line-height: 1.8; }
+.ticks { margin-bottom: 18px; }
+.log { margin: 0; min-height: 0; }
+@media (min-width: 760px) { .seal { width: 96px; height: 96px; margin-top: 36px; } }
+@media (min-width: 1000px) { .wrap { max-width: 1040px; } .hero { max-width: 680px; margin-left: auto; margin-right: auto; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } .get { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0 28px; } }
 @media (prefers-reduced-motion: reduce) { .bar .rec::before, .log .cur::after { animation: none; } }
-@media (min-width: 760px) { .wrap { max-width: 680px; } .seal { width: 200px; height: 200px; margin-top: 96px; } .mast .l1 { font-size: 26px; } }
+@media (min-width: 760px) { .wrap { max-width: 680px; } .mast .l1 { font-size: 22px; } }
 @media (max-width: 380px) { .wrap { padding-left: 18px; padding-right: 18px; } .item { grid-template-columns: 1fr; } .item .st { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 6px; } .form { padding: 18px 14px 16px; } button { letter-spacing: .16em; } }
 </style>
 </head>
@@ -157,59 +192,81 @@ footer .more { margin-top: 18px; }
     <div class="l3">QUOD RESONAT AUDIMUS</div>
   </div>
 
-  <div class="log" id="log"></div>
+  <section class="hero">
+    <p class="kick">3 INSTRUMENTS · RELEASE NOT YET AUTHORIZED</p>
+    <h1>THE INSTRUMENTS OF THE BUREAU ARE NOT YET RELEASED.</h1>
+    <p class="h1zh zh">觀測局的儀器，尚未公開。</p>
+    <p class="lede">THREE INSTRUMENTS THAT RUN IN A BROWSER. LEAVE AN ADDRESS AND BE AMONG THE FIRST TO USE THEM.</p>
+    <p class="lede zh">三台在瀏覽器裡運作的觀測儀器。留下信箱，公開時您會是第一批使用的人。</p>
 
-  <div class="notice">
-    <p class="h">THE INSTRUMENTS HAVE NOT BEEN RELEASED.</p>
-    <p class="zh">儀器尚未公開。</p>
-    <p class="sub">LEAVE A RECEIVING ADDRESS. WHEN THERE IS NEWS OF THE INSTRUMENTS, THE BUREAU WILL WRITE.</p>
-    <p class="sub zh">留下您的信箱。儀器公開或有新消息時，觀測局會寫信通知您。</p>
-  </div>
-
-  <h2><span>IN CUSTODY</span><span class="zh">保管中的儀器</span></h2>
-  <div class="item">
-    <div class="cit">BORA RES 51R INST 1897</div>
-    <div class="name">RINKŌ SCOPE</div>
-    <div class="cls zh">燐光観測鏡</div>
-    <div class="st">SEALED</div>
-  </div>
-  <div class="item">
-    <div class="cit">BORA RES 51R INST 1964</div>
-    <div class="name">KATACHI OSCILLATOR</div>
-    <div class="cls zh">形状発振器（試作）</div>
-    <div class="st">SEALED</div>
-  </div>
-  <div class="item x" id="x">
-    <div class="cit">BORA RES 51R INST <span class="redact w4">0000</span></div>
-    <div class="name"><span class="redact w10">WITHHELD</span></div>
-    <div class="cls"><span class="redact w6">WITHHELD</span></div>
-    <div class="st">IN CALIBRATION</div>
-    <div class="denied" id="denied">NOT DECLASSIFIED · <span class="zh">尚未解密</span></div>
-  </div>
-
-  <div class="form" id="form">
-    <div class="stamp">INGESTED</div>
-    <form id="f" novalidate>
-      <div class="lbl">RECEIVING ADDRESS <span class="zh">您的信箱</span></div>
-      <div class="hp" aria-hidden="true"><label>LEAVE EMPTY <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
+    <div class="form" id="form">
+      <div class="stamp">INGESTED</div>
+      <form id="f" novalidate>
+        <div class="lbl">RECEIVING ADDRESS <span class="zh">您的信箱</span></div>
+        <div class="hp" aria-hidden="true"><label>LEAVE EMPTY <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
       <div class="field"><span>&gt;</span><input type="email" id="email" placeholder="name@example.com" autocomplete="email" inputmode="email" required></div>
-      <div class="err" id="err"></div>
-      <button type="submit">REGISTER<span class="zh">登記</span></button>
-      <div class="terms">ACCESS: NOREPLY. THE ADDRESS IS USED ONLY FOR NEWS OF THE INSTRUMENTS.
-        <span class="zh">只在有新消息時寫信給您，不寄廣告；您的信箱也只用在這裡。</span></div>
+        <div class="err" id="err"></div>
+        <button type="submit">EARLY ACCESS<span class="zh">搶先使用</span></button>
+        <div class="terms">ACCESS: NOREPLY. THE ADDRESS IS USED ONLY FOR NEWS OF THE INSTRUMENTS.
+          <span class="zh">只在有新消息時寫信給您，不寄廣告；您的信箱也只用在這裡。</span></div>
       <div class="privacy">THE ADDRESS IS NOT SHARED. TO REMOVE IT, WRITE TO TOMISAKE@ICLOUD.COM.<span class="zh">您的信箱不會提供給任何人。想刪除登記，請寫信到 tomisake@icloud.com。</span></div>
-    </form>
-    <div class="tx" id="tx">TRANSMITTING TO STATION RES 51R<canvas id="msg"></canvas><div class="cap" id="cap"></div></div>
-    <div class="receipt" id="rc"><canvas id="msg2"></canvas>
-      <div class="row"><span>INGEST</span><b id="rc-t"></b></div>
-      <div class="row"><span>RECORD</span><b id="rc-n"></b></div>
-      <div class="row"><span>FIXITY</span><b id="rc-h"></b></div>
-      <div class="row"><span>ACCESS</span><b>NOREPLY</b></div>
-      <div class="big">RECEIVED. WHEN THERE IS NEWS, YOU WILL HEAR IT FIRST.</div>
-      <div class="big zh">收到了。有任何新消息，會第一時間通知您。</div>
+      </form>
+      <div class="tx" id="tx">TRANSMITTING TO STATION RES 51R<canvas id="msg"></canvas><div class="cap" id="cap"></div></div>
+      <div class="receipt" id="rc"><canvas id="msg2"></canvas>
+        <div class="row"><span>INGEST</span><b id="rc-t"></b></div>
+        <div class="row"><span>RECORD</span><b id="rc-n"></b></div>
+        <div class="row"><span>FIXITY</span><b id="rc-h"></b></div>
+        <div class="row"><span>ACCESS</span><b>NOREPLY</b></div>
+        <div class="big">RECEIVED. WHEN THERE IS NEWS, YOU WILL HEAR IT FIRST.</div>
+        <div class="big zh">收到了。有任何新消息，會第一時間通知您。</div>
       <div class="terms" id="rc-again" style="display:none">THIS ADDRESS WAS ALREADY RECEIVED. <span class="zh">這個信箱之前已經登記過了。</span></div>
+      </div>
     </div>
+    <a class="down" href="#custody">WHAT IS IN CUSTODY ↓<span class="zh">保管中的儀器</span></a>
+  </section>
+
+  <h2 id="custody"><span>IN CUSTODY</span><span class="zh">保管中的儀器</span></h2>
+  <div class="grid">
+    <article class="card">
+      <canvas class="pv" data-k="rinko"></canvas>
+      <div class="cit">BORA RES 51R INST 1897</div>
+      <div class="name">RINKŌ SCOPE</div>
+      <div class="cls zh">燐光観測鏡</div>
+      <p>WHAT YOU HEAR IS WHAT YOU SEE: SOUND DRAWN AS LIGHT ON A CATHODE-RAY TUBE.</p>
+      <p class="zh">聽到的，就是看到的。一台把聲音畫成光的映像管示波器。</p>
+      <div class="st">SEALED</div>
+    </article>
+    <article class="card">
+      <canvas class="pv" data-k="katachi"></canvas>
+      <div class="cit">BORA RES 51R INST 1964</div>
+      <div class="name">KATACHI OSCILLATOR</div>
+      <div class="cls zh">形状発振器（試作）</div>
+      <p>THE SOUND OF A SHAPE: THE LENS READS A SHAPE, AND THE SHAPE BECOMES SOUND.</p>
+      <p class="zh">形狀的聲音。鏡頭讀取形狀，形狀變成聲音。</p>
+      <div class="st">SEALED</div>
+    </article>
+    <article class="card x" id="x">
+      <canvas class="pv" data-k="x"></canvas>
+      <div class="cit">BORA RES 51R INST <span class="redact w4">0000</span></div>
+      <div class="name"><span class="redact w10">WITHHELD</span></div>
+      <div class="cls"><span class="redact w6">WITHHELD</span></div>
+      <p>A PICTURE GOES IN. WHAT COMES OUT IS <span class="redact w6">WITHHELD</span>.</p>
+      <p class="zh">畫面輸入之後，輸出的是 <span class="redact w4">0000</span>。</p>
+      <div class="st">IN CALIBRATION</div>
+      <div class="denied" id="denied">NOT DECLASSIFIED · <span class="zh">尚未解密</span></div>
+    </article>
   </div>
+
+  <h2><span>ON REGISTERING</span><span class="zh">登記之後</span></h2>
+  <ol class="get">
+    <li><b>FIRST ACCESS</b><span>WHEN AN INSTRUMENT IS RELEASED, YOU RECEIVE ITS ADDRESS FIRST.</span><span class="zh">儀器公開當天，您會第一時間收到使用連結。</span></li>
+    <li><b>RECORDS</b><span>NOW AND THEN, A RECORD FROM THE STATION: HOW THE INSTRUMENTS ARE MADE.</span><span class="zh">偶爾寄出量測站的紀錄：儀器是怎麼做出來的。</span></li>
+    <li><b>NO NOISE</b><span>NO ADVERTISING. TO BE REMOVED, WRITE AND THE ADDRESS IS ERASED.</span><span class="zh">不寄廣告。想退出，寫信告訴我們，信箱就會刪除。</span></li>
+  </ol>
+  <a class="again" href="#form">REGISTER ↑<span class="zh">回到登記</span></a>
+
+  <h2><span>STATION LOG</span><span class="zh">量測站紀錄</span></h2>
+  <div class="log" id="log"></div>
 
   <footer>
     <div class="strip">
