@@ -2,123 +2,341 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BUREAU OF OBSERVATION</title>
-<meta name="description" content="The Bureau of Observation observes the world and publishes what it observes as sound, image, instruments and text.">
+<meta name="theme-color" content="#0b0b0a">
+<meta name="description" content="The instruments of the Bureau of Observation have not been issued. Leave a receiving address.">
+<link rel="icon" href="/assets/seal.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/s1-v1.woff2" as="font" type="font/woff2" crossorigin>
 <script>
-// A KATACHI specimen link (format 1) that reached the root is sent on to its page, fragment kept.
-// Links of KATACHI builds before 0.9.0-dev.14 were made for amxile.github.io/katachi/.
+// Kept from the live homepage: a KATACHI specimen link that reached the root goes on to /katachi/.
 if (/^#1/.test(location.hash)) location.replace('/katachi/' + location.hash);
 </script>
-<link rel="preload" href="/fonts/s1-v1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="icon" href="/assets/seal.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: 'S1'; src: url('/fonts/s1-v1.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'Cubic11'; src: url('/fonts/cubic11-site.woff2') format('woff2'); font-display: block; }
+:root { --ink: #0b0b0a; --paper: #ece7da; --dim: #8d887d; --faint: #4a4740; --rule: #2a2925; --sig: #d8c9a0; }
+* { box-sizing: border-box; }
+html { background: var(--ink); color: var(--paper); }
+body { margin: 0; font-family: 'S1', 'Cubic11', monospace; font-size: 14px; line-height: 2; letter-spacing: .05em;
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; min-height: 100vh; overflow-x: hidden; }
+.zh { font-family: 'Cubic11', monospace; letter-spacing: .02em; }
+#sand { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.veil { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 38%, rgba(11,11,10,.15) 0%, rgba(11,11,10,.78) 62%, rgba(11,11,10,.96) 100%); }
+.wrap { position: relative; z-index: 2; max-width: 620px; margin: 0 auto; padding: max(22px, env(safe-area-inset-top)) 24px 84px; }
+
+/* top bar */
+.bar { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); letter-spacing: .12em; }
+.bar .rec::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--sig); border-radius: 50%;
+  margin-right: 8px; vertical-align: 1px; animation: blink 2.4s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* seal */
+.seal { display: block; width: 168px; height: 168px; margin: 64px auto 18px; overflow: visible; }
+.seal .lines { stroke: var(--paper); opacity: .92; }
+.ticks { display: flex; justify-content: center; gap: 3px; height: 10px; margin: 0 auto 30px; }
+.ticks i { width: 1.5px; background: var(--faint); }
+.ticks i.one { height: 10px; } .ticks i.zero { height: 4px; align-self: flex-end; }
+
+/* masthead */
+.mast { text-align: center; }
+.mast .l1 { font-size: clamp(17px, 5.4vw, 21px); letter-spacing: .12em; line-height: 1.7; }
+.mast .l2, .mast .l3 { font-size: 12px; color: var(--dim); letter-spacing: .2em; line-height: 2.1; }
+
+/* boot log */
+.log { margin: 52px 0 8px; font-size: 12px; color: var(--dim); min-height: 8em; }
+.log div { opacity: 0; transition: opacity .2s; white-space: nowrap; overflow: hidden; }
+.log div.on { opacity: 1; }
+.log b { font-weight: normal; color: var(--paper); }
+.log .cur::after { content: '_'; animation: blink 1s steps(1) infinite; }
+
+/* notice */
+.notice { margin: 40px 0 0; padding: 30px 0 4px; border-top: 1px solid var(--rule); }
+.notice .h { font-size: 18px; line-height: 1.8; letter-spacing: .08em; }
+.notice .zh { font-size: 20px; line-height: 1.8; margin: 12px 0 0; }
+.notice p { margin: 0 0 4px; }
+.notice .sub { color: var(--dim); font-size: 13px; margin-top: 18px; }
+.notice .sub.zh { font-size: 15px; margin-top: 4px; }
+
+/* custody list */
+h2 { font-weight: normal; font-size: 11px; letter-spacing: .2em; color: var(--dim); margin: 52px 0 14px; display: flex; justify-content: space-between; }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 16px 0; border-top: 1px solid var(--rule); }
+.item .cit { font-size: 11px; color: var(--dim); letter-spacing: .12em; }
+.item .name { font-size: 16px; letter-spacing: .1em; }
+.item .cls { font-size: 16px; color: var(--dim); }
+.item .st { grid-row: 1 / span 3; grid-column: 2; align-self: center; font-size: 10px; letter-spacing: .18em;
+  border: 1px solid var(--faint); color: var(--dim); padding: 0 8px; line-height: 22px; white-space: nowrap; }
+.redact { display: inline-block; background: var(--paper); color: transparent; user-select: none; line-height: 1; height: .9em;
+  vertical-align: -.05em; cursor: pointer; }
+.redact.w4 { width: 3.2em; } .redact.w10 { width: 9.5em; } .redact.w6 { width: 5.5em; }
+.item.x .st { color: var(--sig); border-color: #6a6250; }
+.denied { font-size: 11px; color: var(--sig); letter-spacing: .14em; height: 0; overflow: hidden; transition: height .25s; grid-column: 1 / -1; }
+.denied.show { height: 22px; }
+
+/* form */
+.form { margin-top: 52px; border: 1px solid var(--rule); padding: 22px 20px 20px; position: relative; background: rgba(11,11,10,.6); }
+.form .lbl { font-size: 11px; color: var(--dim); letter-spacing: .2em; }
+.form .lbl .zh { font-size: 13px; margin-left: 6px; }
+.field { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--dim); margin: 14px 0 18px; padding-bottom: 6px; }
+.field span { color: var(--dim); }
+input[type=email] { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--paper);
+  font: 16px/1.6 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: .04em; padding: 4px 0; caret-color: var(--sig); }
+input::placeholder { color: var(--faint); }
+button { appearance: none; width: 100%; background: transparent; color: var(--paper); border: 1px solid var(--paper);
+  font: inherit; letter-spacing: .24em; padding: 12px 0; cursor: pointer; }
+button:active, button:hover { background: var(--paper); color: var(--ink); }
+button .zh { margin-left: 10px; letter-spacing: .1em; }
+.terms { font-size: 11px; color: var(--dim); margin-top: 14px; line-height: 1.9; letter-spacing: .1em; }
+.terms .zh { font-size: 13px; display: block; letter-spacing: .02em; }
+.err { color: var(--sig); font-size: 11px; letter-spacing: .14em; min-height: 1.5em; margin-top: -10px; margin-bottom: 6px; }
+
+/* transmission + receipt */
+.tx { display: none; font-size: 12px; color: var(--dim); }
+.tx .bits { font-size: 11px; color: var(--sig); word-break: break-all; letter-spacing: .3em; line-height: 1.7; margin: 10px 0; }
+.receipt { display: none; font-size: 12px; padding-top: 34px; }
+.receipt .row { display: flex; justify-content: space-between; border-bottom: 1px dotted var(--faint); padding: 5px 0; color: var(--dim); }
+.receipt .row b { font-weight: normal; color: var(--paper); }
+.receipt .big { font-size: 17px; letter-spacing: .12em; margin: 18px 0 2px; }
+.receipt .big.zh { font-size: 19px; margin-top: 2px; }
+.stamp { position: absolute; right: 16px; top: 14px; border: 1.5px solid var(--sig); color: var(--sig); font-size: 10px;
+  letter-spacing: .2em; padding: 2px 8px; transform: rotate(-6deg); opacity: 0; transition: opacity .4s; }
+.form.done .stamp { opacity: .9; }
+
+/* footer */
+footer { margin-top: 72px; border-top: 1px solid var(--rule); padding-top: 26px; font-size: 11px; color: var(--dim); letter-spacing: .14em; line-height: 2; }
+footer .strip { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; justify-content: space-between; }
+footer .lock { display: flex; gap: 10px; align-items: center; color: var(--paper); line-height: 1.6; }
+footer .lock svg { width: 30px; height: 30px; }
+footer .coord { width: 12px; height: 12px; vertical-align: -1px; margin-right: 6px; }
+footer .legal { margin-top: 26px; font-size: 10px; color: var(--faint); }
+footer a { color: var(--dim); text-decoration: none; border-bottom: 1px solid var(--faint); }
+
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.privacy { font-size: 11px; color: var(--faint); margin-top: 10px; line-height: 1.9; letter-spacing: .08em; }
+.privacy .zh { font-size: 12px; display: block; color: var(--dim); }
+footer .more { margin-top: 18px; }
+.sample { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: #2a2618; color: var(--sig); font-size: 11px;
+  text-align: center; padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); letter-spacing: .1em; }
+.sample .zh { font-size: 12px; }
+
+@media (prefers-reduced-motion: reduce) { .bar .rec::before, .log .cur::after { animation: none; } }
+@media (min-width: 760px) { .wrap { max-width: 680px; } .seal { width: 200px; height: 200px; margin-top: 96px; } .mast .l1 { font-size: 26px; } }
+@media (max-width: 380px) { .wrap { padding-left: 18px; padding-right: 18px; } .item { grid-template-columns: 1fr; } .item .st { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 6px; } .form { padding: 18px 14px 16px; } button { letter-spacing: .16em; } }
+</style>
 </head>
 <body>
-<div class="wrap">
+<canvas id="sand"></canvas>
+<div class="veil"></div>
 
-<header class="mast">
-  <img src="/assets/seal.svg" alt="">
-  <div>
+<div class="wrap">
+  <div class="bar"><span class="rec">RECEIVING</span><span id="dtg">&nbsp;</span></div>
+
+  <svg class="seal" viewBox="45 45 510 510" aria-label="SEAL OF THE BUREAU OF OBSERVATION">
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff6dc" stop-opacity="1"/><stop offset=".35" stop-color="#d8c9a0" stop-opacity=".55"/><stop offset="1" stop-color="#d8c9a0" stop-opacity="0"/></radialGradient>
+      <clipPath id="win"><circle cx="300" cy="300" r="243"/></clipPath>
+    </defs>
+    <g class="lines" fill="none" stroke-width="13" stroke-linecap="square" stroke-linejoin="miter">
+      <circle cx="300" cy="300" r="249.06"/>
+      <path d="M217.66,532.34 L400.00,350.00 L400.00,150.00 L303.53,53.53"/>
+      <path d="M296.47,53.53 L200.00,150.00 L200.00,350.00 L382.34,532.34"/>
+      <path d="M102.50,447.50 L447.50,102.50"/>
+      <path d="M152.50,102.50 L497.50,447.50"/>
+    </g>
+    <g clip-path="url(#win)"><line id="trail" x1="300" y1="560" x2="300" y2="560" stroke="#d8c9a0" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+    <circle id="trav" cx="300" cy="560" r="26" fill="url(#glow)"/></g>
+  </svg>
+  <div class="ticks" id="ticks" title="1420405752 HZ"></div>
+
+  <div class="mast">
     <div class="l1">BUREAU OF OBSERVATION</div>
     <div class="l2">RESONANCE STATION</div>
     <div class="l3">QUOD RESONAT AUDIMUS</div>
-    <div class="dtg" id="dtg">&nbsp;</div>
   </div>
-</header>
 
-<section>
-  <h2>THE BUREAU</h2>
-  <div>
-    <p class="big">THE BUREAU OF OBSERVATION OBSERVES THE WORLD AND PUBLISHES WHAT IT OBSERVES AS SOUND, IMAGE, INSTRUMENTS AND TEXT.</p>
-    <p class="big">OBSERVE. RECORD. OBSERVE AGAIN.</p>
-    <div class="zh">
-      <p>觀測局觀測世界，並以聲音、影像、儀器與文字發表觀測結果。</p>
-      <p>觀測，記錄，再觀測。</p>
+  <div class="log" id="log"></div>
+
+  <div class="notice">
+    <p class="h">THE INSTRUMENTS HAVE NOT BEEN ISSUED.</p>
+    <p class="zh">儀器尚未發放。</p>
+    <p class="sub">LEAVE A RECEIVING ADDRESS. WHEN THE INSTRUMENTS ARE ISSUED, THE BUREAU WILL TRANSMIT ONCE.</p>
+    <p class="sub zh">留下你的信箱。儀器發放的那一天，觀測局會寄一封信給你，只寄這一封。</p>
+  </div>
+
+  <h2><span>IN CUSTODY</span><span class="zh">保管中的儀器</span></h2>
+  <div class="item">
+    <div class="cit">BORA RES 51R INST 1897</div>
+    <div class="name">RINKŌ SCOPE</div>
+    <div class="cls zh">燐光観測鏡</div>
+    <div class="st">SEALED</div>
+  </div>
+  <div class="item">
+    <div class="cit">BORA RES 51R INST 1964</div>
+    <div class="name">KATACHI OSCILLATOR</div>
+    <div class="cls zh">形状発振器（試作）</div>
+    <div class="st">SEALED</div>
+  </div>
+  <div class="item x" id="x">
+    <div class="cit">BORA RES 51R INST <span class="redact w4">0000</span></div>
+    <div class="name"><span class="redact w10">WITHHELD</span></div>
+    <div class="cls"><span class="redact w6">WITHHELD</span></div>
+    <div class="st">IN CALIBRATION</div>
+    <div class="denied" id="denied">NOT DECLASSIFIED · <span class="zh">還不能公開</span></div>
+  </div>
+
+  <div class="form" id="form">
+    <div class="stamp">INGESTED</div>
+    <form id="f" novalidate>
+      <div class="lbl">RECEIVING ADDRESS <span class="zh">你的信箱</span></div>
+      <div class="hp" aria-hidden="true"><label>LEAVE EMPTY <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
+      <div class="field"><span>&gt;</span><input type="email" id="email" placeholder="name@example.com" autocomplete="email" inputmode="email" required></div>
+      <div class="err" id="err"></div>
+      <button type="submit">REGISTER<span class="zh">登記</span></button>
+      <div class="terms">ACCESS: NOREPLY · ONCE. THE ADDRESS IS KEPT FOR THIS TRANSMISSION ONLY.
+        <span class="zh">我們只會寄這一封，不會再寄其他信；你的信箱也只用在這一封。</span></div>
+      <div class="privacy">THE ADDRESS IS NOT SHARED. TO REMOVE IT, WRITE TO TOMISAKE@ICLOUD.COM.<span class="zh">信箱不會提供給任何人。想刪除登記，請寫信到 tomisake@icloud.com。</span></div>
+    </form>
+    <div class="tx" id="tx">TRANSMITTING TO STATION RES 51R<div class="bits" id="bits"></div></div>
+    <div class="receipt" id="rc">
+      <div class="row"><span>INGEST</span><b id="rc-t"></b></div>
+      <div class="row"><span>RECORD</span><b id="rc-n"></b></div>
+      <div class="row"><span>FIXITY</span><b id="rc-h"></b></div>
+      <div class="row"><span>ACCESS</span><b>NOREPLY · ONCE</b></div>
+      <div class="big">RECEIVED. CONTINUE OBSERVING.</div>
+      <div class="big zh">收到了。請繼續觀測。</div>
+      <div class="terms" id="rc-again" style="display:none">THIS ADDRESS WAS ALREADY RECEIVED. <span class="zh">這個信箱之前已經登記過了。</span></div>
     </div>
   </div>
-</section>
 
-<section>
-  <h2>THIS STATION</h2>
-  <div>
-    <p class="big">RESONANCE STATION · RES 51R</p>
-    <p>THE RESONANCE STATION IS THE RECEIVING END. THE SIGNAL OF A SOUND IS TRANSLATED HERE INTO LIGHT; THE LIGHT REFLECTED BY AN OBJECT IS TRANSLATED INTO SOUND.</p>
-    <p>QUOD RESONAT AUDIMUS.</p>
-    <div class="zh">
-      <p>共鳴量測站 · RES 51R</p>
-      <p>共鳴量測站是收訊的這一端。在這裡，聲音的訊號被轉譯成光；物體反射的光被轉譯成聲音。</p>
+  <footer>
+    <div class="strip">
+      <div class="lock"><svg viewBox="45 45 510 510"><g fill="none" stroke="#ece7da" stroke-width="18"><circle cx="300" cy="300" r="249"/><path d="M217.66,532.34 L400,350 L400,150 L303.53,53.53M296.47,53.53 L200,150 L200,350 L382.34,532.34M102.5,447.5 L447.5,102.5M152.5,102.5 L497.5,447.5"/></g></svg><div>BUREAU OF<br>OBSERVATION</div></div>
+      <div><svg class="coord" viewBox="38.94 10.94 9.12 9.12"><g stroke="#8d887d" stroke-width="0.4" stroke-linecap="square"><line x1="43.5" y1="15.5" x2="47.3" y2="15.5"/><line x1="43.5" y1="15.5" x2="45.51" y2="18.72"/><line x1="43.5" y1="15.5" x2="45.48" y2="12.97"/><line x1="43.5" y1="15.5" x2="46.02" y2="16.27"/><line x1="43.5" y1="15.5" x2="41.36" y2="15.73"/><line x1="43.5" y1="15.5" x2="43.33" y2="17.46"/><line x1="43.5" y1="15.5" x2="43.30" y2="13.91"/><line x1="43.5" y1="15.5" x2="42.40" y2="14.73"/><line x1="43.5" y1="15.5" x2="44.78" y2="15.13"/><line x1="43.5" y1="15.5" x2="44.00" y2="14.27"/><line x1="43.5" y1="15.5" x2="42.24" y2="15.91"/><line x1="43.5" y1="15.5" x2="42.66" y2="16.53"/></g></svg>EARTH · SOL · 51R</div>
+      <div>BORA RES 51R</div>
     </div>
-  </div>
-</section>
-
-<section>
-  <h2>RECORDS</h2>
-  <div>
-    <div class="rec">
-      <div>
-        <div class="cit">BORA RES 51R INST 1897</div>
-        <div class="name">RINKŌ SCOPE</div>
-        <div class="cls">燐光観測鏡</div>
-        <div class="st">OPENS AFTER THE EXHIBITION. USE CHROME ON A COMPUTER.<div class="zh">展後開放。請用電腦的 Chrome 開啟。</div></div>
-      </div>
-      <a class="go" href="/rinko/">→ READ</a>
-    </div>
-    <div class="rec">
-      <div>
-        <div class="cit">BORA RES 51R OBS 1897</div>
-        <div class="name">OBSERVATION: UNIDENTIFIED</div>
-        <div class="st">OBSERVED WITH RINKŌ SCOPE · 34' 28"<div class="zh">以 RINKŌ SCOPE 觀測 · 34' 28"</div></div>
-      </div>
-      <a class="go" href="/rinko/#observation">→ READ</a>
-    </div>
-    <div class="rec">
-      <div>
-        <div class="cit">BORA RES 51R REEL 00</div>
-        <div class="name">REEL 00</div>
-        <div class="cls">新任者導入映像</div>
-      </div>
-    </div>
-    <div class="rec">
-      <div>
-        <div class="cit">BORA RES 51R INST 1964</div>
-        <div class="name">KATACHI OSCILLATOR</div>
-        <div class="cls">形状発振器（試作）</div>
-        <div class="st">SPECIMENS ARE ISSUED BY THE INSTRUMENT.<div class="zh">標本由儀器發出。</div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>THE SEAL</h2>
-  <div>
-    <details>
-      <summary>→ READ</summary>
-      <p>THE SEAL OF THE BUREAU OF OBSERVATION IS THE SPACETIME DIAGRAM OF A CHARGED BLACK HOLE. TIME RUNS UPWARD: FROM OUR UNIVERSE, A PATH CROSSES THE OUTER HORIZON INTO THE BLACK HOLE, CROSSES THE INNER HORIZON, PASSES BETWEEN THE TWO SINGULARITIES, AND LEAVES THROUGH A WHITE HOLE INTO ANOTHER UNIVERSE. EVERY DIAGONAL IS A RAY OF LIGHT; THE CIRCLE IS ONLY A WINDOW, AND THE LADDER CONTINUES BEYOND IT IN BOTH DIRECTIONS. THE DIAGRAM IS AN EXACT SOLUTION OF EINSTEIN'S FIELD EQUATIONS, YET THE INTERIOR OF A REAL BLACK HOLE ALMOST CERTAINLY FORBIDS THE CROSSING. THE BUREAU KEEPS IT AS A MAP, NOT A PROMISE.</p>
-      <div class="zh"><p>觀測局的局印是一張帶電黑洞的時空圖。時間由下往上：一條路徑從我們的宇宙越過外視界，進入黑洞內部，再越過內視界，從兩道奇異線之間穿過，最後經由白洞進入另一個宇宙。圖中每一條斜線都是光；圓框只是取景，這座階梯在框外上下無限延伸。這是愛因斯坦場方程式的精確解，但真實黑洞的內部幾乎可以確定不允許這樣的穿越；觀測局把它當作地圖，而不是承諾。</p></div>
-    </details>
-  </div>
-</section>
-
-<footer>
-  <div class="strip">
-    <div class="lock"><img src="/assets/seal.svg" alt=""><div>BUREAU OF<br>OBSERVATION</div></div>
-    <div class="lock"><img src="/assets/patch.png" alt=""><div>RESONANCE<br>STATION</div></div>
-    <div class="addr">QUOD RESONAT AUDIMUS<br><img src="/assets/coord.svg" alt="">EARTH · SOL · 51R</div>
-    <div class="cite">BORA RES 51R</div>
-  </div>
-  <div class="legal">(C) 2026 JEFFREY LEE. PUBLISHED BY SUSAKU COMPANY LIMITED.</div>
-</footer>
-
+    <div class="more"><a href="/records/">RECORDS →</a></div>
+    <div class="legal">(C) 2026 JEFFREY LEE. PUBLISHED BY SUSAKU COMPANY LIMITED.</div>
+  </footer>
 </div>
+
+
 <script>
-// Date-time group, UTC only (DDHHMMZ MON YY).
 (function () {
-  var M = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'], el = document.getElementById('dtg');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var M = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
   function p(n) { return (n < 10 ? '0' : '') + n; }
-  function tick() { var d = new Date(); el.textContent = p(d.getUTCDate()) + p(d.getUTCHours()) + p(d.getUTCMinutes()) + 'Z ' + M[d.getUTCMonth()] + ' ' + String(d.getUTCFullYear()).slice(2); }
-  tick(); setInterval(tick, 1000);
+  function dtg(d) { return p(d.getUTCDate()) + p(d.getUTCHours()) + p(d.getUTCMinutes()) + 'Z ' + M[d.getUTCMonth()] + ' ' + String(d.getUTCFullYear()).slice(2); }
+  var dEl = document.getElementById('dtg');
+  function tick() { dEl.textContent = dtg(new Date()); } tick(); setInterval(tick, 1000);
+
+  // 31 ticks: 1420405752 Hz (hydrogen line) in binary, as on the seal's lower ring.
+  var tk = document.getElementById('ticks');
+  (1420405752).toString(2).split('').forEach(function (b) { var i = document.createElement('i'); i.className = b === '1' ? 'one' : 'zero'; tk.appendChild(i); });
+
+  // A light travels up the seal: our universe, the black hole, between the singularities, the white hole.
+  var trav = document.getElementById('trav'), trail = document.getElementById('trail'), T0 = performance.now(), PER = 9000;
+  function seal(t) {
+    var u = ((t - T0) % PER) / PER, y, a;
+    if (u < .8) { var s = u / .8; s = s * s * (3 - 2 * s); y = 560 - s * 530; a = Math.min(1, u * 8, (0.8 - u) * 10); }
+    else { y = 30; a = 0; }
+    trav.setAttribute('cy', y); trav.setAttribute('opacity', a);
+    trail.setAttribute('y1', Math.min(560, y + 160)); trail.setAttribute('y2', y); trail.setAttribute('opacity', a * .35);
+    if (!reduce) requestAnimationFrame(seal);
+  }
+  if (reduce) { trav.setAttribute('opacity', 0); trail.setAttribute('opacity', 0); } else requestAnimationFrame(seal);
+
+  // Boot log.
+  var lines = [
+    'SIGNAL ACQUIRED · <b>1420.405752 MHZ</b>',
+    'STATION <b>RES 51R</b> · EARTH · SOL',
+    'INSTRUMENTS IN CUSTODY · <b>3</b>',
+    'RELEASE · <b>NOT YET AUTHORIZED</b>',
+    'AWAITING RECEIVING ADDRESS'
+  ];
+  var log = document.getElementById('log');
+  lines.forEach(function (h, i) {
+    var d = document.createElement('div'); d.innerHTML = '&gt; ' + h; log.appendChild(d);
+    setTimeout(function () {
+      if (i) log.children[i - 1].classList.remove('cur');
+      d.classList.add('on'); if (i === lines.length - 1) d.classList.add('cur');
+    }, reduce ? 0 : 900 + i * 650);
+  });
+
+  // The withheld instrument: a tap is refused.
+  var x = document.getElementById('x'), den = document.getElementById('denied'), dt;
+  x.addEventListener('click', function () { den.classList.add('show'); clearTimeout(dt); dt = setTimeout(function () { den.classList.remove('show'); }, 2400); });
+
+  // Mock registration: nothing leaves the page.
+  function h32(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  var f = document.getElementById('f'), em = document.getElementById('email'), err = document.getElementById('err');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = em.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.innerHTML = 'ADDRESS NOT RECOGNISED · <span class="zh">這個信箱格式不對</span>'; return; }
+    err.textContent = '';
+    if (document.getElementById('hp').value) return;
+    f.style.display = 'none';
+    var tx = document.getElementById('tx'), bEl = document.getElementById('bits'); tx.style.display = 'block';
+    var hv = h32(v), bits = (hv.toString(2) + (1420405752).toString(2)).padStart(64, '0'), k = 0, res = null, done = false;
+    var req = fetch('https://signal.bureauofobservation.com/register', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: v, hp: '', lang: navigator.language || '', src: 'root' }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
+      .then(function (j) { res = j; }, function (e) { res = { error: (e && e.error) || 'net' }; });
+    function finish() {
+      if (done || !res || k < bits.length) return; done = true;
+      tx.style.display = 'none';
+      if (res.error) {
+        f.style.display = 'block';
+        err.innerHTML = res.error === 'email' ? 'ADDRESS NOT RECOGNISED · <span class="zh">這個信箱格式不對</span>'
+          : res.error === 'rate' ? 'TOO MANY SIGNALS. TRY AGAIN LATER · <span class="zh">稍後再試一次</span>'
+          : 'NO SIGNAL. TRY AGAIN · <span class="zh">訊號中斷，請再試一次</span>';
+        return;
+      }
+      document.getElementById('rc-t').textContent = res.ingest;
+      document.getElementById('rc-n').textContent = res.record;
+      document.getElementById('rc-h').textContent = res.fixity;
+      if (res.repeat) document.getElementById('rc-again').style.display = 'block';
+      document.getElementById('rc').style.display = 'block';
+      document.getElementById('form').classList.add('done');
+    }
+    req.then(function () { setTimeout(finish, 300); });
+    var iv = setInterval(function () {
+      k += 2; bEl.textContent = bits.slice(0, k);
+      if (k >= bits.length) { clearInterval(iv); setTimeout(finish, 400); }
+    }, reduce ? 1 : 28);
+  });
+
+  // Background: sand on a square plate, mode (2, 5): cos(n pi x)cos(m pi y) + cos(m pi x)cos(n pi y) = 0.
+  // Grains wander where the plate moves and come to rest on the nodal lines; every so often the plate is struck again.
+  var cv = document.getElementById('sand'), cx = cv.getContext('2d'), W, H, S, ox, oy, N = Math.round(Math.min(6500, Math.max(2600, innerWidth * innerHeight / 120))), P = [];
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  function size() {
+    W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    S = Math.max(W, H) * 1.05; ox = (W - S) / 2; oy = (H - S) / 2;
+  }
+  size(); addEventListener('resize', size);
+  var m = 2, n = 5, PI = Math.PI;
+  function amp(x, y) { return Math.cos(n * PI * x) * Math.cos(m * PI * y) + Math.cos(m * PI * x) * Math.cos(n * PI * y); }
+  for (var i = 0; i < N; i++) P.push([Math.random(), Math.random()]);
+  var last = performance.now(), strike = 0;
+  function sand(t) {
+    var dt = Math.max(0, Math.min(50, t - last)); last = t; strike += dt;
+    var kick = strike > 22000 ? (strike = 0, 1) : 0;
+    cx.clearRect(0, 0, W, H);
+    cx.fillStyle = 'rgba(216,201,160,.7)';
+    var sz = 1.2, k = Math.sqrt(dt / 16);
+    for (var i = 0; i < N; i++) {
+      var q = P[i], a = Math.abs(amp(q[0], q[1]));
+      var j = kick ? .25 : Math.min(.02, a * .012) * k;
+      q[0] += (Math.random() - .5) * j; q[1] += (Math.random() - .5) * j;
+      if (q[0] < 0) q[0] = -q[0]; if (q[0] > 1) q[0] = 2 - q[0];
+      if (q[1] < 0) q[1] = -q[1]; if (q[1] > 1) q[1] = 2 - q[1];
+      cx.fillRect(ox + q[0] * S, oy + q[1] * S, sz, sz);
+    }
+    if (!reduce) requestAnimationFrame(sand);
+  }
+  if (reduce) { for (var r = 0; r < 400; r++) sand(last + 16); } else requestAnimationFrame(sand);
 })();
 </script>
 </body>
