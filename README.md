@@ -9,7 +9,8 @@ The website of the Bureau of Observation, served by GitHub Pages from this user-
 - `index.html`: the front page, RECEIVING: the instruments are not yet issued; a visitor leaves an email address, which is
   posted to the Worker at `signal.bureauofobservation.com/register` (Cloudflare Worker `bora-signal` + D1, not in this repo).
   A KATACHI specimen link (format 1, `#1…`) that reaches the root is sent on to `/katachi/` with its fragment.
-- `records/index.html`: the former front page (masthead, the bureau, the station, records, the seal, sign-off strip).
+- `records/index.html`: the former front page (masthead, the bureau, the station, records, the seal, sign-off strip). Unlinked
+  and `noindex` since 2026-12-12, kept until the full research record is written.
 - `rinko/index.html`: RINKŌ SCOPE, the introduction page behind the QR code at the station. RINKŌ itself opens after the exhibition.
 
 ## Rules (from the bureau's identity decisions, `Amxile/bureau-of-observation`)
