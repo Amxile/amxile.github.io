@@ -391,6 +391,77 @@ h1 { font-weight: normal; font-size: clamp(22px, 6vw, 34px); line-height: 1.45; 
     arecibo(function () { shown = true; finish(); });
   });
 
+  // Previews. RINKŌ: an X-Y trace with afterglow. KATACHI: a shape on a 16-colour raster. Withheld: bars under noise.
+  var pvs = [].slice.call(document.querySelectorAll('.pv'));
+  var EGA = ['#000000','#0000aa','#00aa00','#00aaaa','#aa0000','#aa00aa','#aa5500','#aaaaaa','#555555','#5555ff','#55ff55','#55ffff','#ff5555','#ff55ff','#ffff55','#ffffff'];
+  function pvSize(c) { var w = c.clientWidth, h = Math.round(w * 9 / 16); if (c.width !== w * dpr) { c.width = w * dpr; c.height = h * dpr; } return [w, h]; }
+  function preview(t) {
+    pvs.forEach(function (c) {
+      var r = c.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      var wh = pvSize(c), w = wh[0], h = wh[1], g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var s = t / 1000, k = c.getAttribute('data-k');
+      if (k === 'rinko') {
+        g.fillStyle = 'rgba(5,5,5,.2)'; g.fillRect(0, 0, w, h);
+        // graticule: 10 x 8 divisions, centre axes with minor ticks
+        var gx = w * .06, gy = h * .1, gw = w * .88, gh = h * .8;
+        g.strokeStyle = 'rgba(80,140,100,.35)'; g.lineWidth = 1;
+        g.beginPath();
+        for (var i = 0; i <= 10; i++) { var xg = Math.round(gx + gw * i / 10) + .5; g.moveTo(xg, gy); g.lineTo(xg, gy + gh); }
+        for (var j = 0; j <= 8; j++) { var yg = Math.round(gy + gh * j / 8) + .5; g.moveTo(gx, yg); g.lineTo(gx + gw, yg); }
+        for (var m2 = 0; m2 <= 50; m2++) { var xm = Math.round(gx + gw * m2 / 50) + .5; g.moveTo(xm, gy + gh / 2 - 2); g.lineTo(xm, gy + gh / 2 + 2); }
+        for (var m3 = 0; m3 <= 40; m3++) { var ym = Math.round(gy + gh * m3 / 40) + .5; g.moveTo(gx + gw / 2 - 2, ym); g.lineTo(gx + gw / 2 + 2, ym); }
+        g.stroke();
+        var fa = 3 + Math.sin(s * .13) * .02, fb = 2, ph = s * .7;
+        g.strokeStyle = '#7dffb0'; g.lineWidth = 1.4; g.shadowColor = '#3cff8a'; g.shadowBlur = 8; g.beginPath();
+        for (var i2 = 0; i2 <= 600; i2++) { var u = i2 / 600 * Math.PI * 2; var x = gx + gw / 2 + Math.sin(fa * u + ph) * gh * .42, y = gy + gh / 2 + Math.sin(fb * u) * gh * .42; if (i2) g.lineTo(x, y); else g.moveTo(x, y); }
+        g.stroke(); g.shadowBlur = 0;
+        // readouts
+        var fs = Math.max(8, Math.round(w / 40)); g.font = fs + 'px S1, monospace';
+        g.fillStyle = '#050505'; g.fillRect(0, 0, w * .6, gy - 1); g.fillRect(0, gy + gh + 1, w, h - gy - gh - 1);
+        g.fillStyle = 'rgba(160,230,190,.85)'; g.textAlign = 'left';
+        g.fillText('X-Y  CH1 X  CH2 Y', gx, gy - 5);
+        g.fillText('P31  0.5 V/DIV', gx, h - 5);
+        g.textAlign = 'right'; g.fillText((220 * fa / 3).toFixed(1) + ' : 146.7 HZ', gx + gw, h - 5);
+      } else if (k === 'katachi') {
+        var cols = 80, rows = 45, cw = w / cols, ch = h / rows; g.fillStyle = EGA[1]; g.fillRect(0, 0, w, h);
+        function px(xx, yy, c) { g.fillStyle = EGA[c]; g.fillRect(Math.floor(xx) * cw, Math.floor(yy) * ch, cw + .5, ch + .5); }
+        // the eye: lids, iris, pupil; it looks around and blinks
+        var ex = cols * .36, ey = rows * .5, EW = cols * .28, EH = rows * .34;
+        var bl = (s % 4.2) < .18 ? 1 - Math.abs((s % 4.2) - .09) / .09 : 0, open = 1 - bl;
+        var gzx = Math.sin(s * .9) * .5 + Math.sin(s * 2.3) * .15, gzy = Math.sin(s * .7 + 1) * .25;
+        for (var yy = 0; yy < rows; yy++) for (var xx = 0; xx < cols; xx++) {
+          var nx = (xx - ex) / EW, ny = (yy - ey) / EH; if (Math.abs(nx) > 1) continue;
+          var sh = 1 - nx * nx, up = -(.95 * Math.pow(sh, .7)) * open, lo = .75 * Math.pow(sh, .85) * Math.max(open, .15);
+          var inside = ny > up && ny < lo, edgeU = Math.abs(ny - up) < .09, edgeL = Math.abs(ny - lo) < .07;
+          if (inside) {
+            var ix = nx - gzx * .45, iy = (ny - gzy * .3) * EH / EW * 1.0, r = Math.hypot(ix, iy * 1.0) ;
+            if (r < .17) px(xx, yy, 0); else if (r < .40) px(xx, yy, ((Math.floor(Math.atan2(iy, ix) * 6) & 1) ? 3 : 11)); else if (r < .44) px(xx, yy, 9); else px(xx, yy, 15);
+            if (Math.hypot(ix + .1, iy + .09) < .05) px(xx, yy, 15);
+          }
+          if ((edgeU && sh > .02) || (edgeL && sh > .02)) px(xx, yy, 14);
+        }
+        // lashes on the upper lid
+        for (var L = -6; L <= 6; L++) { var nxL = L / 7, shL = 1 - nxL * nxL, upL = -(.95 * Math.pow(shL, .7)) * open; px(ex + nxL * EW, ey + upL * EH - 1.4, 14); px(ex + nxL * EW + Math.sign(L) * .9, ey + upL * EH - 2.6, 14); }
+        // what it sees becomes sound: a waveform, and a readout
+        var prev = null;
+        for (var k2 = 0; k2 < cols * .26; k2++) { var yv = Math.floor(rows * .5 + Math.sin(k2 * .55 + s * 4) * rows * .16 * (0.4 + .6 * open) + Math.sin(k2 * 1.7 + s * 6) * rows * .05);
+          if (prev === null) prev = yv; for (var yz = Math.min(prev, yv); yz <= Math.max(prev, yv); yz++) px(cols * .69 + k2, yz, 10); prev = yv; }
+        var fs2 = Math.max(8, Math.round(w / 40)); g.font = fs2 + 'px S1, monospace'; g.textAlign = 'left'; g.fillStyle = EGA[11];
+        g.fillText('EYE  ' + (open > .5 ? 'OPEN' : 'BLINK'), cw * 2, fs2 + 3);
+        g.fillText('GAZE ' + (gzx >= 0 ? '+' : '-') + Math.abs(gzx).toFixed(2) + ' ' + (gzy >= 0 ? '+' : '-') + Math.abs(gzy).toFixed(2), cw * 2, h - 5);
+        g.textAlign = 'right'; g.fillText('SHAPE > SOUND', w - cw * 2, h - 5);
+      } else {
+        var B = ['#c0c0c0','#c0c000','#00c0c0','#00c000','#c000c0','#c00000','#0000c0'], off = Math.sin(s * 2.3) * 6;
+        for (var b = 0; b < 7; b++) { g.fillStyle = B[b]; g.fillRect(b * w / 7 + off, 0, w / 7 + 1, h); }
+        for (var q = 0; q < 900; q++) { g.fillStyle = Math.random() < .5 ? '#000' : '#fff'; g.fillRect(Math.random() * w, Math.random() * h, 2, 2); }
+        g.fillStyle = '#0b0b0a'; g.fillRect(w * .12, h * .38, w * .76, h * .24);
+        g.fillStyle = '#d8c9a0'; g.font = '12px S1, monospace'; g.textAlign = 'center'; g.fillText('WITHHELD', w / 2, h / 2 + 4);
+      }
+    });
+    if (!reduce) requestAnimationFrame(preview);
+  }
+  requestAnimationFrame(preview);
+
   // Background: sand on a square plate, mode (2, 5): cos(n pi x)cos(m pi y) + cos(m pi x)cos(n pi y) = 0.
   // Grains wander where the plate moves and come to rest on the nodal lines; every so often the plate is struck again.
   var cv = document.getElementById('sand'), cx = cv.getContext('2d'), W, H, S, ox, oy, N = Math.round(Math.min(6500, Math.max(2600, innerWidth * innerHeight / 120))), P = [];
