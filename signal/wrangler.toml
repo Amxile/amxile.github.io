@@ -1,0 +1,15 @@
+name = "bora-signal"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# The site (GitHub Pages) posts here. A Workers custom domain needs no DNS record by hand.
+routes = [{ pattern = "signal.bureauofobservation.com", custom_domain = true }]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bora-signal"
+database_id = "1c096a1f-78eb-4d22-9b3a-35d3e31a9342"
+
+[vars]
+ALLOWED_ORIGINS = "https://bureauofobservation.com,https://www.bureauofobservation.com,https://bora.observer"
+# TURNSTILE_SECRET is optional: set it with `npx wrangler secret put TURNSTILE_SECRET` to turn the bot check on.

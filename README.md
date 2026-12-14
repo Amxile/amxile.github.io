@@ -7,11 +7,20 @@ The website of the Bureau of Observation, served by GitHub Pages from this user-
 ## Pages
 
 - `index.html`: the front page, RECEIVING: the instruments are not yet issued; a visitor leaves an email address, which is
-  posted to the Worker at `signal.bureauofobservation.com/register` (Cloudflare Worker `bora-signal` + D1, not in this repo).
+  posted to the Worker at `signal.bureauofobservation.com/register` (Cloudflare Worker `bora-signal` + D1; its code is in `signal/`).
   A KATACHI specimen link (format 1, `#1…`) that reaches the root is sent on to `/katachi/` with its fragment.
 - `records/index.html`: the former front page (masthead, the bureau, the station, records, the seal, sign-off strip). Unlinked
   and `noindex` since 2026-12-12, kept until the full research record is written.
 - `rinko/index.html`: RINKŌ SCOPE, the introduction page behind the QR code at the station. RINKŌ itself opens after the exhibition.
+
+## Where things are
+
+- `Amxile/amxile.github.io` (this repo, public): the website, and in `signal/` the sign-up receiver's code.
+- `Amxile/katachi` (public): KATACHI, served at `/katachi/`.
+- `Amxile/bureau-of-observation` (private): the identity system (seal, station patch, rules).
+- The sign-up list itself: only in Cloudflare D1 `bora-signal`, never in git.
+
+This repo must keep its name: it is the account's user site, and `/katachi/` depends on it.
 
 ## Rules (from the bureau's identity decisions, `Amxile/bureau-of-observation`)
 

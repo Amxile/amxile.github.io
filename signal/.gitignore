@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+backup*/
+*.json.bak
+receivers*.json
+receivers*.csv
+.dev.vars
