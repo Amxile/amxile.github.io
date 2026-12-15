@@ -5,3 +5,7 @@ backup*/
 receivers*.json
 receivers*.csv
 .dev.vars
+.env*
+.dev.vars
+*.csv
+.DS_Store
