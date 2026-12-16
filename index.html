@@ -487,8 +487,9 @@ h1 { font-weight: normal; font-size: clamp(22px, 6vw, 34px); line-height: 1.45; 
   }
   requestAnimationFrame(preview);
 
-  // Background: sand on a square plate, mode (2, 5): cos(n pi x)cos(m pi y) + cos(m pi x)cos(n pi y) = 0.
-  // Grains wander where the plate moves and come to rest on the nodal lines; every so often the plate is struck again.
+  // Background: sand on a square plate (Chladni). Three modes in turn, cos(n pi x)cos(m pi y) + cos(m pi x)cos(n pi y) = 0:
+  // (2, 5), (1, 6), (3, 7). Between two figures the plate's tone glides: the field crossfades over GLIDE ms and the grains,
+  // shaken a little harder while it does, drift from the old nodal lines to the new ones. No sudden strike, so no jump.
   var cv = document.getElementById('sand'), cx = cv.getContext('2d'), W, H, S, ox, oy, N = Math.round(Math.min(6500, Math.max(2600, innerWidth * innerHeight / 120))), P = [];
   var dpr = Math.min(2, window.devicePixelRatio || 1);
   function size() {
@@ -496,20 +497,27 @@ h1 { font-weight: normal; font-size: clamp(22px, 6vw, 34px); line-height: 1.45; 
     S = Math.max(W, H) * 1.05; ox = (W - S) / 2; oy = (H - S) / 2;
   }
   size(); addEventListener('resize', size);
-  var m = 2, n = 5, PI = Math.PI;
-  function amp(x, y) { return Math.cos(n * PI * x) * Math.cos(m * PI * y) + Math.cos(m * PI * x) * Math.cos(n * PI * y); }
+  var PI = Math.PI, MODES = [[2, 5], [1, 6], [3, 7]], HOLD = 16000, GLIDE = 7000, CYCLE = HOLD + GLIDE;
+  function amp(md, x, y) { var m = md[0], n = md[1]; return Math.cos(n * PI * x) * Math.cos(m * PI * y) + Math.cos(m * PI * x) * Math.cos(n * PI * y); }
   for (var i = 0; i < N; i++) P.push([Math.random(), Math.random()]);
-  var last = performance.now(), strike = 0;
+  var last = performance.now(), clock = 0;
   function sand(t) {
-    var dt = Math.max(0, Math.min(50, t - last)); last = t; strike += dt;
-    var kick = strike > 22000 ? (strike = 0, 1) : 0;
+    var dt = Math.max(0, Math.min(50, t - last)); last = t; clock += dt;
+    var c = Math.floor(clock / CYCLE), ph = clock - c * CYCLE;
+    var A = MODES[c % 3], B = MODES[(c + 1) % 3];
+    var u = ph < HOLD ? 0 : (ph - HOLD) / GLIDE, w = u * u * (3 - 2 * u);   // smoothstep 0..1 over the glide
+    var shake = Math.sin(PI * u) * .006;                                    // extra agitation, zero at both ends
+    var f = w ? function (x, y) { return (1 - w) * amp(A, x, y) + w * amp(B, x, y); } : function (x, y) { return amp(A, x, y); };
     cx.clearRect(0, 0, W, H);
     cx.fillStyle = 'rgba(216,201,160,.7)';
     var sz = 1.2, k = Math.sqrt(dt / 16);
     for (var i = 0; i < N; i++) {
-      var q = P[i], a = Math.abs(amp(q[0], q[1]));
-      var j = kick ? .25 : Math.min(.02, a * .012) * k;
-      q[0] += (Math.random() - .5) * j; q[1] += (Math.random() - .5) * j;
+      var q = P[i], x = q[0], y = q[1], a = Math.abs(f(x, y));
+      var j = (Math.min(.02, a * .012) + shake) * k;
+      // grains also slide down the slope of |amplitude| towards the nodal lines (slowly, so the figure gathers, not snaps)
+      var gx = Math.abs(f(x + .002, y)) - Math.abs(f(x - .002, y)), gy = Math.abs(f(x, y + .002)) - Math.abs(f(x, y - .002));
+      var gl = Math.sqrt(gx * gx + gy * gy) + 1e-6, d = Math.min(.0005, gl * .006) * k * (1 - shake * 80);
+      q[0] += (Math.random() - .5) * j - gx / gl * d; q[1] += (Math.random() - .5) * j - gy / gl * d;
       if (q[0] < 0) q[0] = -q[0]; if (q[0] > 1) q[0] = 2 - q[0];
       if (q[1] < 0) q[1] = -q[1]; if (q[1] > 1) q[1] = 2 - q[1];
       cx.fillRect(ox + q[0] * S, oy + q[1] * S, sz, sz);
