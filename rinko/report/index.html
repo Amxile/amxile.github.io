@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REPORT · RINKŌ SCOPE · BORA RES 51R INST 1897</title>
+<meta name="robots" content="noindex">
+<link rel="preload" href="/fonts/s1-v1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/seal.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: 'Cubic11R'; src: url('/fonts/cubic11-report.woff2') format('woff2'); font-display: block; }
+.zh { font-family: 'Cubic11R', monospace; }
+label { display: block; margin: 28px 0 8px; }
+label .zh, #st .zh { display: block; margin-top: 2px; }
+textarea, #email { width: 100%; padding: 12px 14px; color: inherit; background: transparent; border: 1px solid var(--dim); border-radius: 0;
+  font-family: 'Cubic11R', 'S1', system-ui, sans-serif; font-size: 20px; line-height: 1.6; }
+summary .zh { font-size: 20px; }
+details { margin-top: 28px; }
+textarea { display: block; resize: vertical; }
+textarea:focus-visible, #email:focus-visible, button:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+button { margin: 28px 0 14px; padding: 8px 26px; font: inherit; color: inherit; background: transparent; border: 1px solid var(--paper); border-radius: 0; cursor: pointer; }
+button .zh { font-size: 20px; }
+button:hover { background: var(--paper); color: var(--ink); }
+button:disabled { opacity: .4; cursor: default; }
+.hp { position: absolute; left: -9999px; }
+#diag { white-space: pre-line; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="mast">
+  <a href="/" style="border:0"><img src="/assets/seal.svg" alt="BUREAU OF OBSERVATION"></a>
+  <div>
+    <div class="l2">BORA RES 51R INST 1897</div>
+    <div class="l1">RINKŌ SCOPE</div>
+    <div class="l3" style="font-family:'Cubic11',monospace;font-size:22px;letter-spacing:0">燐光観測鏡</div>
+  </div>
+</header>
+
+<section>
+  <h2>REPORT A FAULT</h2>
+  <div>
+    <p class="big">WHAT WENT WRONG?</p>
+    <p>WRITE IT IN YOUR OWN WORDS, IN ANY LANGUAGE.</p>
+    <div class="zh"><p>哪裡怪怪的？用自己的話寫就好。</p></div>
+    <form id="rf" autocomplete="off" novalidate>
+      <label for="what">1. WHAT HAPPENED<span class="zh">你按了什麼？畫面或聲音變成怎樣？</span></label>
+      <textarea id="what" rows="6" maxlength="4000"></textarea>
+      <label for="email">2. EMAIL, ONLY IF YOU WANT AN ANSWER<span class="zh">想收到回覆，再留 email。不留也可以。</span></label>
+      <input id="email" type="email" maxlength="254">
+      <input id="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      <button type="submit">SEND&nbsp; <span class="zh">送出</span></button>
+      <p id="st" role="status" aria-live="polite"></p>
+    </form>
+    <details>
+      <summary>WHAT IS SENT?&nbsp; <span class="zh">會送出什麼？</span></summary>
+      <p>WHAT YOU WROTE, AND A FEW FACTS ABOUT YOUR BROWSER AND COMPUTER, SO THE FAULT CAN BE FOUND. NO FILE NAMES. YOUR IP ADDRESS IS NOT KEPT. TO HAVE A REPORT DELETED, WRITE TO <a href="mailto:tomisake@icloud.com">TOMISAKE@ICLOUD.COM</a>.</p>
+      <div class="zh"><p>你寫的內容，還有瀏覽器和電腦的基本資料，方便我們找出問題。不會送出你的檔名，也不會留下你的網路位址。想刪除，寫信到 tomisake@icloud.com。</p></div>
+      <p class="src" id="diag"></p>
+    </details>
+  </div>
+</section>
+
+<script>
+(()=>{const $=id=>document.getElementById(id),f=$('rf'),b=f.querySelector('button'),st=$('st');
+let d='';try{d=decodeURIComponent(location.hash.slice(1)).slice(0,2000)}catch(e){}
+$('diag').textContent=(d?d+'\n':'')+'LANGUAGE '+(navigator.language||'--');
+const say=(en,zh)=>{st.textContent=en;const z=document.createElement('span');z.className='zh';z.textContent=zh;st.append(z)};
+const WHY={what:['PLEASE WRITE WHAT HAPPENED FIRST.','請先寫下發生了什麼事。'],email:['THE EMAIL DOES NOT LOOK RIGHT.','email 好像打錯了，請再看一次。'],
+  rate:['TOO MANY REPORTS IN ONE HOUR. PLEASE TRY AGAIN LATER.','這一小時送太多次了，請晚一點再試。']};
+const NO=['NOT SENT. PLEASE TRY AGAIN LATER, OR WRITE TO TOMISAKE@ICLOUD.COM.','沒有送出去。請晚一點再試，或寫信到 tomisake@icloud.com。'];
+f.addEventListener('submit',async e=>{e.preventDefault();const what=$('what').value.trim(),email=$('email').value.trim();
+  if(what.length<3){say(...WHY.what);$('what').focus();return}
+  if(email&&!$('email').checkValidity()){say(...WHY.email);$('email').focus();return}
+  b.disabled=true;say('SENDING …','送出中…');
+  try{const r=await fetch('https://signal.bureauofobservation.com/report',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({what,email,diag:d,hp:$('hp').value,lang:navigator.language||''})});
+    const j=await r.json();if(!r.ok){say(...(WHY[j.error]||NO));b.disabled=false;return}
+    say('RECEIVED. THANK YOU. '+j.record,'收到了，謝謝你。');$('what').disabled=$('email').disabled=true}
+  catch(x){say(...NO);b.disabled=false}})})();
+</script>
+
+<footer>
+  <div class="strip">
+    <div class="lock"><img src="/assets/seal.svg" alt=""><div>BUREAU OF<br>OBSERVATION</div></div>
+    <div class="lock"><img src="/assets/patch.png" alt=""><div>RESONANCE<br>STATION</div></div>
+    <div class="addr">QUOD RESONAT AUDIMUS<br><img src="/assets/coord.svg" alt="">EARTH · SOL · 51R</div>
+    <div class="cite">BORA RES 51R<br>INST 1897</div>
+  </div>
+  <div class="legal">(C) 2026 JEFFREY LEE. PUBLISHED BY SUSAKU COMPANY LIMITED.<br>RINKŌ SCOPE: CONCEPT AND DIRECTION JEFFREY LEE · MADE TOGETHER WITH AI.</div>
+</footer>
+
+</div>
+</body>
+</html>

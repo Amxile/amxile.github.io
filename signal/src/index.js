@@ -1,5 +1,6 @@
 // BUREAU OF OBSERVATION · signal.bureauofobservation.com
 // POST /register  {email, hp, lang, src, token?}  ->  {n, record, ingest, fixity, repeat}
+// POST /report    {what, email?, diag, hp, lang}   ->  {n, record, ingest}   (RINKŌ 0.8.0 fault reports; table reports)
 // Keeps the address, the time, a fixity code. No IP is stored (only an hourly salted hash for the rate limit).
 
 const MON = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
@@ -22,12 +23,33 @@ function cors(req, env) {
 
 const json = (body, status, h) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...(h || {}) } });
 
+// Rate limit by hashed IP per hour; the same table for both endpoints, a key per endpoint.
+async function limited(req, env, tag, max) {
+  const hour = new Date().toISOString().slice(0, 13);
+  const ipk = hour + ':' + tag + (await sha256hex((req.headers.get('CF-Connecting-IP') || '?') + '|' + hour + '|bora')).slice(0, 24);
+  const hit = await env.DB.prepare('INSERT INTO hits (k, count) VALUES (?1, 1) ON CONFLICT(k) DO UPDATE SET count = count + 1 RETURNING count').bind(ipk).first();
+  return hit && hit.count > max;
+}
+
+// A fault report from /rinko/report/: what happened (required), an address only if the sender wants an answer, the instrument's details.
+async function report(b, req, env, h) {
+  if (b.hp) return json({ n: 0, record: 'BORA RES 51R RPT 0000', ingest: dtg(new Date()) }, 200, h);
+  const what = String(b.what || '').trim().slice(0, 4000), email = String(b.email || '').trim().toLowerCase();
+  if (what.length < 3) return json({ error: 'what' }, 400, h);
+  if (email && (!EMAIL.test(email) || email.length > 254)) return json({ error: 'email' }, 400, h);
+  if (await limited(req, env, 'r', 20)) return json({ error: 'rate' }, 429, h);
+  const now = new Date();
+  const ins = await env.DB.prepare('INSERT INTO reports (created_at, what, email, diag, lang) VALUES (?1, ?2, ?3, ?4, ?5) RETURNING n')
+    .bind(now.toISOString(), what, email || null, String(b.diag || '').slice(0, 2000), String(b.lang || '').slice(0, 16)).first();
+  return json({ n: ins.n, record: 'BORA RES 51R RPT ' + String(ins.n).padStart(4, '0'), ingest: dtg(now) }, 200, h);
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     const h = cors(req, env);
     if (req.method === 'OPTIONS') return h ? new Response(null, { status: 204, headers: h }) : new Response(null, { status: 403 });
-    if (url.pathname !== '/register') return new Response('RES 51R', { status: 404 });
+    if (url.pathname !== '/register' && url.pathname !== '/report') return new Response('RES 51R', { status: 404 });
     if (req.method !== 'POST') return new Response(null, { status: 405 });
     if (!h) return json({ error: 'origin' }, 403);
 
@@ -35,6 +57,8 @@ export default {
     try { b = await req.json(); } catch { return json({ error: 'bad' }, 400, h); }
     // Honeypot: a field people never see. Bots that fill it get a quiet fake success.
     if (b.hp) return json({ n: 0, record: 'BORA RES 51R RCV 0000', ingest: dtg(new Date()), fixity: '00000000', repeat: false }, 200, h);
+
+    if (url.pathname === '/report') return report(b, req, env, h);
 
     const email = String(b.email || '').trim().toLowerCase();
     if (!EMAIL.test(email) || email.length > 254) return json({ error: 'email' }, 400, h);
