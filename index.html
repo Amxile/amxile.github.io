@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BUREAU OF OBSERVATION</title>
 <meta name="theme-color" content="#0b0b0a">
-<meta name="description" content="Instruments made by SUSAKU COMPANY LIMITED, in use at the Bureau of Observation, have not been released. Leave a receiving address.">
+<meta name="description" content="RINKŌ SCOPE is open: an instrument that draws sound as light, free to use in the browser. Made by SUSAKU COMPANY LIMITED, in use at the Bureau of Observation.">
 <link rel="canonical" href="https://bureauofobservation.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BUREAU OF OBSERVATION">
@@ -155,7 +155,7 @@ h1 { font-weight: normal; font-size: clamp(22px, 6vw, 34px); line-height: 1.45; 
 .card .st { position: absolute; right: 0; top: 18px; margin: 10px; font-size: 10px; letter-spacing: .18em; border: 1px solid var(--faint); color: var(--dim); background: rgba(5,5,5,.8); padding: 0 8px; line-height: 22px; }
 .card .read { display: inline-block; margin-top: 12px; font-size: 11px; letter-spacing: .16em; color: var(--paper); text-decoration: none; border-bottom: 1px solid var(--dim); }
 .card .read .zh { margin-left: 8px; font-size: 13px; }
-.card.x .st { color: var(--sig); border-color: #6a6250; }
+.card.x .st, .card .st.on { color: var(--sig); border-color: #6a6250; }
 .card .denied { grid-column: auto; }
 .get { list-style: none; padding: 0; margin: 0; counter-reset: g; }
 .get li { border-top: 1px solid var(--rule); padding: 14px 0 14px 44px; position: relative; display: flex; flex-direction: column; }
@@ -170,6 +170,26 @@ h1 { font-weight: normal; font-size: clamp(22px, 6vw, 34px); line-height: 1.45; 
 @media (min-width: 760px) { .seal { width: 96px; height: 96px; margin-top: 36px; } }
 @media (min-width: 1000px) { .wrap { max-width: 1040px; } .hero { max-width: 680px; margin-left: auto; margin-right: auto; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } .get { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0 28px; } }
+
+/* after the release: the instrument first, then the address for the next ones */
+.open { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: 22px 0 0; }
+.open .go { background: var(--sig); color: var(--ink); text-decoration: none; letter-spacing: .16em; padding: 12px 22px; line-height: 1.9; }
+.open .go:hover, .open .go:focus-visible { background: var(--paper); outline: 0; }
+.open .read { font-size: 12px; letter-spacing: .16em; color: var(--paper); text-decoration: none; border-bottom: 1px solid var(--dim); }
+.open .zh { margin-left: 10px; letter-spacing: .06em; }
+.next { margin: 0 0 14px; font-size: 13px; line-height: 1.8; letter-spacing: .1em; }
+.next .zh { display: block; font-size: 16px; color: #bdb6a6; letter-spacing: .02em; }
+@media (max-width: 999px) {   /* small screens: seal beside the name, so the form comes up */
+  .head { display: grid; grid-template-columns: 52px auto; column-gap: 16px; align-items: center; justify-content: start; margin-top: 22px; }
+  .head .seal { width: 52px; height: 52px; margin: 0; }
+  .head .ticks { display: none; }
+  .head .mast { text-align: left; }
+  .head .mast .l1 { font-size: 16px; line-height: 1.6; letter-spacing: .1em; }
+  .head .mast .l2 { font-size: 11px; line-height: 1.7; }
+  .head .mast .l3 { display: none; }
+  .hero { margin-top: 26px; }
+  .hero .form { margin-top: 30px; }
+}
 
 @media (prefers-reduced-motion: reduce) { .bar .rec::before, .log .cur::after { animation: none; } }
 @media (min-width: 760px) { .wrap { max-width: 680px; } .mast .l1 { font-size: 22px; } }
@@ -228,15 +248,17 @@ h1 { font-weight: normal; font-size: clamp(22px, 6vw, 34px); line-height: 1.45; 
   </header>
 
   <section class="hero">
-    <p class="kick">3 INSTRUMENTS · MADE BY SUSAKU COMPANY LIMITED · RELEASE NOT YET AUTHORIZED</p>
-    <h1>THE INSTRUMENTS IN USE AT THE BUREAU ARE NOT YET RELEASED.</h1>
-    <p class="h1zh zh">觀測局使用的儀器，尚未公開。</p>
-    <p class="lede">THREE INSTRUMENTS, MADE BY SUSAKU, THAT RUN IN A BROWSER. LEAVE AN ADDRESS AND BE AMONG THE FIRST TO USE THEM.</p>
-    <p class="lede zh">三台由 SUSAKU 製造、在瀏覽器裡運作的觀測儀器。留下信箱，公開時您會是第一批使用的人。</p>
+    <p class="kick">INST 1897 · MADE BY SUSAKU COMPANY LIMITED · IN SERVICE</p>
+    <h1>RINKŌ SCOPE IS IN SERVICE.</h1>
+    <p class="h1zh zh">第一台儀器，已經啟用。</p>
+    <p class="lede">IT DRAWS SOUND AS LIGHT ON A CATHODE-RAY TUBE. FREE TO USE, IN CHROME ON A COMPUTER.</p>
+    <p class="lede zh">把聲音畫成光的映像管示波器。免費使用，請用電腦的 Chrome 開啟。</p>
+    <p class="open"><a class="go" href="/rinko/scope/">OPEN RINKŌ SCOPE<span class="zh">開啟儀器</span></a><a class="read" href="/rinko/">READ FIRST<span class="zh">先看說明</span></a></p>
 
     <div class="form" id="form">
       <div class="stamp">INGESTED</div>
       <form id="f" novalidate>
+        <p class="next">TWO MORE INSTRUMENTS ARE COMING.<span class="zh">還有兩台儀器。留下信箱，公開時先通知您。</span></p>
         <div class="lbl">RECEIVING ADDRESS <span class="zh">您的信箱</span></div>
         <div class="hp" aria-hidden="true"><label>LEAVE EMPTY <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
       <div class="field"><span>&gt;</span><input type="email" id="email" placeholder="name@example.com" autocomplete="email" inputmode="email" required></div>
@@ -269,8 +291,8 @@ h1 { font-weight: normal; font-size: clamp(22px, 6vw, 34px); line-height: 1.45; 
       <div class="cls zh">燐光観測鏡</div>
       <p>WHAT YOU HEAR IS WHAT YOU SEE: SOUND DRAWN AS LIGHT ON A CATHODE-RAY TUBE.</p>
       <p class="zh">聽到的，就是看到的。一台把聲音畫成光的映像管示波器。</p>
-      <a class="read" href="/rinko/">→ READ<span class="zh">閱讀說明</span></a>
-      <div class="st">SEALED</div>
+      <a class="read" href="/rinko/scope/">→ OPEN<span class="zh">開啟儀器</span></a>
+      <div class="st on">IN SERVICE</div>
     </article>
     <article class="card">
       <canvas class="pv" data-k="katachi"></canvas>
@@ -347,7 +369,7 @@ h1 { font-weight: normal; font-size: clamp(22px, 6vw, 34px); line-height: 1.45; 
     'SIGNAL ACQUIRED · <b>1420.405752 MHZ</b>',
     'STATION <b>RES 51R</b> · EARTH · SOL',
     'INSTRUMENTS IN CUSTODY · <b>3</b>',
-    'RELEASE · <b>NOT YET AUTHORIZED</b>',
+    'RINKŌ SCOPE · <b>IN SERVICE</b>',
     'AWAITING RECEIVING ADDRESS'
   ];
   var log = document.getElementById('log');

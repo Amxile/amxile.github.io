@@ -34,6 +34,7 @@ p { margin: 0 0 14px; }
 .rec .cls { font-family: 'Cubic11', monospace; font-size: 22px; line-height: 1.6; letter-spacing: 0; }
 .rec .st { color: var(--dim); }
 .rec .st .zh { font-size: 22px; margin-top: 0; }
+.rec a.go { background: none; color: inherit; border-bottom: 1px solid var(--dim); padding: 0; letter-spacing: inherit; }
 .rec .go { align-self: start; font-size: 15px; white-space: nowrap; }
 
 details summary { cursor: pointer; list-style: none; color: var(--dim); }
@@ -63,3 +64,10 @@ footer { border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 48px;
 }
 
 .src { color: var(--dim); font-size: 13px; line-height: 2; margin-bottom: 22px; }
+
+/* the way into an instrument */
+a.go { display: inline-block; background: #d8c9a0; color: var(--ink); border: 0; padding: 9px 22px; letter-spacing: .14em; }
+a.go:hover, a.go:focus-visible { background: var(--paper); outline: 0; }
+a.go span { font-family: 'Cubic11', monospace; font-size: 17px; letter-spacing: .04em; margin-left: 12px; }
+.top { margin: -72px 0 64px 148px; }
+@media (max-width: 760px) { .top { margin: -40px 0 40px; } }
