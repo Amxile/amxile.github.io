@@ -56,8 +56,8 @@ button:disabled { opacity: .4; cursor: default; }
     </form>
     <details>
       <summary>WHAT IS SENT?&nbsp; <span class="zh">會送出什麼？</span></summary>
-      <p>WHAT YOU WROTE, AND A FEW FACTS ABOUT YOUR BROWSER AND COMPUTER, SO THE FAULT CAN BE FOUND. NO FILE NAMES. YOUR IP ADDRESS IS NOT KEPT. TO HAVE A REPORT DELETED, WRITE TO <a href="mailto:tomisake@icloud.com">TOMISAKE@ICLOUD.COM</a>.</p>
-      <div class="zh"><p>你寫的內容，還有瀏覽器和電腦的基本資料，方便我們找出問題。不會送出你的檔名，也不會留下你的網路位址。想刪除，寫信到 tomisake@icloud.com。</p></div>
+      <p>WHAT YOU WROTE, AND A FEW FACTS ABOUT YOUR BROWSER AND COMPUTER, SO THE FAULT CAN BE FOUND. NO FILE NAMES. YOUR IP ADDRESS IS NOT KEPT. TO HAVE A REPORT DELETED, WRITE TO <a href="mailto:hello@susaku.com">HELLO@SUSAKU.COM</a>.</p>
+      <div class="zh"><p>你寫的內容，還有瀏覽器和電腦的基本資料，方便我們找出問題。不會送出你的檔名，也不會留下你的網路位址。想刪除，寫信到 hello@susaku.com。</p></div>
       <p class="src" id="diag"></p>
     </details>
   </div>
@@ -70,7 +70,7 @@ $('diag').textContent=(d?d+'\n':'')+'LANGUAGE '+(navigator.language||'--');
 const say=(en,zh)=>{st.textContent=en;const z=document.createElement('span');z.className='zh';z.textContent=zh;st.append(z)};
 const WHY={what:['PLEASE WRITE WHAT HAPPENED FIRST.','請先寫下發生了什麼事。'],email:['THE EMAIL DOES NOT LOOK RIGHT.','email 好像打錯了，請再看一次。'],
   rate:['TOO MANY REPORTS IN ONE HOUR. PLEASE TRY AGAIN LATER.','這一小時送太多次了，請晚一點再試。']};
-const NO=['NOT SENT. PLEASE TRY AGAIN LATER, OR WRITE TO TOMISAKE@ICLOUD.COM.','沒有送出去。請晚一點再試，或寫信到 tomisake@icloud.com。'];
+const NO=['NOT SENT. PLEASE TRY AGAIN LATER, OR WRITE TO HELLO@SUSAKU.COM.','沒有送出去。請晚一點再試，或寫信到 hello@susaku.com。'];
 f.addEventListener('submit',async e=>{e.preventDefault();const what=$('what').value.trim(),email=$('email').value.trim();
   if(what.length<3){say(...WHY.what);$('what').focus();return}
   if(email&&!$('email').checkValidity()){say(...WHY.email);$('email').focus();return}
