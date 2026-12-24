@@ -112,3 +112,23 @@ figcaption { margin-top: 14px; }
   .tube .lab, [data-l] .tube .lab .zh { font-size: 12px; }
   .seven { font-size: 11px; } .seven small { font-size: 9px; letter-spacing: 0; } .seven span { padding-left: 4px; }
 }
+
+/* the screen with its modes */
+.modes { display: flex; flex-wrap: wrap; gap: 6px 30px; margin-bottom: 14px; }
+.modes button { appearance: none; background: none; border: 0; border-bottom: 1px solid transparent; border-radius: 0; margin: 0; padding: 4px 0;
+  color: var(--dim); font: inherit; font-size: 14px; line-height: 1.7; letter-spacing: .08em; cursor: pointer; }
+[data-l] .modes button .zh { font-family: 'S1', 'BORA TC', sans-serif; font-size: 15px; line-height: 1.6; }
+.modes button:hover { color: var(--paper); }
+.modes button[aria-pressed=true] { color: var(--paper); border-bottom-color: #d8c9a0; }
+.modes button:focus-visible { outline: 1px solid #d8c9a0; outline-offset: 4px; }
+.modes .snd { margin-left: auto; color: #d8c9a0; } .modes i { font-style: normal; }
+.tubes { aspect-ratio: 16 / 9; background: #000; }
+.tubes video { cursor: pointer; }
+[hidden] { display: none !important; }
+.fn { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 30px 44px; }
+.fn dt { font-size: 15px; } .fn dd { margin: 4px 0 0; font-size: 13px; line-height: 1.9; color: #bdb6a6; }
+[data-l] .fn dd .zh { font-size: 14px; line-height: 1.85; }
+@media (max-width: 760px) {
+  .modes { padding: 0 22px; gap: 4px 18px; } .modes button { font-size: 12px; } [data-l] .modes button .zh { font-size: 14px; }
+  .fn { grid-template-columns: 1fr; gap: 22px; }
+}

@@ -46,8 +46,9 @@ Run it again after changing any Chinese text. The site has no other build step.
 `assets/coord.svg` (station coordinate glyph, recoloured for the dark page): from `Amxile/bureau-of-observation/marks/`.
 
 Pictures on `/rinko/` (`assets/rinko/`): made with the public build in `rinko/scope/`, through its own RENDER VIDEO at 1080p, menu
-hidden. The sound is a synthesised test piece, not a recording. `phosphors.jpg` is one moment rendered seven times, once per
-phosphor, a seventh of the width from each. `assets/tube.js` draws the tube live and is a schematic, not to scale.
+hidden. Every sound is synthesised for this page; none is a recording or anyone else's music. The five clips at the top (one for each
+mode, `assets/modes.js`) carry their sound and start silent. `phosphors.jpg` is one moment rendered seven times, once per phosphor,
+a seventh of the width from each. `assets/tube.js` draws the tube live and is a schematic, not to scale.
 
 ## Licences
 

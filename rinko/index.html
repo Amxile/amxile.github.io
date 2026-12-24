@@ -40,8 +40,26 @@
 <p class="top"><a class="go" href="/rinko/scope/"><span lang="en">OPEN RINKŌ SCOPE</span><span class="zh" lang="zh-Hant">開啟 RINKŌ SCOPE</span></a></p>
 
 <figure class="wide" id="screen">
-  <a href="/rinko/scope/"><video src="/assets/rinko/screen.mp4" poster="/assets/rinko/screen.jpg" width="1600" height="900" muted loop playsinline preload="metadata" aria-label="RINKŌ SCOPE"></video></a>
-  <figcaption><span lang="en">THE SCREEN OF RINKŌ SCOPE. THE SOUND IS A SHORT TEST PIECE.</span><span class="zh" lang="zh-Hant">RINKŌ SCOPE 的實際畫面。聲音是一段測試用的短曲。</span></figcaption>
+  <div class="modes" role="group" aria-label="MODE">
+    <button type="button" data-m="gonio" aria-pressed="true"><span lang="en">GONIO</span><span class="zh" lang="zh-Hant">相位</span></button>
+    <button type="button" data-m="sweep" aria-pressed="false"><span lang="en">SWEEP</span><span class="zh" lang="zh-Hant">掃描</span></button>
+    <button type="button" data-m="xy" aria-pressed="false"><span lang="en">XY</span><span class="zh" lang="zh-Hant">XY</span></button>
+    <button type="button" data-m="loud" aria-pressed="false"><span lang="en">LOUDNESS</span><span class="zh" lang="zh-Hant">響度</span></button>
+    <button type="button" data-m="spec" aria-pressed="false"><span lang="en">SPECTRUM</span><span class="zh" lang="zh-Hant">頻譜</span></button>
+    <button type="button" class="snd" aria-pressed="false"><span lang="en">SOUND <i>OFF</i></span><span class="zh" lang="zh-Hant">聲音 <i>關</i></span></button>
+  </div>
+  <div class="tubes">
+    <video data-m="gonio" src="/assets/rinko/gonio.mp4" poster="/assets/rinko/gonio.jpg" width="1600" height="900" muted playsinline preload="none" aria-label="RINKŌ SCOPE, GONIO"></video>
+    <video data-m="sweep" src="/assets/rinko/sweep.mp4" poster="/assets/rinko/sweep.jpg" width="1600" height="900" muted playsinline preload="none" hidden aria-label="RINKŌ SCOPE, SWEEP"></video>
+    <video data-m="xy" src="/assets/rinko/xy.mp4" poster="/assets/rinko/xy.jpg" width="1600" height="900" muted playsinline preload="none" hidden aria-label="RINKŌ SCOPE, XY"></video>
+    <video data-m="loud" src="/assets/rinko/loud.mp4" poster="/assets/rinko/loud.jpg" width="1600" height="900" muted playsinline preload="none" hidden aria-label="RINKŌ SCOPE, LOUDNESS"></video>
+    <video data-m="spec" src="/assets/rinko/spec.mp4" poster="/assets/rinko/spec.jpg" width="1600" height="900" muted playsinline preload="none" hidden aria-label="RINKŌ SCOPE, SPECTRUM"></video>
+  </div>
+  <figcaption data-m="gonio"><span lang="en">HOW ALIKE LEFT AND RIGHT ARE. WHEN THEY ARE THE SAME, THE LINE STANDS UP.</span><span class="zh" lang="zh-Hant">看左右聲道有多像。一樣的時候，線是直立的。</span></figcaption>
+  <figcaption data-m="sweep" hidden><span lang="en">THE WAVEFORM, DRAWN FROM LEFT TO RIGHT. HERE: SINE, TRIANGLE, SQUARE, SAWTOOTH.</span><span class="zh" lang="zh-Hant">把波形從左畫到右。這裡依序是正弦波、三角波、方波、鋸齒波。</span></figcaption>
+  <figcaption data-m="xy" hidden><span lang="en">LEFT MOVES THE SPOT SIDEWAYS, RIGHT MOVES IT UP AND DOWN. THIS SEAL IS DRAWN BY SOUND ALONE.</span><span class="zh" lang="zh-Hant">左聲道畫左右，右聲道畫上下。這個徽章是用聲音畫出來的。</span></figcaption>
+  <figcaption data-m="loud" hidden><span lang="en">HOW LOUD THE SOUND IS, AND HOW THAT CHANGES. M IS THE MOMENT, S THE LAST 3 SECONDS, I ALL OF IT SO FAR.</span><span class="zh" lang="zh-Hant">聲音有多大聲，怎麼變大變小。M 是當下，S 是最近 3 秒，I 是從頭到現在。</span></figcaption>
+  <figcaption data-m="spec" hidden><span lang="en">THE SOUND TAKEN APART, FROM LOW TO HIGH. OLDER SOUND MOVES TO THE BACK.</span><span class="zh" lang="zh-Hant">把聲音拆開來看，左邊低音，右邊高音。舊的聲音會往後退。</span></figcaption>
 </figure>
 
 <section>
@@ -60,6 +78,18 @@
       <p>螢幕是照老映像管的資料做的：光點多大、螢光粉發什麼顏色、多久才暗掉。資料來源列在下面。</p>
     </div>
   </div>
+</section>
+
+<section id="functions">
+  <h2><span lang="en">WHAT IT DOES</span><span class="zh" lang="zh-Hant">功能</span></h2>
+  <dl class="fn">
+    <div><dt><span lang="en">SOUND IN</span><span class="zh" lang="zh-Hant">聲音從哪來</span></dt><dd><span lang="en">WHAT THE COMPUTER IS PLAYING, AN AUDIO FILE, A MICROPHONE OR AN AUDIO INTERFACE.</span><span class="zh" lang="zh-Hant">電腦正在播的聲音、音檔、麥克風或錄音介面。</span></dd></div>
+    <div><dt><span lang="en">VIDEO OUT</span><span class="zh" lang="zh-Hant">做成影片</span></dt><dd><span lang="en">TURNS AN AUDIO FILE INTO A VIDEO WITH ITS SOUND, 60 FRAMES A SECOND. 16:9 UP TO 4K; 9:16, 4:5 AND 1:1 FOR GONIO AND XY.</span><span class="zh" lang="zh-Hant">把音檔做成有聲音的影片，每秒 60 格。橫式最大 4K；相位和 XY 還能做 9:16、4:5、1:1。</span></dd></div>
+    <div><dt><span lang="en">STILLS</span><span class="zh" lang="zh-Hant">存成圖片</span></dt><dd><span lang="en">SAVES THE SCREEN AND ITS READINGS AS A PICTURE. THE SCREEN CAN BE FROZEN FIRST.</span><span class="zh" lang="zh-Hant">把畫面和當下的數字存成一張圖。也可以先把畫面停住。</span></dd></div>
+    <div><dt><span lang="en">PHOSPHORS</span><span class="zh" lang="zh-Hant">螢光粉</span></dt><dd><span lang="en">SEVEN, EACH WITH ITS OWN COLOUR AND AFTERGLOW. THE TUBE CAN BE NEW, IN USE OR WORN.</span><span class="zh" lang="zh-Hant">七種，顏色和餘暉都不一樣。映像管也能選新的、使用中的或老舊的。</span></dd></div>
+    <div><dt><span lang="en">LOUDNESS</span><span class="zh" lang="zh-Hant">量響度</span></dt><dd><span lang="en">LUFS, TRUE PEAK AND LOUDNESS RANGE, AGAINST A TARGET FROM -23 TO -14 LUFS.</span><span class="zh" lang="zh-Hant">量 LUFS、真峰值和響度範圍，目標可以選 -23 到 -14 LUFS。</span></dd></div>
+    <div><dt><span lang="en">TEST SIGNALS</span><span class="zh" lang="zh-Hant">測試音</span></dt><dd><span lang="en">BUILT-IN TONES WITH KNOWN ANSWERS, TO CHECK THE INSTRUMENT ITSELF.</span><span class="zh" lang="zh-Hant">內建的測試音，答案事先就知道，可以拿來檢查儀器準不準。</span></dd></div>
+  </dl>
 </section>
 
 <figure class="wide tube" id="tube">
@@ -190,9 +220,6 @@
 </div>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b69420a77ed44f0938a0904a0654882"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/assets/tube.js" defer></script>
-<script>
-(() => { const v = document.querySelector('#screen video'), m = matchMedia('(prefers-reduced-motion: reduce)');
-  new IntersectionObserver(e => { e[0].isIntersecting && !m.matches ? v.play().catch(() => {}) : v.pause(); }, { threshold: .2 }).observe(v); })();
-</script>
+<script src="/assets/modes.js" defer></script>
 </body>
 </html>
