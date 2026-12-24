@@ -13,6 +13,10 @@ The website of the Bureau of Observation, served by GitHub Pages from this user-
   and `noindex` since 2026-12-12, kept until the full research record is written.
 - `rinko/index.html`: RINKŌ SCOPE, the introduction page behind the QR code at the station. RINKŌ itself opens after the exhibition.
 
+- `404.html`: a monitor that has lost its sync (raster deflected by brightness, H and V HOLD on the pointer); GitHub Pages serves it
+  for any missing address.
+- `assets/share/`: the pictures shown when `/` and `/rinko/` are shared (1200 x 630).
+
 ## Where things are
 
 - `Amxile/amxile.github.io` (this repo, public): the website, and in `signal/` the sign-up receiver's code.
