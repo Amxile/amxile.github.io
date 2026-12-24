@@ -1,6 +1,7 @@
 /* BUREAU OF OBSERVATION — site style. Latin in S-1 (house lettering, V1), Chinese in Cubic 11. No system faces. */
 @font-face { font-family: 'S1'; src: url('/fonts/s1-v1.woff2') format('woff2'); font-display: block; }
 @font-face { font-family: 'Cubic11'; src: url('/fonts/cubic11-site.woff2') format('woff2'); font-display: block; }
+@font-face { font-family: 'BORA TC'; src: url('/fonts/text-tc.woff2') format('woff2'); font-display: block; }
 
 :root { --ink: #0b0b0a; --paper: #ece7da; --dim: #8d887d; --rule: #2a2925; }
 * { box-sizing: border-box; }
@@ -72,16 +73,18 @@ a.go span { font-family: 'Cubic11', monospace; font-size: 17px; letter-spacing: 
 .top { margin: -72px 0 64px 148px; }
 @media (max-width: 760px) { .top { margin: -40px 0 40px; } }
 
-/* one language at a time (lang.css) */
-.langbar { display: flex; justify-content: flex-end; margin: -56px 0 32px; }
-[data-l] section > h2 .zh { font-size: 16px; line-height: 1.9; }
+/* one language at a time (lang.css). Chinese text is set in BORA TC (IBM Plex Sans TC) at the size of the English;
+   Cubic 11 stays for the instrument's name, at 22 px, twice its 11-dot grid. */
+[data-l] .zh { font-family: 'BORA TC', 'Cubic11', sans-serif; font-size: 16px; line-height: 1.95; letter-spacing: .02em; }
 [data-l] section .zh { margin-top: 0; }
-.zh .src { font-family: 'Cubic11', monospace; font-size: 17px; line-height: 1.8; }
-.zh.sub { font-size: 22px; margin-bottom: 4px; }
-[data-l] section .zh.sub { margin-top: 26px; }
-.zh.note { font-size: 17px; color: #bdb6a6; line-height: 1.8; }
-.mast .l2[lang|=zh] { font-family: 'S1', 'Cubic11', monospace; }
-a.go .zh, .rec .st .zh { font-family: 'S1', 'Cubic11', monospace; }
-a.go .zh { font-size: 17px; line-height: inherit; margin: 0; }
+[data-l] .zh .big { font-size: 20px; line-height: 1.7; }
+.langbar { display: flex; justify-content: flex-end; margin: -56px 0 32px; }
+[data-l] section > h2 .zh { font-size: 14px; line-height: 2.2; }
+[data-l] .zh .src, [data-l] .zh.note { font-family: inherit; font-size: 14px; line-height: 1.85; margin-bottom: 10px; }
+[data-l] .zh.note { font-family: 'BORA TC', 'Cubic11', sans-serif; color: #bdb6a6; }
+[data-l] section .zh.sub { font-size: 16px; margin: 26px 0 4px; }
+[data-l] section .zh.sub:first-of-type { margin-top: 0; }
+.mast .l2[lang|=zh], [data-l] a.go .zh, [data-l] .rec .st .zh { font-family: 'S1', 'BORA TC', 'Cubic11', sans-serif; font-size: 15px; }
+[data-l] a.go .zh { line-height: inherit; margin: 0; }
 a.go span[lang=en] { font: inherit; letter-spacing: inherit; margin: 0; }
 @media (max-width: 760px) { .langbar { margin: -28px 0 22px; } }

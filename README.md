@@ -32,12 +32,12 @@ This repo must keep its name: it is the account's user site, and `/katachi/` dep
 
 - Pages speak inside the bureau's world; real names appear only in the legal line at the foot (W-1).
 - No city, country or local time zone; the address is EARTH · SOL · 51R; times are UTC date-time groups (W-2).
-- Latin text in S-1 (the house lettering, V1), Chinese in Cubic 11. No system faces. Citations use spaces, not slashes.
+- Latin text in S-1 (the house lettering, V1), Chinese text in IBM Plex Sans TC (subset named BORA TEXT TC); the instruments' own names in Cubic 11. No system faces. Citations use spaces, not slashes.
 
 ## Build
 
 `python3 tools/build_fonts.py` (needs `fonttools`, `skia-pathops`, `brotli`) writes `fonts/s1-v1.woff2` from
-`tools/s1_master_5x7.txt` and subsets `tools/Cubic_11.ttf` to the characters the pages use, into `fonts/cubic11-site.woff2`.
+`tools/s1_master_5x7.txt` and subsets `tools/Cubic_11.ttf` to the characters the pages use, into `fonts/cubic11-site.woff2`, and `tools/IBMPlexSansTC-Regular.woff2` into `fonts/text-tc.woff2`.
 Run it again after changing any Chinese text. The site has no other build step.
 
 ## Assets
@@ -47,4 +47,4 @@ Run it again after changing any Chinese text. The site has no other build step.
 
 ## Licences
 
-Site text, marks and S-1: (C) 2026 Jeffrey Lee, all rights reserved. Cubic 11: see `licenses/Cubic-11-OFL.txt`.
+Site text, marks and S-1: (C) 2026 Jeffrey Lee, all rights reserved. Cubic 11: see `licenses/Cubic-11-OFL.txt`. IBM Plex Sans TC: see `licenses/IBM-Plex-Sans-TC-OFL.txt`.

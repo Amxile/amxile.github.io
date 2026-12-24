@@ -8,4 +8,4 @@ html[data-l=zh] body [lang|=zh] { margin-left: 0 !important; }   /* no longer be
 .lang button:hover { background: none; color: #ece7da; }
 .lang button[aria-pressed=true] { color: #ece7da; border-bottom-color: #d8c9a0; }
 .lang button:focus-visible { outline: 1px solid #d8c9a0; outline-offset: 4px; }
-.lang button[value=zh] { font-family: 'Cubic11', monospace; font-size: 14px; line-height: 1.55; letter-spacing: 0; }
+.lang button[value=zh] { font-family: 'BORA TC', 'Cubic11', sans-serif; font-size: 13px; line-height: 1.65; letter-spacing: 0; }

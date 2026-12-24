@@ -1,4 +1,4 @@
-"""Build the site's two web fonts.
+"""Build the site's three web fonts.
 
 S-1 (the bureau's house lettering, V1: 5 x 7 grid, pen 0.80) is drawn from tools/s1_master_5x7.txt with the
 construction rules of the identity generator (Amxile/bureau-of-observation, generators/marks/id1.py):
@@ -6,7 +6,11 @@ R7 orthogonal neighbours first, a diagonal only when both shared orthogonal cell
 (limit 3); free ends extended half a pen (R9); proportional advance = ink width + 1 cell, space 3 cells (R10).
 The middle dot and the macron vowels follow ID-1. Additions for the website are marked WEB below.
 
-Cubic 11 (SIL OFL 1.1, ACh-K/Cubic-11) is subset to the CJK characters the pages use.
+Cubic 11 (SIL OFL 1.1, ACh-K/Cubic-11) is subset to the CJK characters the pages use. It is a bitmap face on an 11-dot
+grid: crisp only at multiples of 11 px, so it is kept for the names of the instruments, as their own screens show them.
+
+Chinese text is IBM Plex Sans TC Regular (SIL OFL 1.1, @ibm/plex-sans-tc 1.1.1), subset to the characters the pages use plus
+ASCII. "Plex" is a reserved font name, so the subset is named BORA TEXT TC.
 
 usage: python3 tools/build_fonts.py            (run from the repository root)
 """
@@ -175,6 +179,17 @@ def build_cubic(dst, text):
     f.flavor = 'woff2'; f.save(dst)
 
 
+def build_text(dst, text):
+    f = TTFont(ROOT / 'tools/IBMPlexSansTC-Regular.woff2')
+    opts = subset.Options(); opts.flavor = 'woff2'; opts.layout_features = ['kern', 'palt', 'locl', 'ccmp']; opts.name_IDs = [0, 1, 2, 3, 4, 5, 6, 13, 14]
+    opts.drop_tables += ['meta']
+    sub = subset.Subsetter(opts); sub.populate(text=text); sub.subset(f)
+    for r in f['name'].names:
+        new = {1: 'BORA TEXT TC', 3: 'BORA TEXT TC subset', 4: 'BORA TEXT TC', 6: 'BORATextTC'}.get(r.nameID)
+        if new: r.string = new
+    f.flavor = 'woff2'; f.save(dst)
+
+
 if __name__ == '__main__':
     # rinko/scope (the instrument) and rinko/report carry their own fonts; they are not part of the site font.
     OWN_FONTS = {ROOT / 'rinko/scope', ROOT / 'rinko/report'}
@@ -183,6 +198,7 @@ if __name__ == '__main__':
     cjk = ''.join(sorted(set(c for c in text if ord(c) >= 0x2E80 or c in '，。、：；「」（）·')))
     n = build_s1(ROOT / 'fonts/s1-v1.woff2')
     build_cubic(ROOT / 'fonts/cubic11-site.woff2', cjk + '0123456789')
+    build_text(ROOT / 'fonts/text-tc.woff2', cjk + ''.join(map(chr, range(32, 127))) + 'ŌĀĒ·–—‘’“”→←↑↓')
     missing = sorted(set(c for c in re.sub(r'<[^>]*>', '', text) if c.isupper() and c.isascii()) - set(S1))
     print(f'S-1: {n} glyphs; Cubic 11 subset: {len(cjk)} CJK characters; ASCII capitals not in S-1: {missing}')
-    for f in ('s1-v1.woff2', 'cubic11-site.woff2'): print(f, (ROOT / 'fonts' / f).stat().st_size, 'bytes')
+    for f in ('s1-v1.woff2', 'cubic11-site.woff2', 'text-tc.woff2'): print(f, (ROOT / 'fonts' / f).stat().st_size, 'bytes')
