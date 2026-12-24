@@ -71,3 +71,17 @@ a.go:hover, a.go:focus-visible { background: var(--paper); outline: 0; }
 a.go span { font-family: 'Cubic11', monospace; font-size: 17px; letter-spacing: .04em; margin-left: 12px; }
 .top { margin: -72px 0 64px 148px; }
 @media (max-width: 760px) { .top { margin: -40px 0 40px; } }
+
+/* one language at a time (lang.css) */
+.langbar { display: flex; justify-content: flex-end; margin: -56px 0 32px; }
+[data-l] section > h2 .zh { font-size: 16px; line-height: 1.9; }
+[data-l] section .zh { margin-top: 0; }
+.zh .src { font-family: 'Cubic11', monospace; font-size: 17px; line-height: 1.8; }
+.zh.sub { font-size: 22px; margin-bottom: 4px; }
+[data-l] section .zh.sub { margin-top: 26px; }
+.zh.note { font-size: 17px; color: #bdb6a6; line-height: 1.8; }
+.mast .l2[lang|=zh] { font-family: 'S1', 'Cubic11', monospace; }
+a.go .zh, .rec .st .zh { font-family: 'S1', 'Cubic11', monospace; }
+a.go .zh { font-size: 17px; line-height: inherit; margin: 0; }
+a.go span[lang=en] { font: inherit; letter-spacing: inherit; margin: 0; }
+@media (max-width: 760px) { .langbar { margin: -28px 0 22px; } }

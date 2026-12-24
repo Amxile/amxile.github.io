@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -171,6 +171,13 @@ h1 { font-weight: normal; font-size: clamp(22px, 6vw, 34px); line-height: 1.45; 
 @media (min-width: 1000px) { .wrap { max-width: 1040px; } .hero { max-width: 680px; margin-left: auto; margin-right: auto; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } .get { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0 28px; } }
 
+.bar .r { display: flex; gap: 26px; align-items: baseline; }
+.get b.zh { font-size: 17px; }
+.h1zh { font-family: 'S1', 'Cubic11', monospace; letter-spacing: .02em; }
+h1[lang=en] { margin-bottom: 12px; }
+.lede[lang=en] { font-size: 14px; color: #bdb6a6; }
+@media (min-width: 1000px) { h1[lang=en] { margin-bottom: 22px; } .lede[lang=en] { font-size: 16px; } }
+
 /* after the release: the instrument first, then the address for the next ones */
 .open { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: 22px 0 0; }
 .open .go { background: var(--sig); color: var(--ink); text-decoration: none; letter-spacing: .16em; padding: 12px 22px; line-height: 1.9; }
@@ -214,13 +221,15 @@ h1 { font-weight: normal; font-size: clamp(22px, 6vw, 34px); line-height: 1.45; 
   .get { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0 36px; }
 }
 </style>
+<link rel="stylesheet" href="/assets/lang.css">
+<script src="/assets/lang.js"></script>
 </head>
 <body>
 <canvas id="sand"></canvas>
 <div class="veil"></div>
 
 <div class="wrap">
-  <div class="bar"><span class="rec">RECEIVING</span><span id="dtg">&nbsp;</span></div>
+  <div class="bar"><span class="rec">RECEIVING</span><span class="r"><span class="lang" role="group" aria-label="LANGUAGE" translate="no"><button type="button" value="en">EN</button><button type="button" value="zh">中文</button></span><span id="dtg">&nbsp;</span></span></div>
 
   <header class="head">
   <svg class="seal" viewBox="45 45 510 510" aria-label="SEAL OF THE BUREAU OF OBSERVATION">
@@ -249,24 +258,24 @@ h1 { font-weight: normal; font-size: clamp(22px, 6vw, 34px); line-height: 1.45; 
 
   <section class="hero">
     <p class="kick">INST 1897 · MADE BY SUSAKU COMPANY LIMITED · IN SERVICE</p>
-    <h1>RINKŌ SCOPE IS IN SERVICE.</h1>
-    <p class="h1zh zh">第一台儀器，已經啟用。</p>
-    <p class="lede">A CATHODE-RAY OSCILLOSCOPE FOR SOUND, REBUILT IN SOFTWARE. FREE TO USE, IN CHROME ON A COMPUTER.</p>
-    <p class="lede zh">一台數位化的示波器，把聲音畫成光。免費使用，請用電腦的 Chrome 開啟。</p>
-    <p class="open"><a class="go" href="/rinko/scope/">OPEN RINKŌ SCOPE<span class="zh">開啟儀器</span></a><a class="read" href="/rinko/">READ FIRST<span class="zh">先看說明</span></a></p>
+    <h1 lang="en">RINKŌ SCOPE IS IN SERVICE.</h1>
+    <h1 class="h1zh" lang="zh-Hant">RINKŌ SCOPE，已經啟用。</h1>
+    <p class="lede" lang="en">A CATHODE-RAY OSCILLOSCOPE FOR SOUND, REBUILT IN SOFTWARE. FREE TO USE, IN CHROME ON A COMPUTER.</p>
+    <p class="lede zh" lang="zh-Hant">一台數位化的示波器，把聲音畫成光。免費使用，請用電腦的 Chrome 開啟。</p>
+    <p class="open"><a class="go" href="/rinko/scope/"><span lang="en">OPEN RINKŌ SCOPE</span><span class="zh" lang="zh-Hant">開啟儀器</span></a><a class="read" href="/rinko/"><span lang="en">READ FIRST</span><span class="zh" lang="zh-Hant">先看說明</span></a></p>
 
     <div class="form" id="form">
       <div class="stamp">INGESTED</div>
       <form id="f" novalidate>
-        <p class="next">TWO MORE INSTRUMENTS ARE COMING.<span class="zh">還有兩台儀器。留下信箱，公開時先通知您。</span></p>
-        <div class="lbl">RECEIVING ADDRESS <span class="zh">您的信箱</span></div>
+        <p class="next"><span lang="en">TWO MORE INSTRUMENTS ARE COMING.</span><span class="zh" lang="zh-Hant">還有兩台儀器。留下信箱，公開時先通知您。</span></p>
+        <div class="lbl"><span lang="en">RECEIVING ADDRESS</span><span class="zh" lang="zh-Hant">您的信箱</span></div>
         <div class="hp" aria-hidden="true"><label>LEAVE EMPTY <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
       <div class="field"><span>&gt;</span><input type="email" id="email" placeholder="name@example.com" autocomplete="email" inputmode="email" required></div>
         <div class="err" id="err"></div>
-        <button type="submit">TELL ME FIRST<span class="zh">先通知我</span></button>
-        <div class="terms">ACCESS: NOREPLY. THE ADDRESS IS USED ONLY FOR NEWS OF THE INSTRUMENTS.
-          <span class="zh">只在有新消息時寫信給您，不寄廣告；您的信箱也只用在這裡。</span></div>
-      <div class="privacy">THE ADDRESS IS NOT SHARED. TO REMOVE IT, WRITE TO TOMISAKE@ICLOUD.COM.<span class="zh">您的信箱不會提供給任何人。想刪除登記，請寫信到 tomisake@icloud.com。</span></div>
+        <button type="submit"><span lang="en">TELL ME FIRST</span><span class="zh" lang="zh-Hant">先通知我</span></button>
+        <div class="terms"><span lang="en">ACCESS: NOREPLY. THE ADDRESS IS USED ONLY FOR NEWS OF THE INSTRUMENTS.</span>
+          <span class="zh" lang="zh-Hant">只在有新消息時寫信給您，不寄廣告；您的信箱也只用在這裡。</span></div>
+      <div class="privacy"><span lang="en">THE ADDRESS IS NOT SHARED. TO REMOVE IT, WRITE TO TOMISAKE@ICLOUD.COM.</span><span class="zh" lang="zh-Hant">您的信箱不會提供給任何人。想刪除登記，請寫信到 tomisake@icloud.com。</span></div>
       </form>
       <div class="tx" id="tx">TRANSMITTING TO STATION RES 51R<canvas id="msg"></canvas><div class="cap" id="cap"></div></div>
       <div class="receipt" id="rc"><canvas id="msg2"></canvas>
@@ -274,33 +283,33 @@ h1 { font-weight: normal; font-size: clamp(22px, 6vw, 34px); line-height: 1.45; 
         <div class="row"><span>RECORD</span><b id="rc-n"></b></div>
         <div class="row"><span>FIXITY</span><b id="rc-h"></b></div>
         <div class="row"><span>ACCESS</span><b>NOREPLY</b></div>
-        <div class="big">RECEIVED. WHEN THERE IS NEWS, YOU WILL HEAR IT FIRST.</div>
-        <div class="big zh">收到了。有任何新消息，會第一時間通知您。</div>
-      <div class="terms" id="rc-again" style="display:none">THIS ADDRESS WAS ALREADY RECEIVED. <span class="zh">這個信箱之前已經登記過了。</span></div>
+        <div class="big" lang="en">RECEIVED. WHEN THERE IS NEWS, YOU WILL HEAR IT FIRST.</div>
+        <div class="big zh" lang="zh-Hant">收到了。有任何新消息，會第一時間通知您。</div>
+      <div class="terms" id="rc-again" style="display:none"><span lang="en">THIS ADDRESS WAS ALREADY RECEIVED.</span><span class="zh" lang="zh-Hant">這個信箱之前已經登記過了。</span></div>
       </div>
     </div>
-    <a class="down" href="#custody">WHAT IS IN CUSTODY ↓<span class="zh">保管中的儀器</span></a>
+    <a class="down" href="#custody"><span lang="en">WHAT IS IN CUSTODY ↓</span><span class="zh" lang="zh-Hant">保管中的儀器 ↓</span></a>
   </section>
 
-  <h2 id="custody"><span>IN CUSTODY</span><span class="zh">保管中的儀器</span></h2>
+  <h2 id="custody"><span lang="en">IN CUSTODY</span><span class="zh" lang="zh-Hant">保管中的儀器</span></h2>
   <div class="grid">
     <article class="card">
       <canvas class="pv" data-k="rinko"></canvas>
       <div class="cit">BORA RES 51R INST 1897</div>
       <div class="name">RINKŌ SCOPE</div>
-      <div class="cls zh">燐光観測鏡</div>
-      <p>WHAT YOU HEAR IS WHAT YOU SEE. A CATHODE-RAY OSCILLOSCOPE FOR SOUND, REBUILT IN SOFTWARE.</p>
-      <p class="zh">聽到的，就是看到的。一台數位化的示波器，把聲音畫成光。</p>
-      <a class="read" href="/rinko/scope/">→ OPEN<span class="zh">開啟儀器</span></a>
+      <div class="cls zh" lang="ja">燐光観測鏡</div>
+      <p lang="en">WHAT YOU HEAR IS WHAT YOU SEE. A CATHODE-RAY OSCILLOSCOPE FOR SOUND, REBUILT IN SOFTWARE.</p>
+      <p class="zh" lang="zh-Hant">聽到的，就是看到的。一台數位化的示波器，把聲音畫成光。</p>
+      <a class="read" href="/rinko/scope/"><span lang="en">→ OPEN</span><span class="zh" lang="zh-Hant">→ 開啟儀器</span></a>
       <div class="st on">IN SERVICE</div>
     </article>
     <article class="card">
       <canvas class="pv" data-k="katachi"></canvas>
       <div class="cit">BORA RES 51R INST 1964</div>
       <div class="name">KATACHI OSCILLATOR</div>
-      <div class="cls zh">形状発振器（試作）</div>
-      <p>THE SOUND OF A SHAPE: THE LENS READS A SHAPE, AND THE SHAPE BECOMES SOUND.</p>
-      <p class="zh">形狀的聲音。鏡頭讀取形狀，形狀變成聲音。</p>
+      <div class="cls zh" lang="ja">形状発振器（試作）</div>
+      <p lang="en">THE SOUND OF A SHAPE: THE LENS READS A SHAPE, AND THE SHAPE BECOMES SOUND.</p>
+      <p class="zh" lang="zh-Hant">形狀的聲音。鏡頭讀取形狀，形狀變成聲音。</p>
       <div class="st">SEALED</div>
     </article>
     <article class="card x" id="x">
@@ -308,22 +317,22 @@ h1 { font-weight: normal; font-size: clamp(22px, 6vw, 34px); line-height: 1.45; 
       <div class="cit">BORA RES 51R INST <span class="redact w4">0000</span></div>
       <div class="name"><span class="redact w10">WITHHELD</span></div>
       <div class="cls"><span class="redact w6">WITHHELD</span></div>
-      <p>A PICTURE GOES IN. WHAT COMES OUT IS <span class="redact w6">WITHHELD</span>.</p>
-      <p class="zh">畫面輸入之後，輸出的是 <span class="redact w4">0000</span>。</p>
+      <p lang="en">A PICTURE GOES IN. WHAT COMES OUT IS <span class="redact w6">WITHHELD</span>.</p>
+      <p class="zh" lang="zh-Hant">畫面輸入之後，輸出的是 <span class="redact w4">0000</span>。</p>
       <div class="st">IN CALIBRATION</div>
-      <div class="denied" id="denied">NOT DECLASSIFIED · <span class="zh">尚未解密</span></div>
+      <div class="denied" id="denied"><span lang="en">NOT DECLASSIFIED</span><span class="zh" lang="zh-Hant">尚未解密</span></div>
     </article>
   </div>
 
-  <h2><span>ON REGISTERING</span><span class="zh">登記之後</span></h2>
+  <h2><span lang="en">ON REGISTERING</span><span class="zh" lang="zh-Hant">登記之後</span></h2>
   <ol class="get">
-    <li><b>FIRST ACCESS</b><span>WHEN AN INSTRUMENT IS RELEASED, YOU RECEIVE ITS ADDRESS FIRST.</span><span class="zh">儀器公開當天，您會第一時間收到使用連結。</span></li>
-    <li><b>RECORDS</b><span>NOW AND THEN, A RECORD FROM THE STATION: HOW THE INSTRUMENTS ARE MADE.</span><span class="zh">偶爾寄出量測站的紀錄：儀器是怎麼做出來的。</span></li>
-    <li><b>NO NOISE</b><span>NO ADVERTISING. TO BE REMOVED, WRITE AND THE ADDRESS IS ERASED.</span><span class="zh">不寄廣告。想退出，寫信告訴我們，信箱就會刪除。</span></li>
+    <li><b lang="en">FIRST ACCESS</b><b class="zh" lang="zh-Hant">先收到</b><span lang="en">WHEN AN INSTRUMENT IS RELEASED, YOU RECEIVE ITS ADDRESS FIRST.</span><span class="zh" lang="zh-Hant">儀器公開當天，您會第一時間收到使用連結。</span></li>
+    <li><b lang="en">RECORDS</b><b class="zh" lang="zh-Hant">紀錄</b><span lang="en">NOW AND THEN, A RECORD FROM THE STATION: HOW THE INSTRUMENTS ARE MADE.</span><span class="zh" lang="zh-Hant">偶爾寄出量測站的紀錄：儀器是怎麼做出來的。</span></li>
+    <li><b lang="en">NO NOISE</b><b class="zh" lang="zh-Hant">不打擾</b><span lang="en">NO ADVERTISING. TO BE REMOVED, WRITE AND THE ADDRESS IS ERASED.</span><span class="zh" lang="zh-Hant">不寄廣告。想退出，寫信告訴我們，信箱就會刪除。</span></li>
   </ol>
-  <a class="again" href="#form">REGISTER ↑<span class="zh">回到登記</span></a>
+  <a class="again" href="#form"><span lang="en">REGISTER ↑</span><span class="zh" lang="zh-Hant">回到登記 ↑</span></a>
 
-  <h2><span>STATION LOG</span><span class="zh">量測站紀錄</span></h2>
+  <h2><span lang="en">STATION LOG</span><span class="zh" lang="zh-Hant">量測站紀錄</span></h2>
   <div class="log" id="log"></div>
 
   <footer>
@@ -419,7 +428,7 @@ h1 { font-weight: normal; font-size: clamp(22px, 6vw, 34px); line-height: 1.45; 
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var v = em.value.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.innerHTML = 'ADDRESS NOT RECOGNISED · <span class="zh">這個信箱格式不對</span>'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { err.innerHTML = '<span lang="en">ADDRESS NOT RECOGNISED</span><span class="zh" lang="zh-Hant">這個信箱格式不對</span>'; return; }
     err.textContent = '';
     if (document.getElementById('hp').value) return;
     f.style.display = 'none';
@@ -434,9 +443,9 @@ h1 { font-weight: normal; font-size: clamp(22px, 6vw, 34px); line-height: 1.45; 
       tx.style.display = 'none';
       if (res.error) {
         f.style.display = 'block';
-        err.innerHTML = res.error === 'email' ? 'ADDRESS NOT RECOGNISED · <span class="zh">這個信箱格式不對</span>'
-          : res.error === 'rate' ? 'TOO MANY SIGNALS. TRY AGAIN LATER · <span class="zh">稍後再試一次</span>'
-          : 'NO SIGNAL. TRY AGAIN · <span class="zh">訊號中斷，請再試一次</span>';
+        err.innerHTML = res.error === 'email' ? '<span lang="en">ADDRESS NOT RECOGNISED</span><span class="zh" lang="zh-Hant">這個信箱格式不對</span>'
+          : res.error === 'rate' ? '<span lang="en">TOO MANY SIGNALS. TRY AGAIN LATER</span><span class="zh" lang="zh-Hant">稍後再試一次</span>'
+          : '<span lang="en">NO SIGNAL. TRY AGAIN</span><span class="zh" lang="zh-Hant">訊號中斷，請再試一次</span>';
         return;
       }
       keep();

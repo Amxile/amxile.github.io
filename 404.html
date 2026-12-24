@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,10 +21,11 @@ body { font-family: 'S1', 'Cubic11', monospace; font-size: 13px; line-height: 1.
   padding: max(24px, env(safe-area-inset-top)) 28px max(26px, env(safe-area-inset-bottom)); }
 .bar { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .14em; color: var(--dim); }
 .bar .on { color: var(--sig); }
+.bar { align-items: baseline; } .bar .r { display: flex; gap: 24px; align-items: baseline; } .bar .lang { pointer-events: auto; }
 .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
 h1 { font-weight: normal; font-size: 17px; line-height: 1.7; letter-spacing: .1em; margin: 0; }
-h1 .zh { display: block; font-size: 20px; line-height: 1.6; }
-#say { color: var(--dim); font-size: 11px; margin: 10px 0 0; min-height: 4.6em; }
+h1 .zh { font-family: 'S1', 'Cubic11', monospace; display: block; font-size: 20px; line-height: 1.6; }
+#say { color: var(--dim); font-size: 11px; margin: 10px 0 0; min-height: 2.6em; }
 #say .zh { display: block; font-size: 15px; color: #bdb6a6; }
 .home { pointer-events: auto; color: var(--paper); text-decoration: none; border: 1px solid var(--paper); padding: 11px 20px; white-space: nowrap; letter-spacing: .16em; }
 .home:hover, .home:focus-visible { background: var(--paper); color: var(--ink); outline: 0; }
@@ -35,17 +36,19 @@ h1 .zh { display: block; font-size: 20px; line-height: 1.6; }
   .home { text-align: center; }
 }
 </style>
+<link rel="stylesheet" href="/assets/lang.css">
+<script src="/assets/lang.js"></script>
 </head>
 <body>
 <canvas id="tube" aria-hidden="true"></canvas>
 <div class="page">
-  <div class="bar"><span id="lock">NO SIGNAL</span><span id="knobs">&nbsp;</span></div>
+  <div class="bar"><span id="lock">NO SIGNAL</span><span class="r"><span id="knobs">&nbsp;</span><span class="lang" role="group" aria-label="LANGUAGE" translate="no"><button type="button" value="en">EN</button><button type="button" value="zh">中文</button></span></span></div>
   <div class="foot">
     <div>
-      <h1>404 · NOTHING TRANSMITS AT THIS ADDRESS.<span class="zh">這個位址沒有訊號。</span></h1>
-      <p id="say">MOVE TO TUNE THE PICTURE.<span class="zh">移動游標或手指，把畫面調準。</span></p>
+      <h1><span lang="en">404 · NOTHING TRANSMITS AT THIS ADDRESS.</span><span class="zh" lang="zh-Hant">404 · 這個位址沒有訊號。</span></h1>
+      <p id="say"><span lang="en">MOVE TO TUNE THE PICTURE.</span><span class="zh" lang="zh-Hant">移動游標或手指，把畫面調準。</span></p>
     </div>
-    <a class="home" href="/">RETURN TO THE STATION<span class="zh">回首頁</span></a>
+    <a class="home" href="/"><span lang="en">RETURN TO THE STATION</span><span class="zh" lang="zh-Hant">回首頁</span></a>
   </div>
 </div>
 <script>
@@ -156,7 +159,7 @@ h1 .zh { display: block; font-size: 20px; line-height: 1.6; }
   addEventListener('keydown', function (e) { var d = { ArrowLeft: [-.05, 0], ArrowRight: [.05, 0], ArrowUp: [0, -.05], ArrowDown: [0, .05] }[e.key]; if (!d) return;
     e.preventDefault(); knob[0] = Math.max(-1, Math.min(1, knob[0] + d[0])); knob[1] = Math.max(-1, Math.min(1, knob[1] + d[1])); touched = performance.now(); });
   function sign(x) { return (x < 0 ? '-' : '+') + Math.abs(x).toFixed(2); }
-  function say(en, zh) { sayEl.textContent = en; var s = document.createElement('span'); s.className = 'zh'; s.textContent = zh; sayEl.appendChild(s); room(); }
+  function say(en, zh) { sayEl.textContent = ''; [['en', en], ['zh-Hant', zh]].forEach(function (l) { var s = document.createElement('span'); s.lang = l[0]; if (l[0] !== 'en') s.className = 'zh'; s.textContent = l[1]; sayEl.appendChild(s); }); room(); }
 
   var last = 0, t0 = 0;
   function step(now, dt) {

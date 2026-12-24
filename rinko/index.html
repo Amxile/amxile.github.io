@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,28 +19,34 @@
 <meta property="og:image:alt" content="RINKŌ SCOPE drawing a sound as a green figure on a cathode-ray tube">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/lang.css">
+<script src="/assets/lang.js"></script>
 </head>
 <body>
 <div class="wrap">
+<div class="langbar"><span class="lang" role="group" aria-label="LANGUAGE" translate="no"><button type="button" value="en">EN</button><button type="button" value="zh">中文</button></span></div>
 
 <header class="mast">
   <a href="/" style="border:0"><img src="/assets/seal.svg" alt="BUREAU OF OBSERVATION"></a>
   <div>
     <div class="l2">BORA RES 51R INST 1897</div>
     <div class="l1">RINKŌ SCOPE</div>
-    <div class="l3" style="font-family:'Cubic11',monospace;font-size:22px;letter-spacing:0">燐光観測鏡</div>
-    <div class="l2">MADE BY SUSAKU COMPANY LIMITED · IN USE AT THE BUREAU OF OBSERVATION</div>
+    <div class="l3" style="font-family:'Cubic11',monospace;font-size:22px;letter-spacing:0" lang="ja">燐光観測鏡</div>
+    <div class="l2" lang="en">MADE BY SUSAKU COMPANY LIMITED · IN USE AT THE BUREAU OF OBSERVATION</div>
+    <div class="l2" lang="zh-Hant">SUSAKU COMPANY LIMITED 製造 · 觀測局使用</div>
   </div>
 </header>
 
-<p class="top"><a class="go" href="/rinko/scope/">OPEN RINKŌ SCOPE<span>開啟儀器</span></a></p>
+<p class="top"><a class="go" href="/rinko/scope/"><span lang="en">OPEN RINKŌ SCOPE</span><span class="zh" lang="zh-Hant">開啟 RINKŌ SCOPE</span></a></p>
 
 <section>
-  <h2>THE INSTRUMENT</h2>
+  <h2><span lang="en">THE INSTRUMENT</span><span class="zh" lang="zh-Hant">這台儀器</span></h2>
   <div>
+    <div lang="en">
     <p class="big">WHAT YOU HEAR IS WHAT YOU SEE.</p>
     <p>A CATHODE-RAY OSCILLOSCOPE FOR SOUND, REBUILT IN SOFTWARE. IT RUNS IN THE BROWSER. THE SIZE OF THE SPOT, THE COLOUR OF THE PHOSPHOR AND ITS AFTERGLOW ARE COMPUTED FROM THE DATA OF REAL INSTRUMENTS. IT SHOWS X-Y FIGURES, WAVEFORM, SPECTRUM AND LOUDNESS.</p>
-    <div class="zh">
+    </div>
+    <div class="zh" lang="zh-Hant">
       <p>聽到的，就是看到的。</p>
       <p>一台數位化的示波器，專門用來看聲音。它用軟體重現老式的映像管，在瀏覽器裡就能使用。光點的大小、螢光粉的顏色與餘輝，都依真實儀器的資料計算。可以看 XY 圖形、波形、頻譜與響度。</p>
     </div>
@@ -48,47 +54,54 @@
 </section>
 
 <section>
-  <h2>HOW TO LOOK</h2>
+  <h2><span lang="en">HOW TO LOOK</span><span class="zh" lang="zh-Hant">怎麼看</span></h2>
   <div>
+    <div lang="en">
     <p>NOTHING ON THE SCREEN IS DRAWN IN ADVANCE. WHERE THE SPOT MOVES SLOWLY IT IS BRIGHTER; WHERE IT MOVES FAST IT IS DIMMER. LISTEN, AND TRY TO FIND WHICH SOUND IS PUSHING WHICH LINE.</p>
-    <div class="zh"><p>畫面上不會有任何事先畫好的圖。光點走得慢的地方比較亮，走得快的地方比較暗。試著一邊聽、一邊找出是哪個聲音在推動哪一條線。</p></div>
+    </div>
+    <div class="zh" lang="zh-Hant"><p>畫面上不會有任何事先畫好的圖。光點走得慢的地方比較亮，走得快的地方比較暗。試著一邊聽、一邊找出是哪個聲音在推動哪一條線。</p></div>
   </div>
 </section>
 
 <section id="tested">
-  <h2>TESTED</h2>
+  <h2><span lang="en">TESTED</span><span class="zh" lang="zh-Hant">測試</span></h2>
   <div>
+    <div lang="en">
     <p class="big">85 CHECKS, ALL WITHIN TOLERANCE.</p>
     <p>THE LOUDNESS AND TRUE-PEAK READINGS WERE TESTED WITH THE OFFICIAL FILES OF TWO INTERNATIONAL BODIES: 66 CHECKS OF THE EBU (TECH 3341 AND 3342) AND 19 OF THE ITU (BS.2217-2).</p>
     <p class="src">LARGEST ERROR: LOUDNESS 0.05 LU (ALLOWED 0.1), TRUE PEAK 0.17 DB (ALLOWED +0.2 / -0.4), LOUDNESS RANGE 0.02 LU (ALLOWED 1).<br>TESTED BY THE MAKERS, DECEMBER 2026. MONO AND STEREO; SURROUND IS NOT SUPPORTED.</p>
-    <div class="zh">
+    </div>
+    <div class="zh" lang="zh-Hant">
       <p>85 項測試，全部在容許的誤差內。</p>
-      <p>響度與真峰值的讀數，用兩個國際組織的官方測試檔測過：EBU（歐洲廣播聯盟）66 項，ITU（國際電信聯盟）19 項。測試由製作者自己進行，2026 年 12 月；單聲道與立體聲。</p>
+      <p>響度與真峰值的讀數，用兩個國際組織的官方測試檔測過：EBU（歐洲廣播聯盟）66 項，ITU（國際電信聯盟）19 項。測試由製作者自己進行，2026 年 12 月；單聲道與立體聲，不支援環繞聲。</p>
+      <p class="src">最大誤差：響度 0.05 LU（容許 0.1），真峰值 0.17 dB（容許 +0.2 / -0.4），響度範圍 0.02 LU（容許 1）。</p>
     </div>
   </div>
 </section>
 
 <section>
-  <h2>SOURCES</h2>
+  <h2><span lang="en">SOURCES</span><span class="zh" lang="zh-Hant">資料來源</span></h2>
   <div>
-    <p>TUBE AND PHOSPHOR</p>
+    <p lang="en">TUBE AND PHOSPHOR</p><p class="zh sub" lang="zh-Hant">映像管與螢光粉</p>
+    <p class="zh note" lang="zh-Hant">螢光粉的顏色依 1961 年 RCA 色度資料；亮度與餘輝依 1966 年 Tektronix 螢光粉表；光點與線寬依 Tektronix 606 等手冊；長餘輝螢光粉的累積依 Dyall 1948 年 MIT 的量測報告。</p>
     <p class="src">RCA, PHOSPHOR CHROMATICITY DATA (TPM-1508A), 1961.<br>TEKTRONIX, CRT DATA: PHOSPHOR REFERENCE TABLE (REV. C) AND PHOSPHOR DECAY TABLE (REV. A), 1966.<br>TEKTRONIX, 606 MONITOR INSTRUCTION MANUAL (070-2025-00).<br>TEKTRONIX, T5470 PERFORMANCE CURVES, 1964.<br>TEKTRONIX, CIRCUIT CONCEPTS: CATHODE-RAY TUBES (062-0852-01).<br>TEKTRONIX, 7503 OPERATORS MANUAL.<br>TEKTRONIX, C-50 CAMERA MANUAL (070-1011-03).<br>W. T. DYALL, A STUDY OF THE PERSISTENCE CHARACTERISTICS OF VARIOUS CATHODE RAY TUBE PHOSPHORS. MIT RLE TECHNICAL REPORT 56, 1948.<br>HEWLETT-PACKARD, APPLICATION NOTE 25, 1961.</p>
-    <p>SOUND MEASUREMENT</p>
+    <p lang="en">SOUND MEASUREMENT</p><p class="zh sub" lang="zh-Hant">聲音的量測</p>
+    <p class="zh note" lang="zh-Hant">響度、真峰值、響度範圍依 ITU-R 與 EBU 的標準，峰值電平表與 1/3 八度頻帶依 IEC。</p>
     <p class="src">ITU-R BS.1770-5 (2023), BS.1771-1 (2012), REPORT BS.2217-2 (2016).<br>EBU R 128 V5.0 AND SUPPLEMENT 2 V3, TECH 3341 V4.0, TECH 3342 V4.0 (2023); R 68-2000.<br>IEC TR 60268-18:1995. IEC 61260-1:2014.</p>
-    <p>PICTURE</p>
+    <p lang="en">PICTURE</p><p class="zh sub" lang="zh-Hant">畫面顏色</p>
+    <p class="zh note" lang="zh-Hant">依 W3C 與 ITU-R 的色彩標準。</p>
     <p class="src">W3C, CSS COLOR MODULE LEVEL 4. ITU-R BT.709-6. IEC 61966-2-1 (SRGB).</p>
-    <div class="zh"><p>映像管與螢光粉：螢光粉的顏色依 1961 年 RCA 色度資料；亮度與餘輝依 1966 年 Tektronix 螢光粉表；光點與線寬依 Tektronix 606 等手冊；長餘輝螢光粉的累積依 Dyall 1948 年 MIT 的量測報告。聲音的量測：響度、真峰值、響度範圍依 ITU-R 與 EBU 的標準，峰值電平表與 1/3 八度頻帶依 IEC。畫面顏色依 W3C 與 ITU-R 的色彩標準。</p></div>
   </div>
 </section>
 
 <section id="observation">
-  <h2>OBSERVATION</h2>
+  <h2><span lang="en">OBSERVATION</span><span class="zh" lang="zh-Hant">觀測紀錄</span></h2>
   <div>
     <div class="rec">
       <div>
         <div class="cit">BORA RES 51R OBS 1897</div>
         <div class="name">OBSERVATION: UNIDENTIFIED</div>
-        <div class="st">OBSERVED WITH RINKŌ SCOPE · 34' 28"<div class="zh">以 RINKŌ SCOPE 觀測 · 34' 28"</div></div>
+        <div class="st"><span lang="en">OBSERVED WITH RINKŌ SCOPE · 34' 28"</span><div class="zh" lang="zh-Hant">以 RINKŌ SCOPE 觀測 · 34' 28"</div></div>
       </div>
     </div>
     <p>.01&nbsp;&nbsp;INVENTION<br>.02&nbsp;&nbsp;FIRST LIGHT<br>.03&nbsp;&nbsp;NURSERY RHYME<br>.04&nbsp;&nbsp;TREMOR<br>.05&nbsp;&nbsp;SQUARE<br>.06&nbsp;&nbsp;EDGAR<br>.07&nbsp;&nbsp;PLASMA<br>.08&nbsp;&nbsp;ANTHEM</p>
@@ -96,33 +109,39 @@
 </section>
 
 <section>
-  <h2>ACCESS</h2>
+  <h2><span lang="en">ACCESS</span><span class="zh" lang="zh-Hant">開始使用</span></h2>
   <div>
+    <div lang="en">
     <p class="big">OPEN. FREE TO USE.</p>
     <p>USE CHROME ON A COMPUTER.</p>
-    <div class="zh"><p>已經開放，免費使用。請用電腦的 Chrome 開啟。</p></div>
-    <p><a class="go" href="/rinko/scope/">OPEN RINKŌ SCOPE<span>開啟儀器</span></a></p>
+    </div>
+    <div class="zh" lang="zh-Hant"><p>已經開放，免費使用。請用電腦的 Chrome 開啟。</p></div>
+    <p><a class="go" href="/rinko/scope/"><span lang="en">OPEN RINKŌ SCOPE</span><span class="zh" lang="zh-Hant">開啟 RINKŌ SCOPE</span></a></p>
   </div>
 </section>
 
 <section id="blackhole">
-  <h2>SOUND FROM YOUR COMPUTER</h2>
+  <h2><span lang="en">SOUND FROM YOUR COMPUTER</span><span class="zh" lang="zh-Hant">電腦播放的聲音</span></h2>
   <div>
+    <div lang="en">
     <p class="big">TO SEE EVERYTHING YOUR COMPUTER PLAYS, SHARE THE WHOLE SCREEN WITH ITS SOUND.</p>
     <p class="src">1. IN RINKŌ SCOPE, CHOOSE SHARE AUDIO.<br>2. CHROME ASKS WHAT TO SHARE. CHOOSE ENTIRE SCREEN, AND TURN ON THE SWITCH THAT SHARES THE SYSTEM AUDIO.<br>3. PRESS SHARE. NOW ANY APP THAT PLAYS (MUSIC, A PLAYER, A SYNTHESISER) IS DRAWN. ONLY THE SOUND IS USED; THE PICTURE OF YOUR SCREEN IS NOT KEPT.<br>WINDOWS: WORKS IN CHROME OR EDGE. MAC: NEEDS MACOS 14.2 AND CHROME 141 OR LATER. THE FIRST TIME, THE MAC MAY ASK YOU TO ALLOW CHROME UNDER SYSTEM SETTINGS → PRIVACY &amp; SECURITY → SCREEN &amp; SYSTEM AUDIO RECORDING; ALLOW IT, THEN RESTART CHROME.</p>
     <p class="big">IF NO SOUND COMES IN: A VIRTUAL CABLE.</p>
     <p>ON AN OLDER MAC, OR IF THE SWITCH IS MISSING, USE A FREE VIRTUAL AUDIO CABLE: BLACKHOLE ON A MAC, VB-CABLE ON WINDOWS.</p>
     <p class="src">MAC, BLACKHOLE 2CH (EXISTENTIAL AUDIO):<br>1. INSTALL IT FROM EXISTENTIAL.AUDIO/BLACKHOLE, OR IN TERMINAL: BREW INSTALL BLACKHOLE-2CH. RESTART.<br>2. OPEN AUDIO MIDI SETUP. ADD (+) A MULTI-OUTPUT DEVICE. TICK YOUR SPEAKERS OR HEADPHONES FIRST, THEN BLACKHOLE 2CH. TURN ON DRIFT CORRECTION FOR BLACKHOLE.<br>3. RIGHT-CLICK THE MULTI-OUTPUT DEVICE: USE THIS DEVICE FOR SOUND OUTPUT. YOU STILL HEAR EVERYTHING.<br>4. IN RINKŌ SCOPE, OPEN THE INPUT PAGE OF THE MENU (TAB), GO TO INPUT DEVICE, CHOOSE BLACKHOLE 2CH WITH THE LEFT AND RIGHT KEYS AND PRESS ENTER. CHROME ASKS ONCE TO USE IT. IF THE NAMES SHOW ONLY AS INPUT, PRESS ENTER ON DEFAULT INPUT FIRST AND ALLOW IT.<br>5. WHEN YOU ARE DONE, SET THE SOUND OUTPUT BACK TO YOUR SPEAKERS. VOLUME KEYS DO NOT WORK ON A MULTI-OUTPUT DEVICE.<br><br>WINDOWS, VB-CABLE (VB-AUDIO):<br>1. INSTALL IT FROM VB-AUDIO.COM/CABLE. RESTART.<br>2. IN SOUND SETTINGS, OPEN MORE SOUND SETTINGS → RECORDING → CABLE OUTPUT → PROPERTIES → LISTEN, TICK LISTEN TO THIS DEVICE AND PICK YOUR SPEAKERS, SO YOU STILL HEAR IT.<br>3. SET CABLE INPUT AS THE OUTPUT DEVICE.<br>4. IN RINKŌ SCOPE, CHOOSE CABLE OUTPUT AS THE INPUT DEVICE, AS IN STEP 4 ABOVE.<br>5. WHEN YOU ARE DONE, SET THE OUTPUT BACK TO YOUR SPEAKERS.</p>
-    <div class="zh"><p>想看電腦播放的所有聲音：分享整個螢幕，連同聲音。</p><p>1. 在 RINKŌ SCOPE 選「分享音訊」。<br>2. Chrome 會問您要分享什麼。選「整個螢幕」，並打開「分享系統音訊」的開關。<br>3. 按「分享」。現在電腦裡任何 App 播的聲音（音樂、播放器、合成器）都會被畫出來。RINKŌ 只用聲音，不會留下您螢幕的畫面。<br>Windows：Chrome 或 Edge 都可以。Mac：需要 macOS 14.2 和 Chrome 141 以上。第一次使用時，Mac 可能會要您到「系統設定 → 隱私權與安全性 → 螢幕與系統錄音」允許 Chrome，允許後重新打開 Chrome。</p><p>如果還是沒有聲音：用虛擬音源線。</p><p>比較舊的 Mac，或是找不到那個開關時，可以裝一條免費的虛擬音源線：Mac 用 BlackHole，Windows 用 VB-CABLE。</p><p>Mac：BlackHole 2ch（Existential Audio 製作）<br>1. 到 existential.audio/blackhole 下載安裝，或在終端機輸入 brew install blackhole-2ch，裝完重新開機。<br>2. 打開「音訊 MIDI 設定」，按 + 新增「多重輸出裝置」，先勾您的喇叭或耳機，再勾 BlackHole 2ch，並勾選 BlackHole 那一列的 Drift Correction（漂移修正）。<br>3. 在多重輸出裝置上按右鍵，選「將此裝置用於聲音輸出」。您還是聽得到所有聲音。<br>4. 在 RINKŌ SCOPE 的選單按 Tab 切到 INPUT 頁，移到「輸入裝置」，用左右鍵選 BLACKHOLE 2CH 後按 Enter，Chrome 會問一次是否允許。如果裝置名稱只顯示 INPUT，先在 DEFAULT INPUT 上按一次 Enter 並允許。<br>5. 用完把聲音輸出改回喇叭。用多重輸出裝置時，音量鍵不能調音量。</p><p>Windows：VB-CABLE（VB-Audio 製作）<br>1. 到 vb-audio.com/Cable 下載安裝，裝完重新開機。<br>2. 在「音效設定」打開「更多音效設定 → 錄製 → CABLE Output → 內容 → 接聽」，勾選「聆聽此裝置」並選您的喇叭，這樣您還聽得到聲音。<br>3. 把輸出裝置設成 CABLE Input。<br>4. 在 RINKŌ SCOPE 把輸入裝置選成 CABLE OUTPUT，方法同上面第 4 步。<br>5. 用完把輸出改回喇叭。</p></div>
+    </div>
+    <div class="zh" lang="zh-Hant"><p>想看電腦播放的所有聲音：分享整個螢幕，連同聲音。</p><p>1. 在 RINKŌ SCOPE 選「分享音訊」。<br>2. Chrome 會問您要分享什麼。選「整個螢幕」，並打開「分享系統音訊」的開關。<br>3. 按「分享」。現在電腦裡任何 App 播的聲音（音樂、播放器、合成器）都會被畫出來。RINKŌ 只用聲音，不會留下您螢幕的畫面。<br>Windows：Chrome 或 Edge 都可以。Mac：需要 macOS 14.2 和 Chrome 141 以上。第一次使用時，Mac 可能會要您到「系統設定 → 隱私權與安全性 → 螢幕與系統錄音」允許 Chrome，允許後重新打開 Chrome。</p><p>如果還是沒有聲音：用虛擬音源線。</p><p>比較舊的 Mac，或是找不到那個開關時，可以裝一條免費的虛擬音源線：Mac 用 BlackHole，Windows 用 VB-CABLE。</p><p>Mac：BlackHole 2ch（Existential Audio 製作）<br>1. 到 existential.audio/blackhole 下載安裝，或在終端機輸入 brew install blackhole-2ch，裝完重新開機。<br>2. 打開「音訊 MIDI 設定」，按 + 新增「多重輸出裝置」，先勾您的喇叭或耳機，再勾 BlackHole 2ch，並勾選 BlackHole 那一列的 Drift Correction（漂移修正）。<br>3. 在多重輸出裝置上按右鍵，選「將此裝置用於聲音輸出」。您還是聽得到所有聲音。<br>4. 在 RINKŌ SCOPE 的選單按 Tab 切到 INPUT 頁，移到「輸入裝置」，用左右鍵選 BLACKHOLE 2CH 後按 Enter，Chrome 會問一次是否允許。如果裝置名稱只顯示 INPUT，先在 DEFAULT INPUT 上按一次 Enter 並允許。<br>5. 用完把聲音輸出改回喇叭。用多重輸出裝置時，音量鍵不能調音量。</p><p>Windows：VB-CABLE（VB-Audio 製作）<br>1. 到 vb-audio.com/Cable 下載安裝，裝完重新開機。<br>2. 在「音效設定」打開「更多音效設定 → 錄製 → CABLE Output → 內容 → 接聽」，勾選「聆聽此裝置」並選您的喇叭，這樣您還聽得到聲音。<br>3. 把輸出裝置設成 CABLE Input。<br>4. 在 RINKŌ SCOPE 把輸入裝置選成 CABLE OUTPUT，方法同上面第 4 步。<br>5. 用完把輸出改回喇叭。</p></div>
   </div>
 </section>
 
 <section id="terms">
-  <h2>TERMS OF USE</h2>
+  <h2><span lang="en">TERMS OF USE</span><span class="zh" lang="zh-Hant">使用條款</span></h2>
   <div>
+    <div lang="en">
     <p class="big">FREE TO USE. NOT OPEN SOURCE.</p>
     <p>ANYONE MAY USE RINKŌ SCOPE, FREE OF CHARGE. WHAT YOU MAKE WITH IT IS YOURS TO PUBLISH AND USE, COMMERCIALLY TOO. A CREDIT, "OBSERVED WITH RINKŌ SCOPE", IS WELCOME. THE SOUND YOU PUT IN REMAINS ITS AUTHORS'. THE INSTRUMENT ITSELF, ITS CODE AND ITS FILES, MAY NOT BE MODIFIED, COPIED OR REDISTRIBUTED.</p>
-    <div class="zh"><p>免費使用，不開放原始碼。</p><p>任何人都可以免費使用 RINKŌ SCOPE。您用它製作的畫面與影片，可以自由發表與使用，包括商業用途；歡迎註明「以 RINKŌ SCOPE 觀測」。輸入的聲音，版權仍屬原作者。儀器本身，包括程式碼與檔案，不得修改、複製或再散布。</p></div>
+    </div>
+    <div class="zh" lang="zh-Hant"><p>免費使用，不開放原始碼。</p><p>任何人都可以免費使用 RINKŌ SCOPE。您用它製作的畫面與影片，可以自由發表與使用，包括商業用途；歡迎註明「以 RINKŌ SCOPE 觀測」。輸入的聲音，版權仍屬原作者。儀器本身，包括程式碼與檔案，不得修改、複製或再散布。</p></div>
   </div>
 </section>
 

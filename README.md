@@ -6,6 +6,8 @@ The website of the Bureau of Observation, served by GitHub Pages from this user-
 
 ## Pages
 
+- `assets/lang.js`, `assets/lang.css`: one language at a time on `/`, `/rinko/` and the 404 page. Text in two languages is marked `lang="en"` and
+  `lang="zh-Hant"`; names and catalogue codes carry neither and always show. `?lang=en` or `?lang=zh` in an address sets it.
 - `index.html`: the front page: RINKŌ SCOPE is open (`/rinko/scope/`); a visitor can leave an email address for the next instruments,
   posted to the Worker at `signal.bureauofobservation.com/register` (Cloudflare Worker `bora-signal` + D1; its code is in `signal/`).
   A KATACHI specimen link (format 1, `#1…`) that reaches the root is sent on to `/katachi/` with its fragment.
