@@ -39,6 +39,11 @@
 
 <p class="top"><a class="go" href="/rinko/scope/"><span lang="en">OPEN RINKŌ SCOPE</span><span class="zh" lang="zh-Hant">開啟 RINKŌ SCOPE</span></a></p>
 
+<figure class="wide" id="screen">
+  <a href="/rinko/scope/"><video src="/assets/rinko/screen.mp4" poster="/assets/rinko/screen.jpg" width="1600" height="900" muted loop playsinline preload="metadata" aria-label="RINKŌ SCOPE"></video></a>
+  <figcaption><span lang="en">THE SCREEN OF RINKŌ SCOPE. THE SOUND IS A SHORT TEST PIECE.</span><span class="zh" lang="zh-Hant">RINKŌ SCOPE 的實際畫面。聲音是一段測試用的短曲。</span></figcaption>
+</figure>
+
 <section>
   <h2><span lang="en">THE INSTRUMENT</span><span class="zh" lang="zh-Hant">這台儀器</span></h2>
   <div>
@@ -57,6 +62,15 @@
   </div>
 </section>
 
+<figure class="wide tube" id="tube">
+  <canvas role="img" aria-label="Drawing of a cathode-ray tube"></canvas>
+  <span class="lab" data-at="gun"><span lang="en">ELECTRON GUN</span><span class="zh" lang="zh-Hant">電子槍</span></span>
+  <span class="lab" data-at="r"><span lang="en">RIGHT CHANNEL: UP AND DOWN</span><span class="zh" lang="zh-Hant">右聲道：推上下</span></span>
+  <span class="lab" data-at="l"><span lang="en">LEFT CHANNEL: SIDE TO SIDE</span><span class="zh" lang="zh-Hant">左聲道：推左右</span></span>
+  <span class="lab" data-at="ph"><span lang="en">PHOSPHOR: GLOWS WHERE IT IS HIT</span><span class="zh" lang="zh-Hant">螢光粉：打到就發光</span></span>
+  <figcaption><span lang="en">INSIDE THE TUBE. TWO CHANNELS PUSH ONE SPOT, AND THE SPOT DRAWS THE SOUND. SLOWED DOWN, NOT TO SCALE.</span><span class="zh" lang="zh-Hant">映像管裡面。左右聲道一起推一個光點，光點畫出聲音。示意圖，速度放慢，比例不準。</span></figcaption>
+</figure>
+
 <section>
   <h2><span lang="en">HOW TO LOOK</span><span class="zh" lang="zh-Hant">怎麼看</span></h2>
   <div>
@@ -66,6 +80,19 @@
     <div class="zh" lang="zh-Hant"><p>圖是聲音當場畫出來的。光點走得慢，線就亮；走得快，線就暗。先放一首熟的歌，看鼓進來的時候線怎麼動。</p></div>
   </div>
 </section>
+<div class="plates">
+  <figure><img src="/assets/rinko/same.jpg" width="640" height="640" loading="lazy" alt=""><figcaption><span lang="en">LEFT AND RIGHT THE SAME: A VERTICAL LINE.</span><span class="zh" lang="zh-Hant">左右一樣：直線。</span></figcaption></figure>
+  <figure><img src="/assets/rinko/left.jpg" width="640" height="640" loading="lazy" alt=""><figcaption><span lang="en">LEFT ONLY: A SLANTED LINE.</span><span class="zh" lang="zh-Hant">只有左邊：斜線。</span></figcaption></figure>
+  <figure><img src="/assets/rinko/two.jpg" width="640" height="640" loading="lazy" alt=""><figcaption><span lang="en">ONE NOTE ON EACH SIDE, 2:3: A KNOT.</span><span class="zh" lang="zh-Hant">左右各一個音，2 比 3：一個結。</span></figcaption></figure>
+  <figure><img src="/assets/rinko/noise.jpg" width="640" height="640" loading="lazy" alt=""><figcaption><span lang="en">NOISE, LIKE A CYMBAL: IT SCATTERS.</span><span class="zh" lang="zh-Hant">像鈸那樣的雜音：散成一團。</span></figcaption></figure>
+</div>
+
+<figure class="wide" id="phosphors">
+  <img src="/assets/rinko/phosphors.jpg" width="1624" height="675" loading="lazy" alt="One waveform drawn in seven phosphor colours">
+  <div class="seven"><span>P31<br><small>0.34 MS</small></span><span>P20<br><small>0.23 MS</small></span><span>P7<br><small>0.31 MS</small></span><span>P11<br><small>0.27 MS</small></span><span>P4<br><small>0.32 MS</small></span><span>P12<br><small>210 MS</small></span><span>P14<br><small>0.44 MS</small></span></div>
+  <figcaption><span lang="en">ONE SOUND, SEVEN PHOSPHORS. EACH STRIP IS THE SAME MOMENT; ONLY THE PHOSPHOR CHANGES. P7 AND P14 FLASH IN ONE COLOUR AND FADE IN ANOTHER. BELOW EACH: THE TIME IT TAKES TO FADE TO A TENTH.</span><span class="zh" lang="zh-Hant">同一段聲音，七種螢光粉。每一格都是同一瞬間，只換了螢光粉。P7 和 P14 會先閃一種顏色，再留下另一種顏色的餘暉。圖下的數字，是亮度掉到十分之一要多久。</span></figcaption>
+</figure>
+
 
 <section id="tested">
   <h2><span lang="en">TESTED</span><span class="zh" lang="zh-Hant">測試</span></h2>
@@ -162,5 +189,10 @@
 
 </div>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b69420a77ed44f0938a0904a0654882"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/assets/tube.js" defer></script>
+<script>
+(() => { const v = document.querySelector('#screen video'), m = matchMedia('(prefers-reduced-motion: reduce)');
+  new IntersectionObserver(e => { e[0].isIntersecting && !m.matches ? v.play().catch(() => {}) : v.pause(); }, { threshold: .2 }).observe(v); })();
+</script>
 </body>
 </html>

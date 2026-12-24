@@ -45,6 +45,10 @@ Run it again after changing any Chinese text. The site has no other build step.
 `assets/seal.svg` (bureau seal, line mark), `assets/patch.png` (station patch, sand, rendered from the SVG at 160 px),
 `assets/coord.svg` (station coordinate glyph, recoloured for the dark page): from `Amxile/bureau-of-observation/marks/`.
 
+Pictures on `/rinko/` (`assets/rinko/`): made with the public build in `rinko/scope/`, through its own RENDER VIDEO at 1080p, menu
+hidden. The sound is a synthesised test piece, not a recording. `phosphors.jpg` is one moment rendered seven times, once per
+phosphor, a seventh of the width from each. `assets/tube.js` draws the tube live and is a schematic, not to scale.
+
 ## Licences
 
 Site text, marks and S-1: (C) 2026 Jeffrey Lee, all rights reserved. Cubic 11: see `licenses/Cubic-11-OFL.txt`. IBM Plex Sans TC: see `licenses/IBM-Plex-Sans-TC-OFL.txt`.

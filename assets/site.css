@@ -88,3 +88,27 @@ a.go span { font-family: 'Cubic11', monospace; font-size: 17px; letter-spacing: 
 [data-l] a.go .zh { line-height: inherit; margin: 0; }
 a.go span[lang=en] { font: inherit; letter-spacing: inherit; margin: 0; }
 @media (max-width: 760px) { .langbar { margin: -28px 0 22px; } }
+
+/* pictures on an instrument's page */
+figure { margin: 0; }
+figure img, figure video { display: block; width: 100%; height: auto; background: #000; }
+figcaption, [data-l] figcaption .zh { font-size: 13px; line-height: 1.9; color: var(--dim); }
+figcaption { margin-top: 14px; }
+.wide { width: min(1200px, 100vw - 80px); margin: 0 0 88px 50%; transform: translateX(-50%); }
+.wide > a { display: block; border: 0; }
+.plates { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin: -16px 0 88px; }
+.tube { padding-top: 8px; }
+.tube canvas { display: block; width: 100%; height: 520px; }
+.tube .lab { position: absolute; left: 0; top: 8px; white-space: nowrap; font-size: 13px; line-height: 1.6; }
+[data-l] .tube .lab .zh { font-size: 14px; line-height: 1.6; }
+.seven { display: grid; grid-template-columns: repeat(7, 1fr); margin-top: 12px; font-size: 14px; line-height: 1.6; }
+.seven small { font-size: 12px; color: var(--dim); }
+@media (max-width: 760px) {
+  .wide { width: 100vw; margin-bottom: 56px; }
+  .tube .lab { letter-spacing: 0; }
+  .wide figcaption { padding: 0 22px; }
+  .plates { grid-template-columns: 1fr 1fr; gap: 24px 14px; margin: 0 0 56px; }
+  .tube canvas { height: 330px; }
+  .tube .lab, [data-l] .tube .lab .zh { font-size: 12px; }
+  .seven { font-size: 11px; } .seven small { font-size: 9px; letter-spacing: 0; } .seven span { padding-left: 4px; }
+}
