@@ -28,7 +28,7 @@
   const MODES = ['xy', 'gonio', 'sweep', 'loud', 'spec'];
   const RATIO = [null, [1, 1], [4, 5], [3, 4], [2, 3], [1, 2]];        // left : right; the first stop is the bureau's seal
   const REST = { xy: [.8, .3], gonio: [.5, .5], sweep: [0, .4], loud: [.4, .7], spec: [.3, .6] };
-  const S = { m: 'xy', x: 0, y: .5, tx: 0, ty: .5, auto: null, drum: 0, turn: 0, tturn: 0, strips: false, ph: 0, drag: false, touched: false, t: 0 };
+  const S = { m: 'xy', x: 0, y: .5, tx: 0, ty: .5, auto: null, drum: 0, turn: 0, tturn: 0, strips: false, ph: 0, drag: false, touched: false, t: 0, lum: 1 };
   let was = 'xy', morph = 1;                                             // the mode being left, and how far the new one has come
 
   /* ---------- the sound ---------- */
@@ -60,6 +60,12 @@
     if (!k) { const q = seal[(t * 60 % 1) * seal.length | 0], th = (y - .5) * TAU, d = 1 + .35 * q[0] * Math.sin(th); return [q[0] * Math.cos(th) / d, q[1] / d]; }
     const [a, b] = RATIO[k], w = TAU * (180 / a * t % 1); return [Math.sin(a * w), Math.sin(b * w + y * Math.PI)];
   }
+  let own = null, ag = 1; const NIL = { xy: 0, gonio: 0, sweep: 0, loud: 0, spec: 0 };   // the visitor's sound: { l, r, p } from a file, { a, b } from a microphone
+  function weigh(l, r) { const a = kfilt(kw[0], l), b = kfilt(kw[1], r); acc += a * a + b * b; if (++accN === 480) { E10[eN++ % 1500] = acc / 480; acc = accN = 0; } }
+  function listen(n) {                                                   // the newest samples of the microphone
+    n = Math.min(n, 2048); own.a.getFloatTimeDomainData(own.x); own.b.getFloatTimeDomainData(own.y);
+    for (let i = 0; i < n; i++) { const j = wi + i, l = own.x[2048 - n + i], r = own.y[2048 - n + i]; L[j & M] = l; R[j & M] = r; weigh(l, r); } wi += n;
+  }
   function produce(n) {
     for (let i = 0; i < n; i++) {
       const j = wi + i, t = j / SR;
@@ -70,7 +76,7 @@
         syn.rm = Math.min(1, syn.rm + 1 / 260);
         syn.breathe = S.strips ? .56 + .4 * Math.sin(t * 1.9) : 1;
       }
-      let l = 0, r = 0; const G = syn.g, X = syn.x, Y = syn.y;
+      let l = 0, r = 0; let bl = 0, br = 0; const G = own ? NIL : syn.g, X = syn.x, Y = syn.y; if (own && own.l) { l = own.l[own.p]; r = own.r[own.p]; if (++own.p >= own.l.length) own.p = 0; }
       if (G.xy > .001) {
         const b = figure(syn.r1, t, Y); let [p, q] = b;
         if (syn.rm < 1) { const a = figure(syn.r0, t, Y), e = ease(syn.rm); p = mix(a[0], p, e); q = mix(a[1], q, e); }
@@ -79,7 +85,7 @@
       if (G.gonio > .001) {                                              // likeness: one note, two notes, noise
         const s = Math.sin(TAU * (165 * t % 1)), u = Math.sin(TAU * (247.5 * t % 1) + .4), k = clamp(Y * 2 - 1), z = clamp(1 - Y * 2);
         syn.nl += (Math.random() * 2 - 1 - syn.nl) * .5; syn.nr += (Math.random() * 2 - 1 - syn.nr) * .5; syn.hl += (syn.nl - syn.hl) * .16; syn.hr += (syn.nr - syn.hr) * .16;
-        const env = z ? 2.1 * (.24 + Math.exp(-(t * 1.6 % 1) * 5)) : 0, a = s * (1 - z) + (syn.nl - syn.hl) * env * z, b = (k * s + (1 - k) * u) * (1 - z) + (syn.nr - syn.hr) * env * z;
+        const env = z ? 1.5 * (.26 + Math.exp(-(t * 1.6 % 1) * 5)) : 0, a = s * (1 - z) + (syn.nl - syn.hl) * env * z, b = (k * s + (1 - k) * u) * (1 - z) + (syn.nr - syn.hr) * env * z;
         l += .72 * G.gonio * a * Math.min(1, 2 - 2 * X); r += .72 * G.gonio * b * Math.min(1, 2 * X);
       }
       if (G.sweep > .001) {
@@ -88,7 +94,7 @@
         l += G.sweep * s; r += G.sweep * s;
       }
       if (G.loud > .001 || G.spec > .001) {
-        const c = t * TAU;
+        const c = t * TAU; bl = l; br = r;
         if (G.loud > .001) {
           const rate = 1 + X * 5, dep = Math.min(1, X * 4); syn.p2 += rate / SR; const env = 1 - dep + dep * Math.exp(-(syn.p2 % 1) * 5) * Math.min(1, (syn.p2 % 1) * 60), a = G.loud * env * 10 ** ((Y * 34 - 34) / 20) * .42;
           l += a * (Math.sin(110 * c) + .7 * Math.sin(165.3 * c) + .5 * Math.sin(220.4 * c) + .4 * Math.sin(277.5 * c)); r += a * (Math.sin(110 * c) + .7 * Math.sin(164.7 * c) + .5 * Math.sin(219.6 * c) + .4 * Math.sin(276.9 * c));
@@ -100,17 +106,20 @@
         }
       }
       L[j & M] = l; R[j & M] = r;
-      const a = kfilt(kw[0], l), b = kfilt(kw[1], r); acc += a * a + b * b;
-      if (++accN === 480) { E10[eN++ % 1500] = acc / 480; acc = accN = 0; }
+      if (S.m === 'loud' && !own) { if (G.loud > .05) weigh((l - bl) / G.loud, (r - br) / G.loud); } else weigh(l, r);   // the sound being left is not counted
     }
     wi += n;
+  }
+  function past() {                                                      // the twelve seconds before: the same beat, reckoned instead of played
+    kw[0].fill(0); kw[1].fill(0); acc = accN = 0; syn.p2 = 0; born = eN - 1500; if (own) { E10.fill(1e-6); born = eN; return; }
+    for (let i = 1; i <= 1500; i++) { const t = -i / 100, h = ((t * (1 + REST.loud[0] * 5)) % 1 + 1) % 1, y = .62 + .3 * Math.sin(t * .9); E10[(eN - i + 3000) % 1500] = .28 * (Math.exp(-h * 5) * Math.min(1, h * 60)) ** 2 * 10 ** ((y * 34 - 34) / 10); }
   }
   const lufs = (end, n) => { let s = 0; for (let i = 1; i <= n; i++) s += E10[(end - i + 3000) % 1500]; return -.691 + 10 * Math.log10(s / n + 1e-9); };
 
   /* ---------- hearing it: the same samples, handed to the speakers a tenth of a second ahead ---------- */
   let ctx = null, gain = null, on = false, nextT = 0, base = 0, t0 = 0, timer = 0;
   function pump() {
-    if (!on || ctx.state !== 'running') return;
+    if (!on || ctx.state !== 'running' || (own && own.a)) return;
     if (nextT < ctx.currentTime + .005) { nextT = t0 = ctx.currentTime + .04; base = wi; }
     while (nextT < ctx.currentTime + .1) {
       const n = 1024; produce(n); const b = ctx.createBuffer(2, n, SR), l = b.getChannelData(0), r = b.getChannelData(1);
@@ -124,7 +133,7 @@
     if (v) { nextT = 0; await ctx.resume(); level(); clearInterval(timer); timer = setInterval(pump, 25); wake(); }
     else if (ctx) { level(); clearInterval(timer); setTimeout(() => { if (!on) ctx.suspend(); }, 260); }
   }
-  const level = () => { if (ctx) gain.gain.setTargetAtTime(on && S.tturn < .5 ? (S.m === 'xy' && Math.round(S.x * 5) === 0 ? .16 : .34) : 0, ctx.currentTime, .07); };
+  const level = () => { if (ctx) gain.gain.setTargetAtTime(on && S.tturn < .5 && !(own && own.a) ? (own ? .8 : S.m === 'xy' && Math.round(S.x * 5) === 0 ? .16 : .34) : 0, ctx.currentTime, .07); };
   const snd = $('.snd'); snd.addEventListener('click', () => sound(!on));
   document.addEventListener('visibilitychange', () => { if (!ctx || !on) return; document.hidden ? ctx.suspend() : ctx.resume(); });
 
@@ -149,13 +158,13 @@
     } return o;
   }
   const geom = {
-    xy(o, n) { for (let i = 0; i <= n; i++) { const j = (r1 - 1 - n + i) & M; put(o, L[j], R[j], 1 / n); } },
-    gonio(o, n) { for (let i = 0; i <= n; i++) { const j = (r1 - 1 - n + i) & M; put(o, (R[j] - L[j]) * .7071 * .95, (R[j] + L[j]) * .7071 * .95, 1 / n); } },
+    xy(o, n) { for (let i = 0; i <= n; i++) { const j = (r1 - 1 - n + i) & M; put(o, L[j] * ag, R[j] * ag, 1 / n); } },
+    gonio(o, n) { for (let i = 0; i <= n; i++) { const j = (r1 - 1 - n + i) & M; put(o, (R[j] - L[j]) * .672 * ag, (R[j] + L[j]) * .672 * ag, 1 / n); } },
     sweep(o) {                                                           // starts where the sound crosses zero on its way up
       const f = 60 * 2 ** (syn.y * 3), win = S.strips ? 7 * SR / f : 960, v = j => (L[j & M] + R[j & M]) * .5; let a = r1 - Math.ceil(win) - 2, k = 0, fr = 0;
       for (; k < 1700; k++, a--) if (v(a) <= 0 && v(a + 1) > 0) { fr = -v(a) / (v(a + 1) - v(a)); break; }
       if (k === 1700) { a = r1 - Math.ceil(win) - 2; fr = 0; }
-      const w = A * (S.strips ? 1 : .94), n = Math.ceil(win); for (let i = 0; i <= n; i++) { const p = a + fr + i, q = Math.floor(p); put(o, -w + 2 * w * Math.min(1, i / win), mix(v(q), v(q + 1), p - q) * .92, .42 / n); }
+      const w = A * (S.strips ? 1 : .94), n = Math.ceil(win); for (let i = 0; i <= n; i++) { const p = a + fr + i, q = Math.floor(p); put(o, -w + 2 * w * Math.min(1, i / win), mix(v(q), v(q + 1), p - q) * .92 * ag, .42 / n); }
     },
     loud(o) {
       const end = eN, n = 400, w = A * .94; for (const [len, k] of [[40, 1], [300, .3]]) { let px, py; for (let i = 0; i <= n; i++) { const e = end - (n - i) * 3; if (e < born + 40) continue; const y = clamp((lufs(e % 1500 + 1500, len) + 48) / 48) * 1.7 - .85, x = -w + 2 * w * i / n; if (px !== undefined) o.e[o.n - 1] = Math.hypot(x - px, y - py) * INK * k; put(o, x, y, 0); px = x; py = y; } }
@@ -266,7 +275,7 @@
     const sg = Math.max(.95, H / 640 * 1.15) * D, eye = S.turn > .4 ? .9 : .03;
     gl.viewport(0, 0, cv.width, cv.height); gl.bindFramebuffer(gl.FRAMEBUFFER, tx[2].f); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.useProgram(beam.p); gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf.subarray(0, 3 * o.n));
-    gl.uniform2f(beam.u.R, cv.width, cv.height); gl.uniform1f(beam.u.A, A); gl.uniform1f(beam.u.s, sg); gl.uniform1f(beam.u.G, 30 * cv.height / 2); if (k) gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, k); gl.disable(gl.BLEND);
+    gl.uniform2f(beam.u.R, cv.width, cv.height); gl.uniform1f(beam.u.A, A); gl.uniform1f(beam.u.s, sg); gl.uniform1f(beam.u.G, 30 * S.lum * cv.height / 2); if (k) gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, k); gl.disable(gl.BLEND);
     gl.bindVertexArray(none); const p7 = q => { gl.uniform1f(q.u.strips, S.strips ? 1 : 0); gl.uniform1i(q.u.ph, S.ph); gl.uniform4fv(q.u.Z, FZ); };
     gl.bindFramebuffer(gl.FRAMEBUFFER, tx[1].f); gl.useProgram(fade.p); bind(0, tx[0].t); bind(1, tx[2].t); gl.uniform1i(fade.u.P, 0); gl.uniform1i(fade.u.Q, 1); p7(fade);
     gl.uniform4fv(fade.u.K, flat(p => p.tau.map((t, i) => S.strips && morph < 1 ? 0 : i ? Math.exp(-dt / t) : Math.exp(-dt / eye)))); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); tx = [tx[1], tx[0], tx[2]];
@@ -280,7 +289,9 @@
     if (S.auto && !calm.matches) { const [ax, ay, w] = S.auto; if (ax) S.tx = clamp(ax[0] + ax[1] * Math.sin((S.t - S.at) * w)); if (ay) S.ty = clamp(ay[0] + ay[1] * Math.sin((S.t - S.at) * w)); }
     const k = 1 - Math.exp(-dt / (S.drag ? .02 : .13)); S.x += (S.tx - S.x) * k; S.y += (S.ty - S.y) * k; S.turn += (S.tturn - S.turn) * (1 - Math.exp(-dt / .32)); if (Math.abs(S.tturn - S.turn) < .002) S.turn = S.tturn;
     if (calm.matches) { S.turn = S.tturn; morph = 1; } morph = Math.min(1, morph + dt / .6);
-    if (on && ctx.state === 'running') { pump(); r0 = r1; r1 = Math.max(0, Math.floor(base + (ctx.currentTime - (ctx.outputLatency || 0) - t0) * SR)); if (r1 < r0 || r1 - r0 > 4000) r0 = r1 - 800; } else { const n = Math.min(4000, Math.round(dt * SR)); produce(n); r1 = wi; r0 = r1 - n; }
+    if (own && own.a) { listen(Math.round(dt * SR)); r0 = r1; r1 = wi; }
+    else if (on && ctx.state === 'running') { pump(); r0 = r1; r1 = Math.max(0, Math.floor(base + (ctx.currentTime - (ctx.outputLatency || 0) - t0) * SR)); r1 = Math.min(r1, wi); if (r1 < r0 || r1 - r0 > 4000) r0 = r1 - 800; } else { const n = Math.min(4000, Math.round(dt * SR)); produce(n); r1 = wi; r0 = r1 - n; }
+    if (own) { let pk = .02; for (let i = 0; i < 2000; i += 2) { const j = (r1 - 1 - i) & M; pk = Math.max(pk, Math.abs(L[j]), Math.abs(R[j])); } const g = Math.min(20, .8 / pk); ag += (g - ag) * (g < ag ? .5 : .02); } else ag = 1;
     if (S.m === 'spec' || (was === 'spec' && morph < 1)) { hT += dt; if (hT > .075) { hT %= .075; hist.unshift(spectrum()); hist.length = Math.min(hist.length, ROW); } }
     render(dt, Math.max(400, r1 - r0)); if (!(frame & 3)) words();
   }
@@ -301,24 +312,42 @@
     out.forEach((o, i) => txt(o, v[i])); sl.forEach((s, i) => { const q = Math.round((i ? S.y : S.x) * 1000); if (document.activeElement !== s || !S.drag) s.value = q; s.style.setProperty('--v', q / 10 + '%'); s.setAttribute('aria-valuetext', v[i]); s.setAttribute('aria-label', names[i].textContent); });
     hand.style.transform = `translate(${((.05 + .9 * S.x) * W).toFixed(1)}px,${((.95 - .9 * S.y) * H).toFixed(1)}px)`;
   }
-  function mode(m) { if (m === S.m) return; was = S.m; S.m = m; morph = 0; if (m === 'spec') hist.length = 0; if (m === 'loud') { E10.fill(1e-6); born = eN; } tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); level(); }
+  function mode(m) { if (m === S.m) return; was = S.m; S.m = m; morph = 0; if (m === 'spec') hist.length = 0; if (m === 'loud') past();  tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); level(); }
   function set(o, mine) {                                                // a step of the text, a word in it, or the visitor
-    S.touched = !!mine; mode(o.m || S.m); const d = REST[S.m]; S.tx = o.x ?? d[0]; S.ty = o.y ?? d[1]; S.drum = o.drum || 0; S.tturn = o.turn || 0; S.auto = mine ? null : o.auto || null; S.at = S.t;
-    if (o.ph !== undefined) S.ph = o.ph; S.strips = !!o.strips; root.dataset.on = o.turn ? 'turn' : o.seven ? 'seven' : ''; clearTimeout(S.later); if (o.then && !calm.matches) S.later = setTimeout(() => { if (!S.touched) set({ ...o.then }); }, o.wait || 3000);
+    const m0 = S.m; S.touched = !!mine; mode(o.m || S.m); const d = REST[S.m]; S.tx = o.x ?? d[0]; S.ty = o.y ?? d[1]; if (S.m !== m0) { S.x = syn.x = S.tx; S.y = syn.y = S.ty; } S.drum = o.drum || 0; S.lum = o.lum || 1; if (!mine) quit(); S.tturn = o.turn || 0; S.auto = mine ? null : o.auto || null; S.at = S.t;
+    if (o.ph !== undefined) S.ph = o.ph; S.strips = !!o.strips; root.dataset.on = own ? 'own' : o.turn ? 'turn' : o.seven ? 'seven' : ''; clearTimeout(S.later); if (o.then && !calm.matches) S.later = setTimeout(() => { if (!S.touched) set({ ...o.then }); }, o.wait || 3000);
     seven(); level(); wake();
   }
-  const mine = () => { if (!S.touched) { S.touched = true; S.auto = null; clearTimeout(S.later); S.drum = 0; } root.classList.add('used'); wake(); };
+  const mine = () => { if (!S.touched) { S.touched = true; S.auto = null; clearTimeout(S.later); S.drum = 0; } S.lum = 1; root.classList.add('used'); wake(); };
   const move = e => { const b = face.getBoundingClientRect(); S.tx = clamp(((e.clientX - b.left) / b.width - .05) / .9); S.ty = clamp((.95 - (e.clientY - b.top) / b.height) / .9); if (S.m === 'xy') level(); };
-  const free = () => S.tturn < .5 && !S.strips;
-  face.addEventListener('pointerdown', e => { if (!free() || e.button) return; S.pid = e.pointerId; if (e.pointerType !== 'touch') { face.setPointerCapture(e.pointerId); S.drag = true; mine(); move(e); } });
-  face.addEventListener('pointermove', e => { if (S.pid !== e.pointerId) return; if (!S.drag) { S.drag = true; mine(); } move(e); });
-  for (const n of ['pointerup', 'pointercancel']) face.addEventListener(n, e => { if (S.pid !== e.pointerId) return; if (n === 'pointerup' && !S.drag) { mine(); move(e); } S.pid = null; S.drag = false; });
+  const free = () => S.tturn < .5 && !S.strips && !own;
+  face.addEventListener('pointerdown', e => { if (!free() || e.button) return; S.pid = e.pointerId; if (e.pointerType !== 'touch') { face.setPointerCapture(e.pointerId); S.drag = true; root.classList.add('held'); mine(); move(e); } });
+  face.addEventListener('pointermove', e => { if (S.pid !== e.pointerId) return; if (!S.drag) { S.drag = true; root.classList.add('held'); mine(); } move(e); });
+  for (const n of ['pointerup', 'pointercancel']) face.addEventListener(n, e => { if (S.pid !== e.pointerId) return; if (n === 'pointerup' && !S.drag) { mine(); move(e); } S.pid = null; S.drag = false; root.classList.remove('held'); });
   sl.forEach((s, i) => s.addEventListener('input', () => { mine(); S[i ? 'ty' : 'tx'] = s.value / 1000; if (S.m === 'xy') level(); }));
   tabs.forEach(b => b.addEventListener('click', () => { set({ m: b.dataset.m, ph: S.ph }, true); }));
   const chips = $$('.seven button');
   const seven = () => chips.forEach((b, i) => b.setAttribute('aria-pressed', !S.strips && S.ph === i));
   chips.forEach((b, i) => b.addEventListener('click', () => { const all = !S.strips && S.ph === i; S.strips = all; if (all) S.ph = 0; else S.ph = i; seven(); wake(); }));
   document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b) { set({ ph: S.ph, ...JSON.parse(b.dataset.do) }, true); } });
+
+  /* ---------- the visitor's own sound: a microphone or a file, on the same screen; nothing leaves the browser ---------- */
+  const box = document.querySelector('.own'), pick = box.querySelector('input'), say = k => box.querySelectorAll('[data-say]').forEach(e => { e.hidden = e.dataset.say !== k; });
+  function quit() { if (!own) return; if (own.s) own.s.getTracks().forEach(t => t.stop()); own = null; ag = 1; say('safe'); box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', false)); level(); }
+  function begin(o, k) { quit(); own = o; box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.own === k)); set({ m: S.m === 'xy' ? 'gonio' : S.m }, true); level(); }
+  box.addEventListener('click', async e => {
+    const b = e.target.closest('[data-own]'); if (!b) return; if (b.getAttribute('aria-pressed') === 'true') { quit(); set({ m: S.m }, true); return; }
+    if (b.dataset.own === 'file') { pick.value = ''; pick.click(); return; }
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: { ideal: 2 } } }); await sound(true);
+      const n = ctx.createMediaStreamSource(s), q = ctx.createChannelSplitter(2), a = ctx.createAnalyser(), c = ctx.createAnalyser(), two = (s.getAudioTracks()[0].getSettings().channelCount || 1) > 1; a.fftSize = c.fftSize = 2048; n.connect(q); q.connect(a, 0); q.connect(c, two ? 1 : 0);
+      begin({ s, a, b: c, x: new Float32Array(2048), y: new Float32Array(2048) }, 'mic'); say('mic');
+    } catch (x) { say('nomic'); }
+  });
+  pick.addEventListener('change', async () => {
+    const f = pick.files[0]; if (!f) return; say('wait');
+    try { await sound(true); const d = await ctx.decodeAudioData(await f.arrayBuffer()); begin({ l: d.getChannelData(0), r: d.getChannelData(d.numberOfChannels > 1 ? 1 : 0), p: 0 }, 'file'); say('file'); } catch (x) { say('nofile'); }
+  });
 
   /* ---------- the text works the screen ---------- */
   const steps = [...document.querySelectorAll('[data-set]')]; let at = -1;

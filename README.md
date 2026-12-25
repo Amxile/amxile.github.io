@@ -45,10 +45,12 @@ Run it again after changing any Chinese text. The site has no other build step.
 `assets/seal.svg` (bureau seal, line mark), `assets/patch.png` (station patch, sand, rendered from the SVG at 160 px),
 `assets/coord.svg` (station coordinate glyph, recoloured for the dark page): from `Amxile/bureau-of-observation/marks/`.
 
-Pictures on `/rinko/` (`assets/rinko/`): made with the public build in `rinko/scope/`, through its own RENDER VIDEO at 1080p, menu
-hidden. Every sound is synthesised for this page; none is a recording or anyone else's music. The five clips at the top (one for each
-mode, `assets/modes.js`) carry their sound and start silent. `phosphors.jpg` is one moment rendered seven times, once per phosphor,
-a seventh of the width from each. `assets/tube.js` draws the tube live and is a schematic, not to scale.
+`/rinko/` is one live screen (`assets/scope.js`, WebGL2 and Web Audio, no dependencies; layout in `assets/scope.css`) that stays in place
+while the text beside it works it: each `[data-set]` section holds the state it puts on the screen. The page makes its own sound and
+draws those very samples; it is a small relative of RINKŌ SCOPE, not the instrument. The phosphors use RINKŌ's figures; the build-up
+of the slow layers and the 30 ms of the eye are settings. A microphone or a file stays in the browser. Without WebGL2 every
+step shows a still. The stills and the one recording (`assets/rinko/`) were made with the public build in `rinko/scope/`, through its
+own RENDER VIDEO, from synthesised test sounds.
 
 ## Licences
 
