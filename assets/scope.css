@@ -29,7 +29,7 @@ figure { margin: 0; } figcaption { color: var(--dim); } [hidden] { display: none
 .steps > .hero { min-height: 100vh; min-height: 100svh; justify-content: flex-start; padding-top: 32px; }
 .steps > section:not(.hero) { counter-increment: step; } .steps > section:not(.hero)::before { content: counter(step, decimal-leading-zero) ' / 10'; font-size: 13px; line-height: 20px; color: #a8a294; margin-bottom: 16px; } .steps { counter-reset: step; }
 .steps > .tall { min-height: 100vh; }
-.title { --w: min(100vw, 1680px) - 2 * var(--edge); font-size: min(calc((var(--w)) / 5.79), 27vh); line-height: 1; letter-spacing: 0; margin: 0 0 20px -.01em; white-space: nowrap; }
+.title { --w: min(100vw, 1680px) - 2 * var(--edge); font-size: min(calc((var(--w)) / 5.79), 22vh); line-height: 1; letter-spacing: 0; margin: 0 0 20px -.01em; white-space: nowrap; }
 
 /* where you are: ten steps, filled as they are read */
 .guide { position: sticky; top: 0; z-index: 3; background: var(--ink); height: 44px; } .guide ol { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); column-gap: 8px; list-style: none; margin: 0; padding: 0; } .guide li { margin: 0; padding: 0; }
@@ -64,7 +64,7 @@ html:not(.live) .do { border: 0; cursor: default; }
 .val { display: grid; grid-template-columns: 1fr auto; font-size: 13px; line-height: 20px; position: relative; } .val span { color: #a8a294; } .val output { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .val input { grid-column: 1 / -1; appearance: none; -webkit-appearance: none; width: 100%; height: 24px; margin: 0; background: linear-gradient(var(--gold), var(--gold)) 0 50% / var(--v, 50%) 1px no-repeat, linear-gradient(#4a4740, #4a4740) 0 50% / 100% 1px no-repeat; cursor: ew-resize; border-radius: 0; }
 .val input::-webkit-slider-thumb { -webkit-appearance: none; width: 3px; height: 15px; background: var(--gold); border: 0; border-radius: 0; } .val input::-moz-range-thumb { width: 3px; height: 15px; background: var(--gold); border: 0; border-radius: 0; } .val input:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
-.seven small { line-height: 1.35; } .seven { position: absolute; inset: 48px 0 auto; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; }
+.seven small { line-height: 1.35; } .seven { align-items: start; position: absolute; inset: 48px 0 auto; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; }
 .seven button { appearance: none; background: none; border: 0; border-top: 1px solid transparent; border-radius: 0; padding: 6px 0; margin: 0; color: var(--paper); font: inherit; font-size: 15px; line-height: 1.5; text-align: center; cursor: pointer; letter-spacing: 0; } .seven button:hover, .seven button[aria-pressed=true] { color: var(--gold); } .seven button[aria-pressed=true] { border-top-color: var(--gold); } .seven small { display: block; font-size: 13px; color: #a8a294; } 
 .still { width: 100%; height: auto; display: block; margin-top: 24px; background: #000; }
 
@@ -111,3 +111,4 @@ html:not(.live) .stage { display: none; } html:not(.live) .steps { grid-column: 
   footer { padding-top: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (max-width: 380px) { .lock { gap: 12px; grid-template-columns: 40px auto; } .lock img { width: 40px; height: 40px; } }
