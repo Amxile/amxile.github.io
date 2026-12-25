@@ -20,129 +20,143 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/seal.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/lang.css">
+<link rel="stylesheet" href="/assets/scope.css">
 <script src="/assets/lang.js"></script>
 </head>
 <body>
-<div class="wrap">
-<div class="langbar"><span class="lang" role="group" aria-label="LANGUAGE" translate="no"><button type="button" value="en">EN</button><button type="button" value="zh">中文</button></span></div>
-
-<header class="mast">
-  <a href="/" style="border:0"><img src="/assets/seal.svg" alt="BUREAU OF OBSERVATION"></a>
-  <div>
-    <div class="l2">BORA RES 51R INST 1897</div>
-    <div class="l1">RINKŌ SCOPE</div>
-    <div class="l3" style="font-family:'Cubic11',monospace;font-size:22px;letter-spacing:0" lang="ja">燐光観測鏡</div>
-    <div class="l2" lang="en">MADE BY SUSAKU COMPANY LIMITED · IN USE AT THE BUREAU OF OBSERVATION</div>
-    <div class="l2" lang="zh-Hant">SUSAKU COMPANY LIMITED 製造 · 觀測局使用</div>
-  </div>
+<header class="bar">
+  <a class="home" href="/"><img src="/assets/seal.svg" alt="BUREAU OF OBSERVATION"><span>BORA RES 51R INST 1897</span></a>
+  <span class="lang" role="group" aria-label="LANGUAGE" translate="no"><button type="button" value="en">EN</button><button type="button" value="zh">中文</button></span>
+  <a class="go" href="/rinko/scope/"><span lang="en">OPEN</span><span class="zh" lang="zh-Hant">開啟</span></a>
 </header>
-
-<p class="top"><a class="go" href="/rinko/scope/"><span lang="en">OPEN RINKŌ SCOPE</span><span class="zh" lang="zh-Hant">開啟 RINKŌ SCOPE</span></a></p>
-
-<figure class="wide" id="screen">
-  <div class="modes" role="group" aria-label="MODE">
-    <button type="button" data-m="gonio" aria-pressed="true"><span lang="en">GONIO</span><span class="zh" lang="zh-Hant">相位</span></button>
-    <button type="button" data-m="sweep" aria-pressed="false"><span lang="en">SWEEP</span><span class="zh" lang="zh-Hant">掃描</span></button>
-    <button type="button" data-m="xy" aria-pressed="false"><span lang="en">XY</span><span class="zh" lang="zh-Hant">XY</span></button>
-    <button type="button" data-m="loud" aria-pressed="false"><span lang="en">LOUDNESS</span><span class="zh" lang="zh-Hant">響度</span></button>
-    <button type="button" data-m="spec" aria-pressed="false"><span lang="en">SPECTRUM</span><span class="zh" lang="zh-Hant">頻譜</span></button>
-    <button type="button" class="snd" aria-pressed="false"><span lang="en">SOUND <i>OFF</i></span><span class="zh" lang="zh-Hant">聲音 <i>關</i></span></button>
-  </div>
-  <div class="tubes">
-    <video data-m="gonio" src="/assets/rinko/gonio.mp4" poster="/assets/rinko/gonio.jpg" width="1600" height="900" muted playsinline preload="none" aria-label="RINKŌ SCOPE, GONIO"></video>
-    <video data-m="sweep" src="/assets/rinko/sweep.mp4" poster="/assets/rinko/sweep.jpg" width="1600" height="900" muted playsinline preload="none" hidden aria-label="RINKŌ SCOPE, SWEEP"></video>
-    <video data-m="xy" src="/assets/rinko/xy.mp4" poster="/assets/rinko/xy.jpg" width="1600" height="900" muted playsinline preload="none" hidden aria-label="RINKŌ SCOPE, XY"></video>
-    <video data-m="loud" src="/assets/rinko/loud.mp4" poster="/assets/rinko/loud.jpg" width="1600" height="900" muted playsinline preload="none" hidden aria-label="RINKŌ SCOPE, LOUDNESS"></video>
-    <video data-m="spec" src="/assets/rinko/spec.mp4" poster="/assets/rinko/spec.jpg" width="1600" height="900" muted playsinline preload="none" hidden aria-label="RINKŌ SCOPE, SPECTRUM"></video>
-  </div>
-  <figcaption data-m="gonio"><span lang="en">HOW ALIKE LEFT AND RIGHT ARE. WHEN THEY ARE THE SAME, THE LINE STANDS UP.</span><span class="zh" lang="zh-Hant">看左右聲道有多像。一樣的時候，線是直立的。</span></figcaption>
-  <figcaption data-m="sweep" hidden><span lang="en">THE WAVEFORM, DRAWN FROM LEFT TO RIGHT. HERE: SINE, TRIANGLE, SQUARE, SAWTOOTH.</span><span class="zh" lang="zh-Hant">把波形從左畫到右。這裡依序是正弦波、三角波、方波、鋸齒波。</span></figcaption>
-  <figcaption data-m="xy" hidden><span lang="en">LEFT MOVES THE SPOT SIDEWAYS, RIGHT MOVES IT UP AND DOWN. THIS SEAL IS DRAWN BY SOUND ALONE.</span><span class="zh" lang="zh-Hant">左聲道畫左右，右聲道畫上下。這個徽章是用聲音畫出來的。</span></figcaption>
-  <figcaption data-m="loud" hidden><span lang="en">HOW LOUD THE SOUND IS, AND HOW THAT CHANGES. M IS THE MOMENT, S THE LAST 3 SECONDS, I ALL OF IT SO FAR.</span><span class="zh" lang="zh-Hant">聲音有多大聲，怎麼變大變小。M 是當下，S 是最近 3 秒，I 是從頭到現在。</span></figcaption>
-  <figcaption data-m="spec" hidden><span lang="en">THE SOUND TAKEN APART, FROM LOW TO HIGH. OLDER SOUND MOVES TO THE BACK.</span><span class="zh" lang="zh-Hant">把聲音拆開來看，左邊低音，右邊高音。舊的聲音會往後退。</span></figcaption>
-</figure>
-
-<section>
-  <h2><span lang="en">THE INSTRUMENT</span><span class="zh" lang="zh-Hant">這台儀器</span></h2>
-  <div>
-    <div lang="en">
-    <p class="big">WHAT YOU HEAR IS WHAT YOU SEE.</p>
-    <p>RINKŌ SCOPE IS AN OSCILLOSCOPE FOR SOUND, MADE IN SOFTWARE. IT DRAWS WAVEFORMS AND X-Y FIGURES, AND SHOWS SPECTRUM AND LOUDNESS.</p>
-    <p>WE WANTED TO SEE THE SOUNDS WE WERE MAKING. THE PLAN WAS TO BUY A REAL OSCILLOSCOPE, BUT MOST OF THEM WERE USED UNITS FROM SELLERS WE KNEW NOTHING ABOUT, AND WE COULD NOT REPAIR ONE. SO WE MADE OUR OWN.</p>
-    <p>THE SCREEN FOLLOWS DATA ON OLD CATHODE-RAY TUBES: HOW BIG THE SPOT IS, WHAT COLOUR THE PHOSPHOR GLOWS, HOW LONG IT TAKES TO FADE. THE SOURCES ARE BELOW.</p>
+<main class="page">
+<div class="run">
+  <div class="stage" id="scope" data-on="">
+    <div class="face">
+      <canvas class="light" aria-hidden="true"></canvas><canvas class="wire" aria-hidden="true"></canvas>
+      <div class="lab" data-at="gun"><span lang="en">ELECTRON GUN</span><span class="zh" lang="zh-Hant">電子槍</span></div>
+      <div class="lab" data-at="r"><span lang="en">RIGHT CHANNEL: UP AND DOWN</span><span class="zh" lang="zh-Hant">右聲道：推上下</span></div>
+      <div class="lab" data-at="l"><span lang="en">LEFT CHANNEL: SIDE TO SIDE</span><span class="zh" lang="zh-Hant">左聲道：推左右</span></div>
+      <div class="lab" data-at="ph"><span lang="en">PHOSPHOR: GLOWS WHERE IT IS HIT</span><span class="zh" lang="zh-Hant">螢光粉：打到就發光</span></div>
+      <div class="hand"><span><span lang="en">DRAG</span><span class="zh" lang="zh-Hant">拖拖看</span></span></div>
     </div>
-    <div class="zh" lang="zh-Hant">
-      <p class="big">聽到的，就是看到的。</p>
-      <p>RINKŌ SCOPE 是一台數位化的示波器，專門拿來看聲音。能看波形和 XY 圖形，也能看頻譜和響度。</p>
-      <p>會做這台，是因為想看見自己做的聲音。本來要買一台真的示波器，但找到的多半是來路不明的二手機，壞了也不會修，就決定自己做。</p>
-      <p>螢幕是照老映像管的資料做的：光點多大、螢光粉發什麼顏色、多久才暗掉。資料來源列在下面。</p>
+    <div class="desk">
+      <div class="ctl">
+        <div class="modes" role="group" aria-label="MODE"><button type="button" data-m="xy" aria-pressed="true"><span lang="en">XY</span><span class="zh" lang="zh-Hant">XY</span></button><button type="button" data-m="gonio" aria-pressed="false"><span lang="en">GONIO</span><span class="zh" lang="zh-Hant">相位</span></button><button type="button" data-m="sweep" aria-pressed="false"><span lang="en">SWEEP</span><span class="zh" lang="zh-Hant">掃描</span></button><button type="button" data-m="loud" aria-pressed="false"><span lang="en">LOUDNESS</span><span class="zh" lang="zh-Hant">響度</span></button><button type="button" data-m="spec" aria-pressed="false"><span lang="en">SPECTRUM</span><span class="zh" lang="zh-Hant">頻譜</span></button><button type="button" class="snd" aria-pressed="false"><span lang="en">SOUND <i class="n">OFF</i><i class="y">ON</i></span><span class="zh" lang="zh-Hant">聲音 <i class="n">關</i><i class="y">開</i></span></button></div>
+        <div class="vals" data-xy-en="INTERVAL|PHASE|TURN" data-xy-zh="音程|相差|轉動" data-gonio-en="BALANCE|LIKENESS" data-gonio-zh="左右|相像" data-sweep-en="SHAPE|PITCH" data-sweep-zh="形狀|音高" data-loud-en="BEAT|LEVEL" data-loud-zh="節奏|音量" data-spec-en="PITCH|BRIGHTNESS" data-spec-zh="音高|明亮"
+          data-seal-en="THE SEAL" data-seal-zh="徽章" data-noise-en="NOISE" data-noise-zh="雜音" data-shape-en="SINE|TRIANGLE|SQUARE|SAWTOOTH" data-shape-zh="正弦波|三角波|方波|鋸齒波">
+          <label class="val"><span data-name></span><output></output><input type="range" min="0" max="1000" value="0"></label>
+          <label class="val"><span data-name></span><output></output><input type="range" min="0" max="1000" value="500"></label>
+        </div>
+      </div>
+      <div class="seven" role="group" aria-label="PHOSPHOR"><button type="button" aria-pressed="false">P31<small>0.34 MS</small></button><button type="button" aria-pressed="false">P20<small>0.23 MS</small></button><button type="button" aria-pressed="false">P7<small>0.31 MS</small></button><button type="button" aria-pressed="false">P11<small>0.27 MS</small></button><button type="button" aria-pressed="false">P4<small>0.32 MS</small></button><button type="button" aria-pressed="false">P12<small>210 MS</small></button><button type="button" aria-pressed="false">P14<small>0.44 MS</small></button></div>
     </div>
   </div>
-</section>
 
-<section id="functions">
-  <h2><span lang="en">WHAT IT DOES</span><span class="zh" lang="zh-Hant">功能</span></h2>
-  <dl class="fn">
-    <div><dt><span lang="en">SOUND IN</span><span class="zh" lang="zh-Hant">聲音從哪來</span></dt><dd><span lang="en">WHAT THE COMPUTER IS PLAYING, AN AUDIO FILE, A MICROPHONE OR AN AUDIO INTERFACE.</span><span class="zh" lang="zh-Hant">電腦正在播的聲音、音檔、麥克風或錄音介面。</span></dd></div>
-    <div><dt><span lang="en">VIDEO OUT</span><span class="zh" lang="zh-Hant">做成影片</span></dt><dd><span lang="en">TURNS AN AUDIO FILE INTO A VIDEO WITH ITS SOUND, 60 FRAMES A SECOND. 16:9 UP TO 4K; 9:16, 4:5 AND 1:1 FOR GONIO AND XY.</span><span class="zh" lang="zh-Hant">把音檔做成有聲音的影片，每秒 60 格。橫式最大 4K；相位和 XY 還能做 9:16、4:5、1:1。</span></dd></div>
-    <div><dt><span lang="en">STILLS</span><span class="zh" lang="zh-Hant">存成圖片</span></dt><dd><span lang="en">SAVES THE SCREEN AND ITS READINGS AS A PICTURE. THE SCREEN CAN BE FROZEN FIRST.</span><span class="zh" lang="zh-Hant">把畫面和當下的數字存成一張圖。也可以先把畫面停住。</span></dd></div>
-    <div><dt><span lang="en">PHOSPHORS</span><span class="zh" lang="zh-Hant">螢光粉</span></dt><dd><span lang="en">SEVEN, EACH WITH ITS OWN COLOUR AND AFTERGLOW. THE TUBE CAN BE NEW, IN USE OR WORN.</span><span class="zh" lang="zh-Hant">七種，顏色和餘暉都不一樣。映像管也能選新的、使用中的或老舊的。</span></dd></div>
-    <div><dt><span lang="en">LOUDNESS</span><span class="zh" lang="zh-Hant">量響度</span></dt><dd><span lang="en">LUFS, TRUE PEAK AND LOUDNESS RANGE, AGAINST A TARGET FROM -23 TO -14 LUFS.</span><span class="zh" lang="zh-Hant">量 LUFS、真峰值和響度範圍，目標可以選 -23 到 -14 LUFS。</span></dd></div>
-    <div><dt><span lang="en">TEST SIGNALS</span><span class="zh" lang="zh-Hant">測試音</span></dt><dd><span lang="en">BUILT-IN TONES WITH KNOWN ANSWERS, TO CHECK THE INSTRUMENT ITSELF.</span><span class="zh" lang="zh-Hant">內建的測試音，答案事先就知道，可以拿來檢查儀器準不準。</span></dd></div>
-  </dl>
-</section>
-
-<figure class="wide tube" id="tube">
-  <canvas role="img" aria-label="Drawing of a cathode-ray tube"></canvas>
-  <span class="lab" data-at="gun"><span lang="en">ELECTRON GUN</span><span class="zh" lang="zh-Hant">電子槍</span></span>
-  <span class="lab" data-at="r"><span lang="en">RIGHT CHANNEL: UP AND DOWN</span><span class="zh" lang="zh-Hant">右聲道：推上下</span></span>
-  <span class="lab" data-at="l"><span lang="en">LEFT CHANNEL: SIDE TO SIDE</span><span class="zh" lang="zh-Hant">左聲道：推左右</span></span>
-  <span class="lab" data-at="ph"><span lang="en">PHOSPHOR: GLOWS WHERE IT IS HIT</span><span class="zh" lang="zh-Hant">螢光粉：打到就發光</span></span>
-  <figcaption><span lang="en">INSIDE THE TUBE. TWO CHANNELS PUSH ONE SPOT, AND THE SPOT DRAWS THE SOUND. SLOWED DOWN, NOT TO SCALE.</span><span class="zh" lang="zh-Hant">映像管裡面。左右聲道一起推一個光點，光點畫出聲音。示意圖，速度放慢，比例不準。</span></figcaption>
-</figure>
-
-<section>
-  <h2><span lang="en">HOW TO LOOK</span><span class="zh" lang="zh-Hant">怎麼看</span></h2>
-  <div>
-    <div lang="en">
-    <p>THE SOUND DRAWS THE PICTURE AS IT PLAYS. THE LINE IS BRIGHT WHERE THE SPOT MOVES SLOWLY AND DIM WHERE IT MOVES FAST. START WITH A SONG YOU KNOW AND WATCH WHAT THE DRUMS DO.</p>
-    </div>
-    <div class="zh" lang="zh-Hant"><p>圖是聲音當場畫出來的。光點走得慢，線就亮；走得快，線就暗。先放一首熟的歌，看鼓進來的時候線怎麼動。</p></div>
+  <div class="steps">
+    <section class="hero" data-set='{"m":"xy","x":0,"y":0.5,"wait":3200,"then":{"m":"xy","x":0.8,"y":0.3,"auto":[null,[0.5,0.5],0.45]}}'>
+      <h1><span>RINKŌ</span><span>SCOPE</span></h1>
+      <div class="ja" lang="ja">燐光観測鏡</div>
+      <h2 class="h"><span lang="en">WHAT YOU HEAR IS WHAT YOU SEE.</span><span class="zh" lang="zh-Hant">聽到的，就是看到的。</span></h2>
+      <div class="txt"><span lang="en">AN OSCILLOSCOPE FOR SOUND, MADE IN SOFTWARE. DRAG THE SCREEN AND THE SOUND CHANGES WITH THE PICTURE.</span><span class="zh" lang="zh-Hant">一台數位化的示波器，專門拿來看聲音。在螢幕上拖拖看，圖和聲音會一起變。</span></div>
+      <img class="still" src="/assets/rinko/xy.jpg" alt="RINKŌ SCOPE">
+    </section>
+    <section class="tall" data-set='{"m":"xy","x":0.8,"y":0.3,"turn":1,"ph":0}'>
+      <h3 class="h"><span lang="en">TWO SOUNDS PUSH ONE SPOT.</span><span class="zh" lang="zh-Hant">兩個聲道，推同一個光點。</span></h3>
+      <div class="txt"><span lang="en">THIS IS THE SAME SCREEN, SEEN FROM THE SIDE. THE LEFT CHANNEL PUSHES THE SPOT SIDEWAYS, THE RIGHT CHANNEL UP AND DOWN. SLOWED DOWN HERE, SO THAT YOU CAN FOLLOW IT.<br><br>WE WANTED TO SEE THE SOUNDS WE WERE MAKING. MOST REAL OSCILLOSCOPES WE FOUND WERE USED UNITS OF UNKNOWN HISTORY, AND WE COULD NOT REPAIR ONE. SO WE MADE OUR OWN, FROM DATA ON OLD CATHODE-RAY TUBES.</span><span class="zh" lang="zh-Hant">同一個螢幕，從側面看進去。左聲道推左右，右聲道推上下。這裡放慢了，眼睛才跟得上。<br><br>會做這台，是因為想看見自己做的聲音。本來要買一台真的示波器，但找到的多半是來路不明的二手機，壞了也不會修，就決定照老映像管的資料自己做。</span></div>
+      <img class="still" src="/assets/rinko/gonio.jpg" loading="lazy" alt="">
+    </section>
+    <section data-set='{"m":"xy","x":1,"y":0.25,"auto":[null,[0.25,0.12],0.5]}'>
+      <h3 class="h"><span lang="en">WHERE IT SLOWS DOWN, IT IS BRIGHT.</span><span class="zh" lang="zh-Hant">走得慢，線就亮。</span></h3>
+      <div class="txt"><span lang="en">THE SPOT TURNS AROUND AT THE ENDS AND STAYS THERE LONGER. IN BETWEEN IT RUSHES, AND THE LINE IS DIM.</span><span class="zh" lang="zh-Hant">光點在轉彎的地方慢下來，停得比較久，所以亮。中間衝過去，就暗。</span></div>
+      <img class="still" src="/assets/rinko/two.jpg" loading="lazy" alt="">
+    </section>
+    <section data-set='{"m":"gonio","x":0.5,"y":1}'>
+      <h3 class="h"><span lang="en">LEFT AND RIGHT THE SAME: UPRIGHT.</span><span class="zh" lang="zh-Hant">左右一樣：直的。</span></h3>
+      <div class="txt"><span lang="en">A VOICE IN THE MIDDLE OF A SONG LOOKS LIKE THIS. TURN ONE SIDE DOWN AND IT LEANS: <button type="button" class="do" data-do='{"m":"gonio","x":0,"y":1}'>LEFT ONLY</button>, <button type="button" class="do" data-do='{"m":"gonio","x":1,"y":1}'>RIGHT ONLY</button>.</span><span class="zh" lang="zh-Hant">歌裡站在正中間的人聲，就長這樣。關掉一邊，線會歪過去：<button type="button" class="do" data-do='{"m":"gonio","x":0,"y":1}'>只有左邊</button>、<button type="button" class="do" data-do='{"m":"gonio","x":1,"y":1}'>只有右邊</button>。</span></div>
+      <img class="still" src="/assets/rinko/same.jpg" loading="lazy" alt="">
+    </section>
+    <section data-set='{"m":"gonio","x":0.5,"y":0.5}'>
+      <h3 class="h"><span lang="en">A NOTE ON EACH SIDE: A KNOT.</span><span class="zh" lang="zh-Hant">左右各一個音：打成結。</span></h3>
+      <div class="txt"><span lang="en">THE TWO NOTES ARE 2:3, A FIFTH. OTHER INTERVALS TIE OTHER KNOTS: <button type="button" class="do" data-do='{"m":"xy","x":0.4,"y":0.3}'>4:5</button>, <button type="button" class="do" data-do='{"m":"xy","x":0.6,"y":0.3}'>3:4</button>, <button type="button" class="do" data-do='{"m":"xy","x":1,"y":0.3}'>1:2</button>.</span><span class="zh" lang="zh-Hant">這兩個音是 2 比 3，也就是五度。換一個音程，結就不一樣：<button type="button" class="do" data-do='{"m":"xy","x":0.4,"y":0.3}'>4:5</button>、<button type="button" class="do" data-do='{"m":"xy","x":0.6,"y":0.3}'>3:4</button>、<button type="button" class="do" data-do='{"m":"xy","x":1,"y":0.3}'>1:2</button>。</span></div>
+      <img class="still" src="/assets/rinko/two.jpg" loading="lazy" alt="">
+    </section>
+    <section data-set='{"m":"gonio","x":0.5,"y":0}'>
+      <h3 class="h"><span lang="en">NOISE, LIKE A CYMBAL: IT SCATTERS.</span><span class="zh" lang="zh-Hant">像鈸那樣的雜音：散開。</span></h3>
+      <div class="txt"><span lang="en">NOTHING REPEATS, SO NO FIGURE FORMS. EVERY HIT OPENS UP AND DIES AWAY.</span><span class="zh" lang="zh-Hant">沒有重複的東西，就畫不成圖形。每敲一下，散開，再收回去。</span></div>
+      <img class="still" src="/assets/rinko/noise.jpg" loading="lazy" alt="">
+    </section>
+    <section data-set='{"m":"sweep","x":0,"y":0.4,"drum":1}'>
+      <h3 class="h"><span lang="en">A DRUM COMES IN: IT JUMPS.</span><span class="zh" lang="zh-Hant">鼓進來：整條線跳起來。</span></h3>
+      <div class="txt"><span lang="en">THE SWEEP DRAWS THE WAVEFORM FROM LEFT TO RIGHT. WITHOUT THE DRUM IT SHOWS THE SHAPE OF A SOUND: <button type="button" class="do" data-do='{"m":"sweep","x":0,"y":0.4}'>SINE</button>, <button type="button" class="do" data-do='{"m":"sweep","x":0.333,"y":0.4}'>TRIANGLE</button>, <button type="button" class="do" data-do='{"m":"sweep","x":0.667,"y":0.4}'>SQUARE</button>, <button type="button" class="do" data-do='{"m":"sweep","x":1,"y":0.4}'>SAWTOOTH</button>.</span><span class="zh" lang="zh-Hant">「掃描」把波形從左畫到右。沒有鼓的時候，看得到聲音本來的形狀：<button type="button" class="do" data-do='{"m":"sweep","x":0,"y":0.4}'>正弦波</button>、<button type="button" class="do" data-do='{"m":"sweep","x":0.333,"y":0.4}'>三角波</button>、<button type="button" class="do" data-do='{"m":"sweep","x":0.667,"y":0.4}'>方波</button>、<button type="button" class="do" data-do='{"m":"sweep","x":1,"y":0.4}'>鋸齒波</button>。</span></div>
+      <img class="still" src="/assets/rinko/sweep.jpg" loading="lazy" alt="">
+    </section>
+    <section data-set='{"m":"loud","x":0.35,"y":0.7,"auto":[null,[0.62,0.3],0.9]}'>
+      <h3 class="h"><span lang="en">LOUDER: THE LINE CLIMBS.</span><span class="zh" lang="zh-Hant">越大聲，線越高。</span></h3>
+      <div class="txt"><span lang="en">LOUDNESS OVER THE LAST TWELVE SECONDS, IN LUFS, THE UNIT OF BROADCAST AND STREAMING. THE BRIGHT LINE IS THE MOMENT, THE DIM ONE THE LAST THREE SECONDS.</span><span class="zh" lang="zh-Hant">「響度」畫的是最近 12 秒有多大聲，單位是廣播和串流用的 LUFS。亮的線是當下，暗的線是最近 3 秒。</span></div>
+      <img class="still" src="/assets/rinko/loud.jpg" loading="lazy" alt="">
+    </section>
+    <section data-set='{"m":"spec","x":0.3,"y":0.6,"auto":[null,[0.55,0.35],0.7]}'>
+      <h3 class="h"><span lang="en">LOW ON THE LEFT, HIGH ON THE RIGHT.</span><span class="zh" lang="zh-Hant">左邊低音，右邊高音。</span></h3>
+      <div class="txt"><span lang="en">THE SPECTRUM TAKES THE SOUND APART. NEW SOUND COMES IN AT THE FRONT, OLD SOUND MOVES BACK, AND A SONG BECOMES A MOUNTAIN RANGE.</span><span class="zh" lang="zh-Hant">「頻譜」把聲音拆開。新的聲音在前面，舊的往後退，一首歌會變成一座山。</span></div>
+      <img class="still" src="/assets/rinko/spec.jpg" loading="lazy" alt="">
+    </section>
+    <section class="tall" data-set='{"m":"sweep","x":0,"y":0.85,"strips":1,"seven":1}'>
+      <h3 class="h"><span lang="en">ONE SOUND, SEVEN PHOSPHORS.</span><span class="zh" lang="zh-Hant">同一個聲音，七種螢光粉。</span></h3>
+      <div class="txt"><span lang="en">THE PHOSPHOR IS THE COATING THAT LIGHTS UP. EACH KIND HAS ITS OWN COLOUR AND ITS OWN AFTERGLOW. P7 AND P14 FLASH IN ONE COLOUR AND FADE IN ANOTHER.<br><br>PICK ONE, AND THE SCREEN KEEPS IT. THE NUMBER IS THE TIME IT TAKES TO FADE TO A TENTH.</span><span class="zh" lang="zh-Hant">螢光粉是映像管上會發光的那層粉。每一種的顏色和餘暉都不同。P7 和 P14 會先閃一種顏色，再留下另一種。<br><br>挑一種，螢幕就會換成它。下面的數字，是亮度掉到十分之一要多久。</span></div>
+      <img class="still" src="/assets/rinko/phosphors.jpg" loading="lazy" alt="">
+    </section>
   </div>
-</section>
-<div class="plates">
-  <figure><img src="/assets/rinko/same.jpg" width="640" height="640" loading="lazy" alt=""><figcaption><span lang="en">LEFT AND RIGHT THE SAME: A VERTICAL LINE.</span><span class="zh" lang="zh-Hant">左右一樣：直線。</span></figcaption></figure>
-  <figure><img src="/assets/rinko/left.jpg" width="640" height="640" loading="lazy" alt=""><figcaption><span lang="en">LEFT ONLY: A SLANTED LINE.</span><span class="zh" lang="zh-Hant">只有左邊：斜線。</span></figcaption></figure>
-  <figure><img src="/assets/rinko/two.jpg" width="640" height="640" loading="lazy" alt=""><figcaption><span lang="en">ONE NOTE ON EACH SIDE, 2:3: A KNOT.</span><span class="zh" lang="zh-Hant">左右各一個音，2 比 3：一個結。</span></figcaption></figure>
-  <figure><img src="/assets/rinko/noise.jpg" width="640" height="640" loading="lazy" alt=""><figcaption><span lang="en">NOISE, LIKE A CYMBAL: IT SCATTERS.</span><span class="zh" lang="zh-Hant">像鈸那樣的雜音：散成一團。</span></figcaption></figure>
 </div>
 
-<figure class="wide" id="phosphors">
-  <img src="/assets/rinko/phosphors.jpg" width="1624" height="675" loading="lazy" alt="One waveform drawn in seven phosphor colours">
-  <div class="seven"><span>P31<br><small>0.34 MS</small></span><span>P20<br><small>0.23 MS</small></span><span>P7<br><small>0.31 MS</small></span><span>P11<br><small>0.27 MS</small></span><span>P4<br><small>0.32 MS</small></span><span>P12<br><small>210 MS</small></span><span>P14<br><small>0.44 MS</small></span></div>
-  <figcaption><span lang="en">ONE SOUND, SEVEN PHOSPHORS. EACH STRIP IS THE SAME MOMENT; ONLY THE PHOSPHOR CHANGES. P7 AND P14 FLASH IN ONE COLOUR AND FADE IN ANOTHER. BELOW EACH: THE TIME IT TAKES TO FADE TO A TENTH.</span><span class="zh" lang="zh-Hant">同一段聲音，七種螢光粉。每一格都是同一瞬間，只換了螢光粉。P7 和 P14 會先閃一種顏色，再留下另一種顏色的餘暉。圖下的數字，是亮度掉到十分之一要多久。</span></figcaption>
-</figure>
+<div class="after">
+  <section>
+    <figure class="real"><video src="/assets/rinko/gonio.mp4" poster="/assets/rinko/gonio.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="RINKŌ SCOPE"></video>
+    <figcaption class="sm"><span lang="en">THE INSTRUMENT ITSELF, WITH ITS METERS AND READINGS. THE SCREEN ABOVE IS A SMALL VERSION OF IT, MADE FOR THIS PAGE.</span><span class="zh" lang="zh-Hant">這是儀器本身的畫面，有電平表和讀數。上面那個可以拖的螢幕，是為了這一頁做的簡化版。</span></figcaption></figure>
+  </section>
 
+  <section id="functions">
+    <h2><span lang="en">WHAT IT DOES</span><span class="zh" lang="zh-Hant">功能</span></h2>
+    <dl class="fn">
+      <div><dt><span lang="en">SOUND IN</span><span class="zh" lang="zh-Hant">聲音從哪來</span></dt><dd><span lang="en">SEE YOUR OWN INSTRUMENT, OR THE MUSIC YOU ARE LISTENING TO: A MICROPHONE, AN AUDIO INTERFACE, AN AUDIO FILE, OR WHATEVER THE COMPUTER IS PLAYING.</span><span class="zh" lang="zh-Hant">看見自己的樂器，或正在聽的音樂。可以接麥克風或錄音介面，可以放音檔，也可以直接看電腦正在播的聲音。</span></dd></div>
+      <div><dt><span lang="en">VIDEO OUT</span><span class="zh" lang="zh-Hant">做成影片</span></dt><dd><span lang="en">TURNS AN AUDIO FILE INTO A VIDEO WITH ITS SOUND, 60 FRAMES A SECOND. 16:9 UP TO 4K; 9:16, 4:5 AND 1:1 FOR GONIO AND XY.</span><span class="zh" lang="zh-Hant">把音檔做成有聲音的影片，每秒 60 格。橫式最大 4K；相位和 XY 還能做 9:16、4:5、1:1。</span></dd></div>
+      <div><dt><span lang="en">STILLS</span><span class="zh" lang="zh-Hant">存成圖片</span></dt><dd><span lang="en">SAVES THE SCREEN AND ITS READINGS AS A PICTURE. THE SCREEN CAN BE FROZEN FIRST.</span><span class="zh" lang="zh-Hant">把畫面和當下的數字存成一張圖。也可以先把畫面停住。</span></dd></div>
+      <div><dt><span lang="en">PHOSPHORS</span><span class="zh" lang="zh-Hant">螢光粉</span></dt><dd><span lang="en">SEVEN, EACH WITH ITS OWN COLOUR AND AFTERGLOW. THE TUBE CAN BE NEW, IN USE OR WORN.</span><span class="zh" lang="zh-Hant">七種，顏色和餘暉都不一樣。映像管也能選新的、使用中的或老舊的。</span></dd></div>
+      <div><dt><span lang="en">LOUDNESS</span><span class="zh" lang="zh-Hant">量響度</span></dt><dd><span lang="en">LUFS, TRUE PEAK AND LOUDNESS RANGE, AGAINST A TARGET FROM -23 TO -14 LUFS.</span><span class="zh" lang="zh-Hant">量 LUFS、真峰值和響度範圍，目標可以選 -23 到 -14 LUFS。</span></dd></div>
+      <div><dt><span lang="en">TEST SIGNALS</span><span class="zh" lang="zh-Hant">測試音</span></dt><dd><span lang="en">ONE SIDE ONLY, OUT OF PHASE, SINGLE TONES, SWEEPS AND WAVEFORMS, BUILT IN. FOR CHECKING THE LINE AND THE SCREEN.</span><span class="zh" lang="zh-Hant">內建單邊、反相、單音、掃頻和各種波形，用來檢查接線和畫面。</span></dd></div>
+    </dl>
+  </section>
 
-<section id="tested">
-  <h2><span lang="en">TESTED</span><span class="zh" lang="zh-Hant">測試</span></h2>
-  <div>
-    <div lang="en">
-    <p class="big">85 LOUDNESS CHECKS, ALL WITHIN TOLERANCE.</p>
-    <p>WE USED THE TEST FILES OF THE EBU (TECH 3341 AND 3342, 66 CHECKS) AND THE ITU (BS.2217-2, 19 CHECKS). WE RAN THE TESTS OURSELVES IN DECEMBER 2026. IT IS NOT A CERTIFICATE.</p>
-    <p class="src">LARGEST ERROR: LOUDNESS 0.05 LU (ALLOWED 0.1), TRUE PEAK 0.17 DB (ALLOWED +0.2 / -0.4), LOUDNESS RANGE 0.02 LU (ALLOWED 1).<br>MONO AND STEREO ONLY.</p>
+  <section id="tested">
+    <h2><span lang="en">MEASURED</span><span class="zh" lang="zh-Hant">量得準</span></h2>
+    <div>
+      <div class="num">85</div>
+      <p class="h"><span lang="en">LOUDNESS CHECKS, ALL WITHIN TOLERANCE.</span><span class="zh" lang="zh-Hant">項響度測試，全部在容許範圍內。</span></p>
+      <div class="txt"><span lang="en">MEASURED WITH THE TEST FILES OF THE EBU (TECH 3341 AND 3342, 66 CHECKS) AND THE ITU (BS.2217-2, 19 CHECKS). MONO AND STEREO, DECEMBER 2026.</span><span class="zh" lang="zh-Hant">用 EBU（歐洲廣播聯盟）和 ITU（國際電信聯盟）的測試檔量測，前者 66 項，後者 19 項。單聲道與立體聲，2026 年 12 月。</span></div>
+      <div class="err3">
+      <div><div class="txt"><span lang="en">LOUDNESS</span><span class="zh" lang="zh-Hant">響度</span></div><div><div class="meter"><i style="width:50%"></i></div><div class="sm"><span><span lang="en">LARGEST ERROR</span><span class="zh" lang="zh-Hant">最大誤差</span> 0.05 LU</span><span><span lang="en">ALLOWED</span><span class="zh" lang="zh-Hant">容許</span> 0.1 LU</span></div></div></div>
+      <div><div class="txt"><span lang="en">TRUE PEAK</span><span class="zh" lang="zh-Hant">真峰值</span></div><div><div class="meter"><i style="width:42.5%"></i></div><div class="sm"><span><span lang="en">LARGEST ERROR</span><span class="zh" lang="zh-Hant">最大誤差</span> -0.17 DB</span><span><span lang="en">ALLOWED</span><span class="zh" lang="zh-Hant">容許</span> -0.4 DB</span></div></div></div>
+      <div><div class="txt"><span lang="en">LOUDNESS RANGE</span><span class="zh" lang="zh-Hant">響度範圍</span></div><div><div class="meter"><i style="width:2%"></i></div><div class="sm"><span><span lang="en">LARGEST ERROR</span><span class="zh" lang="zh-Hant">最大誤差</span> 0.02 LU</span><span><span lang="en">ALLOWED</span><span class="zh" lang="zh-Hant">容許</span> 1 LU</span></div></div></div>
+      </div>
     </div>
-    <div class="zh" lang="zh-Hant">
-      <p class="big">響度測了 85 項，誤差都在容許範圍內。</p>
-      <p>用的是 EBU（歐洲廣播聯盟）和 ITU（國際電信聯盟）的測試檔，前者 66 項，後者 19 項。2026 年 12 月我們自己測的，不是官方認證。只測單聲道和立體聲。</p>
-      <p class="src">最大誤差：響度 0.05 LU（容許 0.1），真峰值 0.17 dB（容許 +0.2 / -0.4），響度範圍 0.02 LU（容許 1）。</p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section>
-  <h2><span lang="en">SOURCES</span><span class="zh" lang="zh-Hant">資料來源</span></h2>
-  <div>
+  <section id="blackhole">
+    <h2><span lang="en">START</span><span class="zh" lang="zh-Hant">開始使用</span></h2>
+    <div>
+      <p class="h"><span lang="en">FREE. CHROME ON A COMPUTER.</span><span class="zh" lang="zh-Hant">免費。用電腦的 Chrome 打開就能用。</span></p>
+      <p style="margin:24px 0 48px"><a class="go" href="/rinko/scope/"><span lang="en">OPEN RINKŌ SCOPE</span><span class="zh" lang="zh-Hant">開啟 RINKŌ SCOPE</span></a></p>
+      <div class="txt">
+      <div lang="en"><p>TO SEE WHAT YOUR COMPUTER PLAYS:</p><ol class="do3"><li>IN RINKŌ SCOPE, CHOOSE SHARE AUDIO.</li><li>IN CHROME'S WINDOW, CHOOSE ENTIRE SCREEN AND TURN ON THE SWITCH FOR SYSTEM AUDIO.</li><li>PRESS SHARE. ONLY THE SOUND IS USED; THE PICTURE OF YOUR SCREEN IS NOT KEPT.</li></ol></div>
+      <div class="zh" lang="zh-Hant"><p>想看電腦正在播的聲音：</p><ol class="do3"><li>在 RINKŌ SCOPE 選「分享音訊」。</li><li>Chrome 會問要分享什麼。選「整個螢幕」，並打開「分享系統音訊」的開關。</li><li>按「分享」。RINKŌ 只用聲音，不會留下您螢幕的畫面。</li></ol></div>
+      </div>
+      <p class="sm" style="margin-bottom:48px"><span lang="en">WINDOWS: CHROME OR EDGE. MAC: MACOS 14.2 AND CHROME 141 OR LATER; THE FIRST TIME, ALLOW CHROME UNDER SYSTEM SETTINGS → PRIVACY &amp; SECURITY → SCREEN &amp; SYSTEM AUDIO RECORDING, THEN RESTART IT.</span><span class="zh" lang="zh-Hant">Windows：Chrome 或 Edge 都可以。Mac：需要 macOS 14.2 和 Chrome 141 以上。第一次使用時，到「系統設定 → 隱私權與安全性 → 螢幕與系統錄音」允許 Chrome，再重新打開它。</span></p>
+      <details id="cable"><summary><span lang="en">NO SOUND? USE A VIRTUAL CABLE</span><span class="zh" lang="zh-Hant">沒有聲音？改用虛擬音源線</span></summary><div>
+        <div lang="en"><p class="txt">ON AN OLDER MAC, OR IF THE SWITCH IS MISSING, USE A FREE VIRTUAL AUDIO CABLE: BLACKHOLE ON A MAC, VB-CABLE ON WINDOWS.</p><p class="src">MAC, BLACKHOLE 2CH (EXISTENTIAL AUDIO):<br>1. INSTALL IT FROM EXISTENTIAL.AUDIO/BLACKHOLE, OR IN TERMINAL: BREW INSTALL BLACKHOLE-2CH. RESTART.<br>2. OPEN AUDIO MIDI SETUP. ADD (+) A MULTI-OUTPUT DEVICE. TICK YOUR SPEAKERS OR HEADPHONES FIRST, THEN BLACKHOLE 2CH. TURN ON DRIFT CORRECTION FOR BLACKHOLE.<br>3. RIGHT-CLICK THE MULTI-OUTPUT DEVICE: USE THIS DEVICE FOR SOUND OUTPUT. YOU STILL HEAR EVERYTHING.<br>4. IN RINKŌ SCOPE, OPEN THE INPUT PAGE OF THE MENU (TAB), GO TO INPUT DEVICE, CHOOSE BLACKHOLE 2CH WITH THE LEFT AND RIGHT KEYS AND PRESS ENTER. CHROME ASKS ONCE TO USE IT. IF THE NAMES SHOW ONLY AS INPUT, PRESS ENTER ON DEFAULT INPUT FIRST AND ALLOW IT.<br>5. WHEN YOU ARE DONE, SET THE SOUND OUTPUT BACK TO YOUR SPEAKERS. VOLUME KEYS DO NOT WORK ON A MULTI-OUTPUT DEVICE.<br><br>WINDOWS, VB-CABLE (VB-AUDIO):<br>1. INSTALL IT FROM VB-AUDIO.COM/CABLE. RESTART.<br>2. IN SOUND SETTINGS, OPEN MORE SOUND SETTINGS → RECORDING → CABLE OUTPUT → PROPERTIES → LISTEN, TICK LISTEN TO THIS DEVICE AND PICK YOUR SPEAKERS, SO YOU STILL HEAR IT.<br>3. SET CABLE INPUT AS THE OUTPUT DEVICE.<br>4. IN RINKŌ SCOPE, CHOOSE CABLE OUTPUT AS THE INPUT DEVICE, AS IN STEP 4 ABOVE.<br>5. WHEN YOU ARE DONE, SET THE OUTPUT BACK TO YOUR SPEAKERS.</p>
+</div>
+        <div class="zh txt" lang="zh-Hant"><p>比較舊的 Mac，或是找不到那個開關時，可以裝一條免費的虛擬音源線：Mac 用 BlackHole，Windows 用 VB-CABLE。</p><p>Mac：BlackHole 2ch（Existential Audio 製作）<br>1. 到 existential.audio/blackhole 下載安裝，或在終端機輸入 brew install blackhole-2ch，裝完重新開機。<br>2. 打開「音訊 MIDI 設定」，按 + 新增「多重輸出裝置」，先勾您的喇叭或耳機，再勾 BlackHole 2ch，並勾選 BlackHole 那一列的 Drift Correction（漂移修正）。<br>3. 在多重輸出裝置上按右鍵，選「將此裝置用於聲音輸出」。您還是聽得到所有聲音。<br>4. 在 RINKŌ SCOPE 的選單按 Tab 切到 INPUT 頁，移到「輸入裝置」，用左右鍵選 BLACKHOLE 2CH 後按 Enter，Chrome 會問一次是否允許。如果裝置名稱只顯示 INPUT，先在 DEFAULT INPUT 上按一次 Enter 並允許。<br>5. 用完把聲音輸出改回喇叭。用多重輸出裝置時，音量鍵不能調音量。</p><p>Windows：VB-CABLE（VB-Audio 製作）<br>1. 到 vb-audio.com/Cable 下載安裝，裝完重新開機。<br>2. 在「音效設定」打開「更多音效設定 → 錄製 → CABLE Output → 內容 → 接聽」，勾選「聆聽此裝置」並選您的喇叭，這樣您還聽得到聲音。<br>3. 把輸出裝置設成 CABLE Input。<br>4. 在 RINKŌ SCOPE 把輸入裝置選成 CABLE OUTPUT，方法同上面第 4 步。<br>5. 用完把輸出改回喇叭。</p></div>
+      </div></details>
+      <details id="sources"><summary><span lang="en">SOURCES</span><span class="zh" lang="zh-Hant">資料來源</span></summary><div>
     <p lang="en">TUBE AND PHOSPHOR</p><p class="zh sub" lang="zh-Hant">映像管與螢光粉</p>
     <p class="zh note" lang="zh-Hant">螢光粉的顏色依 1961 年 RCA 色度資料；亮度與餘輝依 1966 年 Tektronix 螢光粉表；光點與線寬依 Tektronix 606 等手冊；長餘輝螢光粉的累積依 Dyall 1948 年 MIT 的量測報告。</p>
     <p class="src">RCA, PHOSPHOR CHROMATICITY DATA (TPM-1508A), 1961.<br>TEKTRONIX, CRT DATA: PHOSPHOR REFERENCE TABLE (REV. C) AND PHOSPHOR DECAY TABLE (REV. A), 1966.<br>TEKTRONIX, 606 MONITOR INSTRUCTION MANUAL (070-2025-00).<br>TEKTRONIX, T5470 PERFORMANCE CURVES, 1964.<br>TEKTRONIX, CIRCUIT CONCEPTS: CATHODE-RAY TUBES (062-0852-01).<br>TEKTRONIX, 7503 OPERATORS MANUAL.<br>TEKTRONIX, C-50 CAMERA MANUAL (070-1011-03).<br>W. T. DYALL, A STUDY OF THE PERSISTENCE CHARACTERISTICS OF VARIOUS CATHODE RAY TUBE PHOSPHORS. MIT RLE TECHNICAL REPORT 56, 1948.<br>HEWLETT-PACKARD, APPLICATION NOTE 25, 1961.</p>
@@ -152,60 +166,18 @@
     <p lang="en">PICTURE</p><p class="zh sub" lang="zh-Hant">畫面顏色</p>
     <p class="zh note" lang="zh-Hant">依 W3C 與 ITU-R 的色彩標準。</p>
     <p class="src">W3C, CSS COLOR MODULE LEVEL 4. ITU-R BT.709-6. IEC 61966-2-1 (SRGB).</p>
-  </div>
-</section>
-
-<section id="observation">
-  <h2><span lang="en">OBSERVATION</span><span class="zh" lang="zh-Hant">觀測紀錄</span></h2>
-  <div>
-    <div class="rec">
-      <div>
-        <div class="cit">BORA RES 51R OBS 1897</div>
-        <div class="name">OBSERVATION: UNIDENTIFIED</div>
-        <div class="st"><span lang="en">OBSERVED WITH RINKŌ SCOPE · 34' 28"</span><div class="zh" lang="zh-Hant">以 RINKŌ SCOPE 觀測 · 34' 28"</div></div>
-      </div>
+  </div></details>
+      <details id="terms"><summary><span lang="en">TERMS OF USE: FREE TO USE, NOT OPEN SOURCE</span><span class="zh" lang="zh-Hant">使用條款：可免費使用，並非開放原始碼</span></summary><div class="txt">
+        <div lang="en"><p>ANYONE MAY USE RINKŌ SCOPE, FREE OF CHARGE. WHAT YOU MAKE WITH IT IS YOURS TO PUBLISH AND USE, COMMERCIALLY TOO. A CREDIT, "OBSERVED WITH RINKŌ SCOPE", IS WELCOME. THE SOUND YOU PUT IN REMAINS ITS AUTHORS'. THE INSTRUMENT ITSELF, ITS CODE AND ITS FILES, MAY NOT BE MODIFIED, COPIED OR REDISTRIBUTED.</p>
+</div>
+        <div class="zh" lang="zh-Hant"><p>可免費使用，包括個人與商業用途。以本儀器製作的成果，可由製作者自由發表與使用，包括商業用途；歡迎註明「以 RINKŌ SCOPE 觀測」。輸入的聲音，其權利仍屬原作者。未經書面許可，不得修改、複製或再散布本儀器及其程式碼與檔案。</p></div>
+      </div></details>
     </div>
-    <p>.01&nbsp;&nbsp;INVENTION<br>.02&nbsp;&nbsp;FIRST LIGHT<br>.03&nbsp;&nbsp;NURSERY RHYME<br>.04&nbsp;&nbsp;TREMOR<br>.05&nbsp;&nbsp;SQUARE<br>.06&nbsp;&nbsp;EDGAR<br>.07&nbsp;&nbsp;PLASMA<br>.08&nbsp;&nbsp;ANTHEM</p>
-  </div>
-</section>
+  </section>
 
-<section>
-  <h2><span lang="en">ACCESS</span><span class="zh" lang="zh-Hant">開始使用</span></h2>
-  <div>
-    <div lang="en">
-    <p class="big">FREE TO USE.</p>
-    <p>USE CHROME ON A COMPUTER.</p>
-    </div>
-    <div class="zh" lang="zh-Hant"><p class="big">免費。用電腦的 Chrome 打開就能用。</p></div>
-    <p><a class="go" href="/rinko/scope/"><span lang="en">OPEN RINKŌ SCOPE</span><span class="zh" lang="zh-Hant">開啟 RINKŌ SCOPE</span></a></p>
-  </div>
-</section>
-
-<section id="blackhole">
-  <h2><span lang="en">SOUND FROM YOUR COMPUTER</span><span class="zh" lang="zh-Hant">電腦播放的聲音</span></h2>
-  <div>
-    <div lang="en">
-    <p class="big">TO SEE EVERYTHING YOUR COMPUTER PLAYS, SHARE THE WHOLE SCREEN WITH ITS SOUND.</p>
-    <p class="src">1. IN RINKŌ SCOPE, CHOOSE SHARE AUDIO.<br>2. CHROME ASKS WHAT TO SHARE. CHOOSE ENTIRE SCREEN, AND TURN ON THE SWITCH THAT SHARES THE SYSTEM AUDIO.<br>3. PRESS SHARE. NOW ANY APP THAT PLAYS (MUSIC, A PLAYER, A SYNTHESISER) IS DRAWN. ONLY THE SOUND IS USED; THE PICTURE OF YOUR SCREEN IS NOT KEPT.<br>WINDOWS: WORKS IN CHROME OR EDGE. MAC: NEEDS MACOS 14.2 AND CHROME 141 OR LATER. THE FIRST TIME, THE MAC MAY ASK YOU TO ALLOW CHROME UNDER SYSTEM SETTINGS → PRIVACY &amp; SECURITY → SCREEN &amp; SYSTEM AUDIO RECORDING; ALLOW IT, THEN RESTART CHROME.</p>
-    <p class="big">IF NO SOUND COMES IN: A VIRTUAL CABLE.</p>
-    <p>ON AN OLDER MAC, OR IF THE SWITCH IS MISSING, USE A FREE VIRTUAL AUDIO CABLE: BLACKHOLE ON A MAC, VB-CABLE ON WINDOWS.</p>
-    <p class="src">MAC, BLACKHOLE 2CH (EXISTENTIAL AUDIO):<br>1. INSTALL IT FROM EXISTENTIAL.AUDIO/BLACKHOLE, OR IN TERMINAL: BREW INSTALL BLACKHOLE-2CH. RESTART.<br>2. OPEN AUDIO MIDI SETUP. ADD (+) A MULTI-OUTPUT DEVICE. TICK YOUR SPEAKERS OR HEADPHONES FIRST, THEN BLACKHOLE 2CH. TURN ON DRIFT CORRECTION FOR BLACKHOLE.<br>3. RIGHT-CLICK THE MULTI-OUTPUT DEVICE: USE THIS DEVICE FOR SOUND OUTPUT. YOU STILL HEAR EVERYTHING.<br>4. IN RINKŌ SCOPE, OPEN THE INPUT PAGE OF THE MENU (TAB), GO TO INPUT DEVICE, CHOOSE BLACKHOLE 2CH WITH THE LEFT AND RIGHT KEYS AND PRESS ENTER. CHROME ASKS ONCE TO USE IT. IF THE NAMES SHOW ONLY AS INPUT, PRESS ENTER ON DEFAULT INPUT FIRST AND ALLOW IT.<br>5. WHEN YOU ARE DONE, SET THE SOUND OUTPUT BACK TO YOUR SPEAKERS. VOLUME KEYS DO NOT WORK ON A MULTI-OUTPUT DEVICE.<br><br>WINDOWS, VB-CABLE (VB-AUDIO):<br>1. INSTALL IT FROM VB-AUDIO.COM/CABLE. RESTART.<br>2. IN SOUND SETTINGS, OPEN MORE SOUND SETTINGS → RECORDING → CABLE OUTPUT → PROPERTIES → LISTEN, TICK LISTEN TO THIS DEVICE AND PICK YOUR SPEAKERS, SO YOU STILL HEAR IT.<br>3. SET CABLE INPUT AS THE OUTPUT DEVICE.<br>4. IN RINKŌ SCOPE, CHOOSE CABLE OUTPUT AS THE INPUT DEVICE, AS IN STEP 4 ABOVE.<br>5. WHEN YOU ARE DONE, SET THE OUTPUT BACK TO YOUR SPEAKERS.</p>
-    </div>
-    <div class="zh" lang="zh-Hant"><p class="big">想看電腦正在播的聲音，就把整個螢幕連聲音一起分享。</p><p>1. 在 RINKŌ SCOPE 選「分享音訊」。<br>2. Chrome 會問您要分享什麼。選「整個螢幕」，並打開「分享系統音訊」的開關。<br>3. 按「分享」。現在電腦裡任何 App 播的聲音（音樂、播放器、合成器）都會被畫出來。RINKŌ 只用聲音，不會留下您螢幕的畫面。<br>Windows：Chrome 或 Edge 都可以。Mac：需要 macOS 14.2 和 Chrome 141 以上。第一次使用時，Mac 可能會要您到「系統設定 → 隱私權與安全性 → 螢幕與系統錄音」允許 Chrome，允許後重新打開 Chrome。</p><p class="big">如果還是沒有聲音：用虛擬音源線。</p><p>比較舊的 Mac，或是找不到那個開關時，可以裝一條免費的虛擬音源線：Mac 用 BlackHole，Windows 用 VB-CABLE。</p><p>Mac：BlackHole 2ch（Existential Audio 製作）<br>1. 到 existential.audio/blackhole 下載安裝，或在終端機輸入 brew install blackhole-2ch，裝完重新開機。<br>2. 打開「音訊 MIDI 設定」，按 + 新增「多重輸出裝置」，先勾您的喇叭或耳機，再勾 BlackHole 2ch，並勾選 BlackHole 那一列的 Drift Correction（漂移修正）。<br>3. 在多重輸出裝置上按右鍵，選「將此裝置用於聲音輸出」。您還是聽得到所有聲音。<br>4. 在 RINKŌ SCOPE 的選單按 Tab 切到 INPUT 頁，移到「輸入裝置」，用左右鍵選 BLACKHOLE 2CH 後按 Enter，Chrome 會問一次是否允許。如果裝置名稱只顯示 INPUT，先在 DEFAULT INPUT 上按一次 Enter 並允許。<br>5. 用完把聲音輸出改回喇叭。用多重輸出裝置時，音量鍵不能調音量。</p><p>Windows：VB-CABLE（VB-Audio 製作）<br>1. 到 vb-audio.com/Cable 下載安裝，裝完重新開機。<br>2. 在「音效設定」打開「更多音效設定 → 錄製 → CABLE Output → 內容 → 接聽」，勾選「聆聽此裝置」並選您的喇叭，這樣您還聽得到聲音。<br>3. 把輸出裝置設成 CABLE Input。<br>4. 在 RINKŌ SCOPE 把輸入裝置選成 CABLE OUTPUT，方法同上面第 4 步。<br>5. 用完把輸出改回喇叭。</p></div>
-  </div>
-</section>
-
-<section id="terms">
-  <h2><span lang="en">TERMS OF USE</span><span class="zh" lang="zh-Hant">使用條款</span></h2>
-  <div>
-    <div lang="en">
-    <p class="big">FREE TO USE. NOT OPEN SOURCE.</p>
-    <p>ANYONE MAY USE RINKŌ SCOPE, FREE OF CHARGE. WHAT YOU MAKE WITH IT IS YOURS TO PUBLISH AND USE, COMMERCIALLY TOO. A CREDIT, "OBSERVED WITH RINKŌ SCOPE", IS WELCOME. THE SOUND YOU PUT IN REMAINS ITS AUTHORS'. THE INSTRUMENT ITSELF, ITS CODE AND ITS FILES, MAY NOT BE MODIFIED, COPIED OR REDISTRIBUTED.</p>
-    </div>
-    <div class="zh" lang="zh-Hant"><p class="big">可免費使用。並非開放原始碼。</p><p>可免費使用，包括個人與商業用途。以本儀器製作的成果，可由製作者自由發表與使用，包括商業用途；歡迎註明「以 RINKŌ SCOPE 觀測」。輸入的聲音，其權利仍屬原作者。未經書面許可，不得修改、複製或再散布本儀器及其程式碼與檔案。</p></div>
-  </div>
-</section>
-
+  <div class="obs"><span><span lang="en">OBSERVED WITH RINKŌ SCOPE</span><span class="zh" lang="zh-Hant">以 RINKŌ SCOPE 觀測</span></span><span>BORA RES 51R OBS 1897 · OBSERVATION: UNIDENTIFIED · 34' 28"</span></div>
+</div>
+</main>
 <footer>
   <div class="strip">
     <div class="lock"><img src="/assets/seal.svg" alt=""><div>BUREAU OF<br>OBSERVATION</div></div>
@@ -216,10 +188,15 @@
   <div class="more" style="margin-top:40px;font-size:13px"><a href="https://www.youtube.com/@bureauofobservation">YOUTUBE</a> &nbsp; <a href="https://www.instagram.com/bora.observer/">INSTAGRAM</a></div>
   <div class="legal">(C) 2026 JEFFREY LEE. PUBLISHED BY SUSAKU COMPANY LIMITED. RINKŌ SCOPE IS FREE TO USE AND NOT OPEN SOURCE.<br>RINKŌ SCOPE: CONCEPT AND DIRECTION JEFFREY LEE · MADE TOGETHER WITH AI.</div>
 </footer>
-
-</div>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6b69420a77ed44f0938a0904a0654882"}'></script><!-- End Cloudflare Web Analytics -->
-<script src="/assets/tube.js" defer></script>
-<script src="/assets/modes.js" defer></script>
+<script src="/assets/scope.js" defer></script>
+<script>
+/* an address with # opens the folded part it names; the recording plays only while it is on the screen */
+(function () {
+  function open() { var d = location.hash && document.getElementById(location.hash.slice(1)); if (!d) return; if (location.hash === '#blackhole') document.getElementById('cable').open = true; if (d.tagName === 'DETAILS') d.open = true; }
+  open(); addEventListener('hashchange', open);
+  var v = document.querySelector('.real video'); if (v && !matchMedia('(prefers-reduced-motion: reduce)').matches) new IntersectionObserver(function (e) { e[e.length - 1].isIntersecting ? v.play().catch(function () {}) : v.pause(); }, { threshold: .3 }).observe(v);
+})();
+</script>
 </body>
 </html>
