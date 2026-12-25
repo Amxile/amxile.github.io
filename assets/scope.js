@@ -2,7 +2,7 @@
    dependencies. A small relative of RINKŌ SCOPE, written for this page: it makes its own sound and draws those very samples.
    Beam: every stretch of the line gets the light of the time spent on it, so slow is bright (Gaussian spot, erf ends).
    Phosphor: colours and fading times as in RINKŌ SCOPE (RCA 1961, Tektronix 1966, Dyall 1948); how far a slow layer may
-   build up, and the 30 ms of the eye, are settings. Loudness: ITU-R BS.1770 K-weighting, 400 ms and 3 s. */
+   build up, how long it may stay outside the seven strips, and the 30 ms of the eye, are settings. Loudness: ITU-R BS.1770 K-weighting, 400 ms and 3 s. */
 (() => {
   const root = document.getElementById('scope'); if (!root) return;
   const face = root.querySelector('.face'), cv = root.querySelector('canvas.light'), ov = root.querySelector('canvas.wire'), g2 = ov.getContext('2d');
@@ -28,12 +28,12 @@
   const MODES = ['xy', 'gonio', 'sweep', 'loud', 'spec'];
   const RATIO = [null, [1, 1], [4, 5], [3, 4], [2, 3], [1, 2]];        // left : right; the first stop is the bureau's seal
   const REST = { xy: [.8, .3], gonio: [.5, .5], sweep: [0, .4], loud: [.4, .7], spec: [.3, .6] };
-  const S = { m: 'xy', x: 0, y: .5, tx: 0, ty: .5, auto: null, drum: 0, turn: 0, tturn: 0, strips: false, ph: 0, drag: false, touched: false, t: 0, lum: 1 };
+  const S = { m: 'xy', x: 0, y: .5, tx: 0, ty: .5, auto: null, drum: 0, turn: 0, tturn: 0, strips: false, ph: 0, pick: -1, drag: false, touched: false, t: 0, lum: 1 };
   let was = 'xy', morph = 1;                                             // the mode being left, and how far the new one has come
 
   /* ---------- the sound ---------- */
   const N = 1 << 17, M = N - 1, L = new Float32Array(N), R = new Float32Array(N); let wi = 0;
-  const table = c => { const t = new Float32Array(2049); for (let i = 0; i <= 2048; i++) for (let n = 1; n < 24; n++) { const k = c(n); if (k) t[i] += k * Math.sin(n * i / 2048 * TAU); } return t; };
+  const table = c => { const t = new Float32Array(2049); for (let i = 0; i <= 2048; i++) for (let n = 1; n < 40; n++) { const k = c(n) * (n > 1 ? Math.sin(Math.PI * n / 40) / (Math.PI * n / 40) : 1); if (k) t[i] += k * Math.sin(n * i / 2048 * TAU); } return t; };
   const WAVE = [table(n => n === 1 ? 1 : 0), table(n => n % 2 ? (n % 4 === 1 ? 1 : -1) * 8 / (Math.PI * n) ** 2 : 0), table(n => n % 2 ? 3.2 / Math.PI / n : 0), table(n => 1.7 / Math.PI / n * (n % 2 ? 1 : -1))];
   const look = (t, p) => { const f = (p - Math.floor(p)) * 2048, i = f | 0; return t[i] + (t[i + 1] - t[i]) * (f - i); };
   const seal = (() => {                                                  // the seal in one stroke: round the ring, and over it five times
@@ -74,7 +74,7 @@
         syn.x += (S.x - syn.x) * .1; syn.y += (S.y - syn.y) * .1; syn.drum += (S.drum - syn.drum) * .02;
         const k = Math.round(S.x * 5); if (S.m === 'xy' && syn.rm >= 1 && k !== syn.r1) { syn.r0 = syn.r1; syn.r1 = k; syn.rm = 0; }
         syn.rm = Math.min(1, syn.rm + 1 / 260);
-        syn.breathe = S.strips ? .56 + .4 * Math.sin(t * 1.9) : 1;
+        { const h = t % 3; syn.breathe = S.strips ? Math.min(1, h * 60, Math.max(0, (1.2 - h) * 60)) : 1; }                  // the strips: one note every three seconds
       }
       let l = 0, r = 0; let bl = 0, br = 0; const G = own ? NIL : syn.g, X = syn.x, Y = syn.y; if (own && own.l) { l = own.l[own.p]; r = own.r[own.p]; if (++own.p >= own.l.length) own.p = 0; }
       if (G.xy > .001) {
@@ -163,6 +163,7 @@
     sweep(o) {                                                           // starts where the sound crosses zero on its way up
       const f = 60 * 2 ** (syn.y * 3), win = S.strips ? 7 * SR / f : 960, v = j => (L[j & M] + R[j & M]) * .5; let a = r1 - Math.ceil(win) - 2, k = 0, fr = 0;
       for (; k < 1700; k++, a--) if (v(a) <= 0 && v(a + 1) > 0) { fr = -v(a) / (v(a + 1) - v(a)); break; }
+      if (S.strips) { const pk = d => { let q = 0; for (let i = 0; i < 150; i++) q = Math.max(q, Math.abs(v(r1 - 1 - d - i))); return q; }; if (Math.min(pk(0), pk(Math.ceil(win) + 100)) < .7) return; }   // no sound, no sweep: only the afterglow is left
       if (k === 1700) { a = r1 - Math.ceil(win) - 2; fr = 0; }
       const w = A * (S.strips ? 1 : .94), n = Math.ceil(win); for (let i = 0; i <= n; i++) { const p = a + fr + i, q = Math.floor(p); put(o, -w + 2 * w * Math.min(1, i / win), mix(v(q), v(q + 1), p - q) * .92 * ag, .42 / n); }
     },
@@ -199,8 +200,8 @@
   const show = prog(`uniform vec4 V,T; uniform vec2 R; uniform float A,F,B; out vec2 q;
     void main(){ q=vec2(gl_VertexID&1,gl_VertexID>>1); vec2 f=(q*2.-1.)*vec2(A*F,F); float z=B, u=f.x*V.x+z*V.y, w=-f.x*V.y+z*V.x, v=f.y*V.z-w*V.w, d=f.y*V.w+w*V.z, h=(15.-d)/15.;
       vec2 p=vec2(T.x*h+u*T.z, T.y*h-v*T.z); gl_Position=vec4(p.x/R.x*2.-h, h-p.y/R.y*2., 0., h); }`,
-    `in vec2 q; uniform sampler2D P; uniform vec4 Z[7]; uniform vec3 C[7],G[7]; uniform float strips; uniform int ph; out vec4 o;
-    void main(){ int i=strips>.5?clamp(int(q.x*7.),0,6):ph; vec4 s=texture(P,q); vec3 c=C[i]*(s.x*Z[i].x)+G[i]*(s.y+s.z+s.w); float m=max(max(c.r,c.g),max(c.b,1e-6)); c=pow(c/m*(1.-exp(-m*1.2)),vec3(1./2.2)); c+=(1.-c)*.45*smoothstep(1.2,6.,m); const vec3 k=vec3(11.,11.,10.)/255.; o=vec4(k+(1.-k)*c,1.); }`);
+    `in vec2 q; uniform sampler2D P; uniform vec4 Z[7]; uniform vec3 C[7],G[7]; uniform float strips; uniform int ph,pick; out vec4 o;
+    void main(){ int i=strips>.5?clamp(int(q.x*7.),0,6):ph; vec4 s=texture(P,q); vec3 c=C[i]*(s.x*Z[i].x)+G[i]*(s.y+s.z+s.w); float m=max(max(c.r,c.g),max(c.b,1e-6)); c=pow(c/m*(1.-exp(-m*1.2)),vec3(1./2.2)); c+=(1.-c)*.45*smoothstep(1.2,6.,m); if(strips>.5&&pick>=0&&pick!=i) c*=.35; const vec3 k=vec3(11.,11.,10.)/255.; o=vec4(k+(1.-k)*c,1.); }`);
   const vb = gl.createBuffer(), va = gl.createVertexArray(), none = gl.createVertexArray();
   gl.bindVertexArray(va); gl.bindBuffer(gl.ARRAY_BUFFER, vb); gl.bufferData(gl.ARRAY_BUFFER, buf.byteLength, gl.DYNAMIC_DRAW);
   for (const i of [0, 1]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 12, i * 12); gl.vertexAttribDivisor(i, 1); }
@@ -278,12 +279,12 @@
     gl.uniform2f(beam.u.R, cv.width, cv.height); gl.uniform1f(beam.u.A, A); gl.uniform1f(beam.u.s, sg); gl.uniform1f(beam.u.G, 30 * S.lum * cv.height / 2); if (k) gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, k); gl.disable(gl.BLEND);
     gl.bindVertexArray(none); const p7 = q => { gl.uniform1f(q.u.strips, S.strips ? 1 : 0); gl.uniform1i(q.u.ph, S.ph); gl.uniform4fv(q.u.Z, FZ); };
     gl.bindFramebuffer(gl.FRAMEBUFFER, tx[1].f); gl.useProgram(fade.p); bind(0, tx[0].t); bind(1, tx[2].t); gl.uniform1i(fade.u.P, 0); gl.uniform1i(fade.u.Q, 1); p7(fade);
-    gl.uniform4fv(fade.u.K, flat(p => p.tau.map((t, i) => S.strips && morph < 1 ? 0 : i ? Math.exp(-dt / t) : Math.exp(-dt / eye)))); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); tx = [tx[1], tx[0], tx[2]];
-    camera(S.turn); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.clearColor(11 / 255, 11 / 255, 10 / 255, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(show.p); bind(0, tx[0].t); gl.uniform1i(show.u.P, 0); p7(show);
+    gl.uniform4fv(fade.u.K, flat(p => p.tau.map((t, i) => S.strips && morph < 1 ? 0 : i ? Math.exp(-dt / (S.strips || S.turn > .4 ? t : Math.min(t, p.tau[3] > 5 ? 2.5 : .4))) : Math.exp(-dt / eye)))); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); tx = [tx[1], tx[0], tx[2]];
+    camera(S.turn); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.clearColor(11 / 255, 11 / 255, 10 / 255, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(show.p); bind(0, tx[0].t); gl.uniform1i(show.u.P, 0); p7(show); gl.uniform1i(show.u.pick, S.pick);
     gl.uniform3fv(show.u.C, FA); gl.uniform3fv(show.u.G, FB); gl.uniform4f(show.u.V, cy, sy, cp, sp); gl.uniform4f(show.u.T, ox, oy, SC, 0); gl.uniform2f(show.u.R, W, H); gl.uniform1f(show.u.A, A); gl.uniform1f(show.u.F, HALF); gl.uniform1f(show.u.B, FACE + .95); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     wire();
   }
-  let raf = 0, last = 0, seen = true, still = 0, frame = 0;
+  let big = 1, raf = 0, last = 0, seen = true, still = 0, frame = 0;
   function step(dt) {
     S.t += dt; frame++;
     if (S.auto && !calm.matches) { const [ax, ay, w] = S.auto; if (ax) S.tx = clamp(ax[0] + ax[1] * Math.sin((S.t - S.at) * w)); if (ay) S.ty = clamp(ay[0] + ay[1] * Math.sin((S.t - S.at) * w)); }
@@ -310,12 +311,12 @@
     const v = { xy: [k ? RATIO[k].join(':') : NOTE['seal' + w], Math.round((k ? S.y : S.y * 2 - 1) * 180) + '°'], gonio: [S.x < .03 ? 'L' : S.x > .97 ? 'R' : Math.abs(S.x - .5) < .02 ? 'L = R' : 'L ' + Math.round(100 - S.x * 100) + ' R ' + Math.round(S.x * 100), S.y < .5 ? NOTE['noise' + w] + ' ' + pc(1 - S.y * 2) : pc(S.y * 2 - 1)],
       sweep: [NOTE['shape' + w].split('|')[Math.round(S.x * 3)], Math.round(60 * 2 ** (S.y * 3)) + ' HZ'], loud: [(1 + S.x * 5).toFixed(1) + ' / S', 'M ' + (eN > 40 ? Math.max(-70, lufs(eN % 1500 + 1500, 40)).toFixed(1) : '--') + ' LUFS'], spec: [Math.round(55 * 2 ** (S.x * 4)) + ' HZ', Math.round(180 * 2 ** (S.y * 5.6) / 100) * 100 + ' HZ'] }[m];
     out.forEach((o, i) => txt(o, v[i])); sl.forEach((s, i) => { const q = Math.round((i ? S.y : S.x) * 1000); if (document.activeElement !== s || !S.drag) s.value = q; s.style.setProperty('--v', q / 10 + '%'); s.setAttribute('aria-valuetext', v[i]); s.setAttribute('aria-label', names[i].textContent); });
-    hand.style.transform = `translate(${((.05 + .9 * S.x) * W).toFixed(1)}px,${((.95 - .9 * S.y) * H).toFixed(1)}px)`;
+    hand.style.transform = `translate(${((.05 + .9 * S.x) * W).toFixed(1)}px,${((.95 - .9 * S.y) * H).toFixed(1)}px) scale(${(1 / big).toFixed(3)})`;
   }
   function mode(m) { if (m === S.m) return; was = S.m; S.m = m; morph = 0; if (m === 'spec') hist.length = 0; if (m === 'loud') past();  tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); level(); }
   function set(o, mine) {                                                // a step of the text, a word in it, or the visitor
     const m0 = S.m; S.touched = !!mine; mode(o.m || S.m); const d = REST[S.m]; S.tx = o.x ?? d[0]; S.ty = o.y ?? d[1]; if (S.m !== m0) { S.x = syn.x = S.tx; S.y = syn.y = S.ty; } S.drum = o.drum || 0; S.lum = o.lum || 1; if (!mine) quit(); S.tturn = o.turn || 0; S.auto = mine ? null : o.auto || null; S.at = S.t;
-    if (o.ph !== undefined) S.ph = o.ph; S.strips = !!o.strips; root.dataset.on = own ? 'own' : o.turn ? 'turn' : o.seven ? 'seven' : ''; clearTimeout(S.later); if (o.then && !calm.matches) S.later = setTimeout(() => { if (!S.touched) set({ ...o.then }); }, o.wait || 3000);
+    if (o.ph !== undefined) S.ph = o.ph; if (o.ph === 0 && !mine) S.pick = -1; S.strips = !!o.strips; root.dataset.on = own ? 'own' : o.turn ? 'turn' : o.seven ? 'seven' : ''; clearTimeout(S.later); if (o.then && !calm.matches) S.later = setTimeout(() => { if (!S.touched) set({ ...o.then }); }, o.wait || 3000);
     seven(); level(); wake();
   }
   const mine = () => { if (!S.touched) { S.touched = true; S.auto = null; clearTimeout(S.later); S.drum = 0; } S.lum = 1; root.classList.add('used'); wake(); };
@@ -327,8 +328,8 @@
   sl.forEach((s, i) => s.addEventListener('input', () => { mine(); S[i ? 'ty' : 'tx'] = s.value / 1000; if (S.m === 'xy') level(); }));
   tabs.forEach(b => b.addEventListener('click', () => { set({ m: b.dataset.m, ph: S.ph }, true); }));
   const chips = $$('.seven button');
-  const seven = () => chips.forEach((b, i) => b.setAttribute('aria-pressed', !S.strips && S.ph === i));
-  chips.forEach((b, i) => b.addEventListener('click', () => { const all = !S.strips && S.ph === i; S.strips = all; if (all) S.ph = 0; else S.ph = i; seven(); wake(); }));
+  const seven = () => chips.forEach((b, i) => b.setAttribute('aria-pressed', S.pick === i));
+  chips.forEach((b, i) => b.addEventListener('click', () => { S.pick = S.pick === i ? -1 : i; S.ph = Math.max(0, S.pick); seven(); wake(); }));
   document.addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b) { set({ ph: S.ph, ...JSON.parse(b.dataset.do) }, true); } });
 
   /* ---------- the visitor's own sound: a microphone or a file, on the same screen; nothing leaves the browser ---------- */
@@ -350,15 +351,30 @@
   });
 
   /* ---------- the text works the screen ---------- */
-  const steps = [...document.querySelectorAll('[data-set]')]; let at = -1;
+  const steps = [...document.querySelectorAll('[data-set]')], small = () => innerWidth < 900; let at = -1, jump = 0;
+  const guide = document.querySelector('.guide'), marks = [...guide.querySelectorAll('a')], here = guide.querySelector('.here'), run = document.querySelector('.run'), desk = $('.desk');
+  function go(i) { at = i; steps.forEach((s, k) => s.classList.toggle('now', k === i)); root.classList.toggle('first', !i); set(JSON.parse(steps[i].dataset.set)); }
   function where() {
-    const small = innerWidth < 900, line = small ? innerHeight * .72 : innerHeight * .5; let best = 0; steps.forEach((s, i) => { if (s.getBoundingClientRect().top < line) best = i; });
-    if (best !== at) { at = best; steps.forEach((s, i) => s.classList.toggle('now', i === at)); root.classList.toggle('first', !at); set(JSON.parse(steps[at].dataset.set)); }
+    const line = innerHeight * (small() ? .72 : .5), tops = steps.map(s => s.getBoundingClientRect()); let best = 0; tops.forEach((r, i) => { if (r.top < line) best = i; });
+    if (best !== at && !jump) go(best);
+    // the guide: what has been read is filled, the present one as far as it has come
+    marks.forEach((a, i) => { const r = tops[i + 1]; a.style.setProperty('--f', clamp((line - r.top) / r.height).toFixed(3)); if (i + 1 === at) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); });
+    here.firstChild.textContent = at ? String(at).padStart(2, '0') + ' / ' + marks.length : ''; if (here.dataset.at !== String(at)) { here.dataset.at = at; here.lastChild.innerHTML = at ? marks[at - 1].innerHTML : ''; }
+    // under the title the screen is as large as the window leaves room for; it grows to its full size as it docks
+    let k = 1; if (!small() && H) { const from = run.getBoundingClientRect().top + scrollY, to = parseFloat(getComputedStyle(root).top) || 0, k0 = clamp((innerHeight - from - 128) / H, .5, 1); k = mix(k0, 1, clamp(scrollY / Math.max(1, from - to))); }
+    big = k; face.style.transform = k < 1 ? `scale(${k.toFixed(4)})` : ''; desk.style.transform = k < 1 ? `translateY(${(-(1 - k) * H).toFixed(1)}px)` : '';
   }
+  function land(i, soft) {                                               // the guide goes straight there: the steps passed on the way do not play
+    const s = steps[i], r = s.getBoundingClientRect(), y = scrollY + (small() ? r.top - root.getBoundingClientRect().height - guide.offsetHeight : r.top + r.height / 2 - innerHeight / 2);
+    go(i); clearTimeout(jump); const rest = () => { clearTimeout(jump); jump = setTimeout(() => { jump = 0; where(); }, 160); }; jump = 1; rest(); addEventListener('scroll', function f() { if (jump) rest(); else removeEventListener('scroll', f); }, { passive: true });
+    scrollTo({ top: y, behavior: soft && !calm.matches ? 'smooth' : 'auto' });
+  }
+  marks.forEach((a, i) => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', a.hash); land(i + 1, true); }));
   addEventListener('scroll', where, { passive: true }); addEventListener('resize', where);
   new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; if (seen) wake(); else if (on) sound(false); }).observe(face);
   new ResizeObserver(size).observe(face); document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
   cv.addEventListener('webglcontextlost', () => document.documentElement.classList.remove('live'));
   document.documentElement.classList.add('live'); produce(SR / 2); r1 = wi; size(); where();
-  window.__scope = { S, set, step, L, R, produce, get wi() { return wi; }, get mode() { return S.m; } };
+  const want = marks.findIndex(a => a.hash === location.hash); if (want >= 0) requestAnimationFrame(() => land(want + 1));
+  window.__scope = { S, set, step, L, R, produce, get wi() { return wi; }, get at() { return at; }, get mode() { return S.m; } };
 })();

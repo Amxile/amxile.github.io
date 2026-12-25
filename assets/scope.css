@@ -1,4 +1,4 @@
-/* /rinko/: one screen that stays while the text works it. Twelve columns, two left edges, four sizes of type (136, 32, 16,
+/* /rinko/: one screen that stays while the text works it. Twelve columns, two left edges, four sizes of type (the title across the page, 32, 16,
    13; phone 24 for 32), four distances (8, 24, 72, 144). Rules only in the tables at the end. Gold is for what can be pressed. */
 :root { --gold: #d8c9a0; --edge: clamp(22px, 4.45vw, 64px); }
 html { scroll-padding-top: 24px; }
@@ -9,7 +9,8 @@ p { margin: 0 0 14px; } h1, h2, h3 { font-weight: normal; margin: 0; }
 [data-l] .page .zh, [data-l] .bar .zh { font-family: 'S1', 'BORA TC', 'Cubic11', sans-serif; font-size: inherit; line-height: inherit; letter-spacing: inherit; margin: 0; }
 .txt { font-size: 15px; line-height: 1.95; } [data-l=zh] .txt { font-size: 16px; line-height: 1.95; letter-spacing: .02em; }
 .page .h { color: var(--paper); }
-.h { font-size: 30px; line-height: 1.35; letter-spacing: 0; margin-bottom: 16px; } [data-l=zh] .h { font-size: 32px; line-height: 1.4; letter-spacing: 0; }
+.h { font-size: clamp(22px, 2.5vw, 30px); line-height: 1.35; letter-spacing: 0; margin-bottom: 16px; text-wrap: balance; } [data-l=zh] .h { font-size: clamp(24px, 2.7vw, 32px); line-height: 1.4; letter-spacing: 0; word-break: keep-all; }
+.txt { text-wrap: pretty; }
 .sm { font-size: 13px; line-height: 1.8; color: #a8a294; letter-spacing: .03em; }
 
 .bar { display: flex; align-items: center; gap: 24px; height: 72px; font-size: 13px; }
@@ -21,14 +22,20 @@ figure { margin: 0; } figcaption { color: var(--dim); } [hidden] { display: none
 
 /* the run: text in four columns, the screen in eight */
 .run { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px;
-  --fh: min((min(100vw, 1680px) - 2 * var(--edge)) * .4965, 100vh - 190px); --top: max(24px, (100vh - var(--fh) - 128px) / 2); }
+  --fh: min((min(100vw, 1680px) - 2 * var(--edge)) * .4965, 100vh - 212px); --top: max(60px, (100vh + 44px - var(--fh) - 128px) / 2); }
 .steps { grid-column: 1 / 5; grid-row: 1; position: relative; z-index: 1; }
 .stage { grid-column: 5 / 13; grid-row: 1; position: sticky; top: var(--top); align-self: start; padding: 0 0 24px; }
 .steps > section { display: flex; flex-direction: column; justify-content: center; min-height: 68vh; min-height: 68svh; padding: 24px 0; border: 0; gap: 0; }
-.steps > .hero { min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); justify-content: flex-start; padding-top: 24px; }
+.steps > .hero { min-height: 100vh; min-height: 100svh; justify-content: flex-start; padding-top: 32px; }
+.steps > section:not(.hero) { counter-increment: step; } .steps > section:not(.hero)::before { content: counter(step, decimal-leading-zero) ' / 10'; font-size: 13px; line-height: 20px; color: #a8a294; margin-bottom: 16px; } .steps { counter-reset: step; }
 .steps > .tall { min-height: 100vh; }
-.hero h1 { font-size: min(8.9vw, 150px); line-height: 1; letter-spacing: 0; margin: 0 0 24px -.04em; }
-.hero h1 span { display: block; } .hero .ja { font-family: 'Cubic11', monospace; font-size: 22px; line-height: 1.5; letter-spacing: 0; margin-bottom: 72px; }
+.title { --w: min(100vw, 1680px) - 2 * var(--edge); font-size: min(calc((var(--w)) / 5.79), 27vh); line-height: 1; letter-spacing: 0; margin: 0 0 20px -.01em; white-space: nowrap; }
+
+/* where you are: ten steps, filled as they are read */
+.guide { position: sticky; top: 0; z-index: 3; background: var(--ink); height: 44px; } .guide ol { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); column-gap: 8px; list-style: none; margin: 0; padding: 0; } .guide li { margin: 0; padding: 0; }
+.guide a { display: block; border: 0; height: 44px; padding: 12px 0 0; font-size: 13px; line-height: 20px; letter-spacing: 0; color: #a8a294; white-space: nowrap; background: linear-gradient(var(--paper), var(--paper)) 0 6px / calc(var(--f, 0) * 100%) 2px no-repeat, linear-gradient(#4a4740, #4a4740) 0 6px / 100% 2px no-repeat; }
+.guide a:hover, .guide a[aria-current] { color: var(--paper); } .here { display: none; }
+.hero .ja { font-family: 'Cubic11', monospace; font-size: 22px; line-height: 1.5; letter-spacing: 0; margin-bottom: 40px; } .desktop { margin: 24px 0 0; }
 .live .steps > section:not(.now) > * { opacity: .5; } .live .steps > section > * { transition: opacity .3s; }
 
 /* words that work the screen */
@@ -37,7 +44,7 @@ figure { margin: 0; } figcaption { color: var(--dim); } [hidden] { display: none
 html:not(.live) .do { border: 0; cursor: default; }
 
 /* the screen */
-.face { position: relative; aspect-ratio: 4 / 3; max-height: calc(100vh - 190px); max-height: calc(100svh - 190px); width: 100%; touch-action: pan-y; cursor: crosshair; user-select: none; -webkit-user-select: none; display: none; }
+.face { position: relative; aspect-ratio: 4 / 3; max-height: calc(100vh - 212px); max-height: calc(100svh - 212px); width: 100%; transform-origin: 50% 0; touch-action: pan-y; cursor: crosshair; user-select: none; -webkit-user-select: none; display: none; }
 .live .face { display: block; } .live .still { display: none; }
 .face canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
 .stage[data-on=turn] .face, .stage[data-on=seven] .face { cursor: default; }
@@ -57,8 +64,8 @@ html:not(.live) .do { border: 0; cursor: default; }
 .val { display: grid; grid-template-columns: 1fr auto; font-size: 13px; line-height: 20px; position: relative; } .val span { color: #a8a294; } .val output { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .val input { grid-column: 1 / -1; appearance: none; -webkit-appearance: none; width: 100%; height: 24px; margin: 0; background: linear-gradient(var(--gold), var(--gold)) 0 50% / var(--v, 50%) 1px no-repeat, linear-gradient(#4a4740, #4a4740) 0 50% / 100% 1px no-repeat; cursor: ew-resize; border-radius: 0; }
 .val input::-webkit-slider-thumb { -webkit-appearance: none; width: 3px; height: 15px; background: var(--gold); border: 0; border-radius: 0; } .val input::-moz-range-thumb { width: 3px; height: 15px; background: var(--gold); border: 0; border-radius: 0; } .val input:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
-.seven { position: absolute; inset: 48px 0 auto; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; }
-.seven button { appearance: none; background: none; border: 0; border-top: 1px solid transparent; border-radius: 0; padding: 6px 0; margin: 0; color: var(--paper); font: inherit; font-size: 15px; line-height: 1.5; text-align: center; cursor: pointer; letter-spacing: 0; } .seven button:hover, .seven button[aria-pressed=true] { color: var(--gold); } .seven button[aria-pressed=true] { border-top-color: var(--gold); } .seven small { display: block; font-size: 13px; color: #a8a294; } .seven i { font-style: normal; }
+.seven small { line-height: 1.35; } .seven { position: absolute; inset: 48px 0 auto; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0; }
+.seven button { appearance: none; background: none; border: 0; border-top: 1px solid transparent; border-radius: 0; padding: 6px 0; margin: 0; color: var(--paper); font: inherit; font-size: 15px; line-height: 1.5; text-align: center; cursor: pointer; letter-spacing: 0; } .seven button:hover, .seven button[aria-pressed=true] { color: var(--gold); } .seven button[aria-pressed=true] { border-top-color: var(--gold); } .seven small { display: block; font-size: 13px; color: #a8a294; } 
 .still { width: 100%; height: auto; display: block; margin-top: 24px; background: #000; }
 
 .own { margin-top: 24px; } html:not(.live) .own { display: none; } .own p:first-child { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -90,12 +97,14 @@ html:not(.live) .stage { display: none; } html:not(.live) .steps { grid-column: 
 
 @media (max-width: 899px) {
   body { font-size: 15px; } .bar { height: 60px; gap: 16px; } .bar .home span { display: none; }
-  .run { display: block; } .stage { top: 0; margin: 0 calc(var(--edge) * -1); padding: 0 0 10px; background: var(--ink); z-index: 2; border-bottom: 1px solid var(--rule); }
+  .run { display: block; } .stage { top: 44px; margin: 0 calc(var(--edge) * -1); padding: 0 0 10px; background: var(--ink); z-index: 2; border-bottom: 1px solid var(--rule); }
   .face { aspect-ratio: 39 / 26; max-height: 42vh; max-height: 42svh; }
   .desk { height: 90px; padding: 6px var(--edge) 0; } .modes { gap: 0; justify-content: space-between; } .modes button, [data-l] .modes button .zh { font-size: 12px; letter-spacing: 0; } [data-l=zh] .modes button .zh { font-size: 14px; } .vals { gap: 20px; margin-top: 2px; } .val { font-size: 12px; } .snd { right: var(--edge); top: 6px; font-size: 12px; letter-spacing: 0; } [data-l=zh] .snd .zh { font-size: 14px; } .modes { padding-right: 84px; }
-  .seven { inset: 36px 0 auto; } .seven button { font-size: 13px; padding: 3px 0; line-height: 1.4; } .seven small { font-size: 12px; letter-spacing: 0; line-height: 1.35; } .seven small i { display: none; }
+  .seven { inset: 36px 0 auto; } .seven button { font-size: 13px; padding: 3px 0; line-height: 1.4; } .seven small { font-size: 12px; letter-spacing: 0; line-height: 1.35; }
   .steps > section, .steps > .tall { min-height: 48vh; min-height: 48svh; justify-content: flex-start; padding: 40px 0 24px; } .steps > .hero { min-height: 0; padding: 32px 0 72px; } .steps > section:last-child { min-height: 46svh; }
-  .phone { display: block; } .hero h1 { font-size: min(23.5vw, 128px); margin-bottom: 12px; } .hero .ja { margin-bottom: 32px; }
+  .phone { display: block; } .desktop { display: none; } .title { margin-bottom: 8px; }
+  .guide { margin: 0 calc(var(--edge) * -1); padding: 0 var(--edge); } .guide ol { column-gap: 4px; } .guide a span { display: none !important; } .guide a { background-position: 0 8px; } .here { display: flex; gap: 12px; position: absolute; left: var(--edge); top: 18px; font-size: 13px; line-height: 20px; pointer-events: none; } .here b { font-weight: normal; color: #a8a294; } .here i { font-style: normal; }
+  .steps > section:not(.hero)::before { display: none; } .hero .ja { margin-bottom: 32px; }
   .h, [data-l=zh] .h { font-size: 24px; margin-bottom: 12px; } .lab { font-size: 12px; }
   .after { padding-top: 56px; } .after > section { display: block; padding-bottom: 88px; } .after > section > h2, [data-l=zh] .after > section > h2 { margin-bottom: 24px; font-size: 24px; } .fn > div { display: block; } .fn dt { color: #a8a294; } .err3 > div { display: block; } .err3 > div > :first-child { margin-bottom: 12px; }
   .real { margin: 0 calc(var(--edge) * -1); } .real figcaption, .next { padding: 0 var(--edge); } .num { font-size: 96px; }

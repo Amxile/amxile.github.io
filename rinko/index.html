@@ -27,9 +27,11 @@
 <header class="bar">
   <a class="home" href="/"><img src="/assets/seal.svg" alt="BUREAU OF OBSERVATION"><span>BORA RES 51R INST 1897</span></a>
   <span class="lang" role="group" aria-label="LANGUAGE" translate="no"><button type="button" value="en">EN</button><button type="button" value="zh">中文</button></span>
-  <a class="go" href="/rinko/scope/"><span lang="en">OPEN</span><span class="zh" lang="zh-Hant">開啟</span></a>
 </header>
 <main class="page">
+<div class="show">
+  <h1 class="title">RINKŌ SCOPE</h1>
+  <nav class="guide" aria-label="ON THIS PAGE"><div class="here" aria-hidden="true"><b></b><i></i></div><ol><li><a href="#spot"><span lang="en">SPOT</span><span class="zh" lang="zh-Hant">光點</span></a></li><li><a href="#bright"><span lang="en">BRIGHT</span><span class="zh" lang="zh-Hant">亮暗</span></a></li><li><a href="#sides"><span lang="en">SIDES</span><span class="zh" lang="zh-Hant">左右</span></a></li><li><a href="#interval"><span lang="en">INTERVAL</span><span class="zh" lang="zh-Hant">音程</span></a></li><li><a href="#noise"><span lang="en">NOISE</span><span class="zh" lang="zh-Hant">雜音</span></a></li><li><a href="#wave"><span lang="en">WAVE</span><span class="zh" lang="zh-Hant">波形</span></a></li><li><a href="#loudness"><span lang="en">LOUDNESS</span><span class="zh" lang="zh-Hant">響度</span></a></li><li><a href="#spectrum"><span lang="en">SPECTRUM</span><span class="zh" lang="zh-Hant">頻譜</span></a></li><li><a href="#phosphor"><span lang="en">PHOSPHOR</span><span class="zh" lang="zh-Hant">螢光粉</span></a></li><li><a href="#yours"><span lang="en">YOURS</span><span class="zh" lang="zh-Hant">您的聲音</span></a></li></ol></nav>
 <div class="run">
   <div class="stage" id="scope" data-on="">
     <div class="face">
@@ -50,67 +52,67 @@
           <label class="val"><span data-name></span><output></output><input type="range" min="0" max="1000" value="500"></label>
         </div>
       </div>
-      <div class="seven" role="group" aria-label="PHOSPHOR"><button type="button" aria-pressed="false">P31<small>0.34<i> MS</i></small></button><button type="button" aria-pressed="false">P20<small>0.23<i> MS</i></small></button><button type="button" aria-pressed="false">P7<small>0.31<i> MS</i></small></button><button type="button" aria-pressed="false">P11<small>0.27<i> MS</i></small></button><button type="button" aria-pressed="false">P4<small>0.32<i> MS</i></small></button><button type="button" aria-pressed="false">P12<small>210<i> MS</i></small></button><button type="button" aria-pressed="false">P14<small>0.44<i> MS</i></small></button></div>
+      <div class="seven" role="group" aria-label="PHOSPHOR"><button type="button" aria-pressed="false">P31<small><span lang="en">GREEN</span><span class="zh" lang="zh-Hant">綠</span></small></button><button type="button" aria-pressed="false">P20<small><span lang="en">YELLOW GREEN</span><span class="zh" lang="zh-Hant">黃綠</span></small></button><button type="button" aria-pressed="false">P7<small><span lang="en">BLUE→ YELLOW</span><span class="zh" lang="zh-Hant">藍→黃綠</span></small></button><button type="button" aria-pressed="false">P11<small><span lang="en">BLUE</span><span class="zh" lang="zh-Hant">藍</span></small></button><button type="button" aria-pressed="false">P4<small><span lang="en">WHITE</span><span class="zh" lang="zh-Hant">白</span></small></button><button type="button" aria-pressed="false">P12<small><span lang="en">ORANGE</span><span class="zh" lang="zh-Hant">橘</span></small></button><button type="button" aria-pressed="false">P14<small><span lang="en">VIOLET→ ORANGE</span><span class="zh" lang="zh-Hant">紫→橘</span></small></button></div>
     </div>
   </div>
 
   <div class="steps">
     <section class="hero" data-set='{"m":"xy","x":0,"y":0.5,"wait":3200,"then":{"m":"xy","x":0.8,"y":0.3,"auto":[null,[0.5,0.5],0.45]}}'>
-      <h1><span>RINKŌ</span><span>SCOPE</span></h1>
       <div class="ja" lang="ja">燐光観測鏡</div>
       <h2 class="h"><span lang="en">WHAT YOU HEAR IS WHAT YOU SEE.</span><span class="zh" lang="zh-Hant">聽到的，就是看到的。</span></h2>
       <div class="txt"><span lang="en">AN OSCILLOSCOPE FOR SOUND, MADE IN SOFTWARE. DRAG THE SCREEN AND THE SOUND CHANGES WITH THE PICTURE.</span><span class="zh" lang="zh-Hant">一台數位化的示波器，專門拿來看聲音。在螢幕上拖拖看，圖和聲音會一起變。</span></div>
+      <p class="desktop"><a class="go" href="/rinko/scope/"><span lang="en">OPEN RINKŌ SCOPE</span><span class="zh" lang="zh-Hant">開啟 RINKŌ SCOPE</span></a></p>
       <p class="phone sm"><span lang="en">RINKŌ SCOPE NEEDS CHROME ON A COMPUTER.</span><span class="zh" lang="zh-Hant">RINKŌ SCOPE 要用電腦的 Chrome 開。</span> <button type="button" class="do copy"><span lang="en">COPY THE ADDRESS</span><span class="zh" lang="zh-Hant">複製網址</span></button> <span class="ok" hidden><span lang="en">COPIED</span><span class="zh" lang="zh-Hant">已複製</span></span></p>
       <img class="still" src="/assets/rinko/xy.jpg" alt="RINKŌ SCOPE">
     </section>
-    <section class="tall" data-set='{"m":"xy","x":0.8,"y":0.3,"turn":1,"ph":0}'>
+    <section id="spot" class="tall" data-set='{"m":"xy","x":0.8,"y":0.3,"turn":1,"ph":0}'>
       <h3 class="h"><span lang="en">TWO SOUNDS PUSH ONE SPOT.</span><span class="zh" lang="zh-Hant">兩個聲道，推同一個光點。</span></h3>
       <div class="txt"><span lang="en">THIS IS THE SAME SCREEN, SEEN FROM THE SIDE. THE LEFT CHANNEL PUSHES THE SPOT SIDEWAYS, THE RIGHT CHANNEL UP AND DOWN. SLOWED DOWN HERE, SO THAT YOU CAN FOLLOW IT.<br><br>WE WANTED TO SEE THE SOUNDS WE WERE MAKING. MOST REAL OSCILLOSCOPES WE FOUND WERE USED UNITS OF UNKNOWN HISTORY, AND WE COULD NOT REPAIR ONE. SO WE MADE OUR OWN, FROM DATA ON OLD CATHODE-RAY TUBES.</span><span class="zh" lang="zh-Hant">同一個螢幕，從側面看進去。左聲道推左右，右聲道推上下。這裡放慢了，眼睛才跟得上。<br><br>會做這台，是因為想看見自己做的聲音。本來要買一台真的示波器，但找到的多半是來路不明的二手機，壞了也不會修，就決定照老映像管的資料自己做。</span></div>
       <img class="still" src="/assets/rinko/gonio.jpg" loading="lazy" alt="">
     </section>
-    <section data-set='{"m":"xy","x":0.2,"y":0.05,"lum":0.022,"auto":[null,[0.055,0.02],0.6]}'>
+    <section id="bright" data-set='{"m":"xy","x":0.2,"y":0.05,"lum":0.022,"auto":[null,[0.055,0.02],0.6]}'>
       <h3 class="h"><span lang="en">WHERE IT SLOWS DOWN, IT IS BRIGHT.</span><span class="zh" lang="zh-Hant">走得慢，線就亮。</span></h3>
       <div class="txt"><span lang="en">THE SPOT TURNS AROUND AT THE ENDS AND STAYS THERE LONGER. IN BETWEEN IT RUSHES, AND THE LINE IS DIM.</span><span class="zh" lang="zh-Hant">光點在兩頭轉彎，慢下來，停得比較久，所以亮。中間衝過去，就暗。</span></div>
       <img class="still" src="/assets/rinko/two.jpg" loading="lazy" alt="">
     </section>
-    <section data-set='{"m":"gonio","x":0.5,"y":1}'>
+    <section id="sides" data-set='{"m":"gonio","x":0.5,"y":1}'>
       <h3 class="h"><span lang="en">LEFT AND RIGHT THE SAME: UPRIGHT.</span><span class="zh" lang="zh-Hant">左右一樣：直的。</span></h3>
       <div class="txt"><span lang="en">A VOICE IN THE MIDDLE OF A SONG LOOKS LIKE THIS. TURN ONE SIDE DOWN AND IT LEANS: <button type="button" class="do" data-do='{"m":"gonio","x":0,"y":1}'>LEFT ONLY</button>, <button type="button" class="do" data-do='{"m":"gonio","x":1,"y":1}'>RIGHT ONLY</button>.</span><span class="zh" lang="zh-Hant">歌裡站在正中間的人聲，就長這樣。關掉一邊，線會歪過去：<button type="button" class="do" data-do='{"m":"gonio","x":0,"y":1}'>只有左邊</button>、<button type="button" class="do" data-do='{"m":"gonio","x":1,"y":1}'>只有右邊</button>。</span></div>
       <img class="still" src="/assets/rinko/same.jpg" loading="lazy" alt="">
     </section>
-    <section data-set='{"m":"gonio","x":0.5,"y":0.5}'>
+    <section id="interval" data-set='{"m":"gonio","x":0.5,"y":0.5}'>
       <h3 class="h"><span lang="en">A NOTE ON EACH SIDE: A KNOT.</span><span class="zh" lang="zh-Hant">左右各一個音：打成結。</span></h3>
       <div class="txt"><span lang="en">THE TWO NOTES ARE 2:3, A FIFTH. OTHER INTERVALS TIE OTHER KNOTS: <button type="button" class="do" data-do='{"m":"xy","x":0.4,"y":0.3}'>4:5</button>, <button type="button" class="do" data-do='{"m":"xy","x":0.6,"y":0.3}'>3:4</button>, <button type="button" class="do" data-do='{"m":"xy","x":1,"y":0.3}'>1:2</button>.</span><span class="zh" lang="zh-Hant">這兩個音是 2 比 3，也就是五度。換一個音程，結就不一樣：<button type="button" class="do" data-do='{"m":"xy","x":0.4,"y":0.3}'>4:5</button>、<button type="button" class="do" data-do='{"m":"xy","x":0.6,"y":0.3}'>3:4</button>、<button type="button" class="do" data-do='{"m":"xy","x":1,"y":0.3}'>1:2</button>。</span></div>
       <img class="still" src="/assets/rinko/two.jpg" loading="lazy" alt="">
     </section>
-    <section data-set='{"m":"gonio","x":0.5,"y":0}'>
+    <section id="noise" data-set='{"m":"gonio","x":0.5,"y":0}'>
       <h3 class="h"><span lang="en">NOISE, LIKE A CYMBAL: IT SCATTERS.</span><span class="zh" lang="zh-Hant">像鈸那樣的雜音：散開。</span></h3>
       <div class="txt"><span lang="en">NOTHING REPEATS, SO NO FIGURE FORMS. EVERY HIT OPENS UP AND DIES AWAY.</span><span class="zh" lang="zh-Hant">沒有重複的東西，就畫不成圖形。每敲一下，散開，再收回去。</span></div>
       <img class="still" src="/assets/rinko/noise.jpg" loading="lazy" alt="">
     </section>
-    <section data-set='{"m":"sweep","x":0,"y":0.4,"drum":1}'>
+    <section id="wave" data-set='{"m":"sweep","x":0,"y":0.4,"drum":1}'>
       <h3 class="h"><span lang="en">A DRUM COMES IN: IT JUMPS.</span><span class="zh" lang="zh-Hant">鼓進來：整條線跳起來。</span></h3>
       <div class="txt"><span lang="en">THE SWEEP DRAWS THE WAVEFORM FROM LEFT TO RIGHT. WITHOUT THE DRUM IT SHOWS THE SHAPE OF A SOUND: <button type="button" class="do" data-do='{"m":"sweep","x":0,"y":0.4}'>SINE</button>, <button type="button" class="do" data-do='{"m":"sweep","x":0.333,"y":0.4}'>TRIANGLE</button>, <button type="button" class="do" data-do='{"m":"sweep","x":0.667,"y":0.4}'>SQUARE</button>, <button type="button" class="do" data-do='{"m":"sweep","x":1,"y":0.4}'>SAWTOOTH</button>.</span><span class="zh" lang="zh-Hant">「掃描」把波形從左畫到右。沒有鼓的時候，看得到聲音本來的形狀：<button type="button" class="do" data-do='{"m":"sweep","x":0,"y":0.4}'>正弦波</button>、<button type="button" class="do" data-do='{"m":"sweep","x":0.333,"y":0.4}'>三角波</button>、<button type="button" class="do" data-do='{"m":"sweep","x":0.667,"y":0.4}'>方波</button>、<button type="button" class="do" data-do='{"m":"sweep","x":1,"y":0.4}'>鋸齒波</button>。</span></div>
       <img class="still" src="/assets/rinko/sweep.jpg" loading="lazy" alt="">
     </section>
-    <section data-set='{"m":"loud","x":0.4,"y":0.62,"auto":[null,[0.62,0.3],0.9]}'>
+    <section id="loudness" data-set='{"m":"loud","x":0.4,"y":0.62,"auto":[null,[0.62,0.3],0.9]}'>
       <h3 class="h"><span lang="en">LOUDER: THE LINE CLIMBS.</span><span class="zh" lang="zh-Hant">越大聲，線越高。</span></h3>
       <div class="txt"><span lang="en">LOUDNESS OVER THE LAST TWELVE SECONDS, IN LUFS, THE UNIT OF BROADCAST AND STREAMING. THE BRIGHT LINE IS THE MOMENT, THE DIM ONE THE LAST THREE SECONDS.</span><span class="zh" lang="zh-Hant">「響度」畫的是最近 12 秒有多大聲，單位是廣播和串流用的 LUFS。亮的線是當下，暗的線是最近 3 秒。</span></div>
       <img class="still" src="/assets/rinko/loud.jpg" loading="lazy" alt="">
     </section>
-    <section data-set='{"m":"spec","x":0.3,"y":0.6,"auto":[null,[0.55,0.35],0.7]}'>
+    <section id="spectrum" data-set='{"m":"spec","x":0.3,"y":0.6,"auto":[null,[0.55,0.35],0.7]}'>
       <h3 class="h"><span lang="en">LOW ON THE LEFT, HIGH ON THE RIGHT.</span><span class="zh" lang="zh-Hant">左邊低音，右邊高音。</span></h3>
       <div class="txt"><span lang="en">THE SPECTRUM TAKES THE SOUND APART. NEW SOUND COMES IN AT THE FRONT, OLD SOUND MOVES BACK, AND A SONG BECOMES A MOUNTAIN RANGE.</span><span class="zh" lang="zh-Hant">「頻譜」把聲音拆開。新的聲音在前面，舊的往後退，一首歌會變成一座山。</span></div>
       <img class="still" src="/assets/rinko/spec.jpg" loading="lazy" alt="">
     </section>
-    <section class="tall" data-set='{"m":"sweep","x":0,"y":0.85,"strips":1,"seven":1}'>
+    <section id="phosphor" class="tall" data-set='{"m":"sweep","x":0,"y":0.85,"strips":1,"seven":1}'>
       <h3 class="h"><span lang="en">ONE SOUND, SEVEN PHOSPHORS.</span><span class="zh" lang="zh-Hant">同一個聲音，七種螢光粉。</span></h3>
-      <div class="txt"><span lang="en">THE PHOSPHOR IS THE COATING THAT LIGHTS UP. EACH KIND HAS ITS OWN COLOUR AND ITS OWN AFTERGLOW. P7 AND P14 FLASH IN ONE COLOUR AND FADE IN ANOTHER.<br><br>PICK ONE, AND THE SCREEN KEEPS IT. THE NUMBER IS HOW LONG THE FLASH TAKES TO FALL TO A TENTH, IN MILLISECONDS. THE AFTERGLOW STAYS LONGER.</span><span class="zh" lang="zh-Hant">螢光粉是映像管上會發光的那層粉。每一種的顏色和餘暉都不同。P7 和 P14 會先閃一種顏色，再留下另一種。<br><br>挑一種，螢幕就會換成它。下面的數字，是那一下閃光掉到十分之一要幾毫秒；後面拖著的餘暉更久。</span></div>
+      <div class="txt"><span lang="en">THE PHOSPHOR IS THE COATING THAT LIGHTS UP. EACH KIND HAS ITS OWN COLOUR AND ITS OWN AFTERGLOW. HERE THE SOUND COMES ONCE EVERY THREE SECONDS. MOST OF THEM GO DARK AT ONCE. P7 AND P14 CHANGE COLOUR AND FADE SLOWLY.<br><br>PICK ONE, AND THE SCREEN KEEPS IT FROM HERE ON.</span><span class="zh" lang="zh-Hant">螢光粉是映像管上會發光的那層粉，每一種的顏色和餘暉都不同。這裡每三秒響一次：大部分馬上就暗了，P7 和 P14 會換一個顏色，再慢慢退掉。<br><br>挑一種，接下來的螢幕就用它。</span></div>
       <img class="still" src="/assets/rinko/phosphors.jpg" loading="lazy" alt="">
     </section>
-    <section class="tall" data-set='{"m":"gonio","x":0.5,"y":0.5}'>
-      <h3 class="h"><span lang="en">NOW YOUR OWN SOUND.</span><span class="zh" lang="zh-Hant">換你的聲音。</span></h3>
-      <div class="txt"><span lang="en">PLAY YOUR INSTRUMENT, SAY SOMETHING, OR PUT ON A SONG. IT IS DRAWN ON THIS SAME SCREEN, IN THE PHOSPHOR YOU PICKED.</span><span class="zh" lang="zh-Hant">彈你的樂器、說句話，或放一首歌，都會畫在同一個螢幕上，用你剛才挑的螢光粉。</span></div>
+    <section id="yours" class="tall" data-set='{"m":"gonio","x":0.5,"y":0.5}'>
+      <h3 class="h"><span lang="en">NOW YOUR OWN SOUND.</span><span class="zh" lang="zh-Hant">換您的聲音。</span></h3>
+      <div class="txt"><span lang="en">PLAY YOUR INSTRUMENT, SAY SOMETHING, OR PUT ON A SONG. IT IS DRAWN ON THIS SAME SCREEN, IN THE PHOSPHOR YOU PICKED.</span><span class="zh" lang="zh-Hant">彈您的樂器、說句話，或放一首歌，都會畫在同一個螢幕上，用您剛才挑的螢光粉。</span></div>
       <div class="own">
         <p><button type="button" class="pickme" data-own="mic" aria-pressed="false"><span lang="en">MICROPHONE</span><span class="zh" lang="zh-Hant">麥克風</span></button><button type="button" class="pickme" data-own="file" aria-pressed="false"><span lang="en">AUDIO FILE</span><span class="zh" lang="zh-Hant">音檔</span></button><input type="file" accept="audio/*" hidden></p>
         <p class="sm" role="status"><span data-say="safe"><span lang="en">THE SOUND STAYS IN YOUR BROWSER. NOTHING IS UPLOADED.</span><span class="zh" lang="zh-Hant">聲音只留在您的瀏覽器裡，不會上傳。</span></span><span data-say="wait" hidden><span lang="en">READING THE FILE.</span><span class="zh" lang="zh-Hant">正在讀音檔。</span></span><span data-say="mic" hidden><span lang="en">LISTENING. PRESS MICROPHONE AGAIN TO STOP.</span><span class="zh" lang="zh-Hant">正在聽。再按一次「麥克風」就停。</span></span><span data-say="file" hidden><span lang="en">PLAYING. PRESS AUDIO FILE AGAIN TO STOP.</span><span class="zh" lang="zh-Hant">正在播。再按一次「音檔」就停。</span></span><span data-say="nomic" hidden><span lang="en">THE BROWSER DID NOT GIVE A MICROPHONE. ALLOW IT FOR THIS PAGE, OR TRY A FILE.</span><span class="zh" lang="zh-Hant">瀏覽器沒有開放麥克風。請允許這一頁使用，或改放音檔。</span></span><span data-say="nofile" hidden><span lang="en">THIS FILE COULD NOT BE READ. TRY WAV, MP3 OR M4A.</span><span class="zh" lang="zh-Hant">這個檔案讀不出來。試試 WAV、MP3 或 M4A。</span></span></p>
@@ -120,6 +122,7 @@
   </div>
 </div>
 
+</div>
 <div class="after">
   <section>
     <figure class="real"><video src="/assets/rinko/gonio.mp4" poster="/assets/rinko/gonio.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="RINKŌ SCOPE"></video>
