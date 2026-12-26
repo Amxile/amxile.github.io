@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BUREAU OF OBSERVATION</title>
 <meta name="theme-color" content="#0b0b0a">
-<meta name="description" content="RINKŌ SCOPE is open: an oscilloscope for sound, made in software, free to use in the browser. Made by SUSAKU COMPANY LIMITED, in use at the Bureau of Observation.">
+<meta name="description" content="Two instruments, free to use in the browser: RINKŌ SCOPE, an oscilloscope for sound, and KATACHI OSCILLATOR, which plays a shape as a sound. Made by SUSAKU COMPANY LIMITED, in use at the Bureau of Observation.">
 <link rel="canonical" href="https://bureauofobservation.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="BUREAU OF OBSERVATION">
@@ -266,17 +266,17 @@ h1[lang=en] { margin-bottom: 12px; }
   </header>
 
   <section class="hero">
-    <p class="kick">INST 1897 · MADE BY SUSAKU COMPANY LIMITED · IN SERVICE</p>
-    <h1 lang="en">RINKŌ SCOPE IS IN SERVICE.</h1>
-    <h1 class="h1zh" lang="zh-Hant">RINKŌ SCOPE 已啟用</h1>
-    <p class="lede" lang="en">AN OSCILLOSCOPE FOR SOUND, MADE IN SOFTWARE. FREE. OPEN IT IN CHROME ON A COMPUTER.</p>
-    <p class="lede zh" lang="zh-Hant">數位化的示波器，看聲音用的。免費，用電腦的 Chrome 打開就能用。</p>
-    <p class="open"><a class="go" href="/rinko/scope/"><span lang="en">OPEN RINKŌ SCOPE</span><span class="zh" lang="zh-Hant">開啟儀器</span></a><a class="read" href="/rinko/"><span lang="en">READ FIRST</span><span class="zh" lang="zh-Hant">先看說明</span></a></p>
+    <p class="kick">MADE BY SUSAKU COMPANY LIMITED · IN SERVICE</p>
+    <h1 lang="en">TWO INSTRUMENTS ARE IN SERVICE.</h1>
+    <h1 class="h1zh" lang="zh-Hant">兩台儀器已啟用</h1>
+    <p class="lede" lang="en">RINKŌ SCOPE IS AN OSCILLOSCOPE FOR LOOKING AT SOUND. KATACHI OSCILLATOR PLAYS A WORD, A FACE OR AN OBJECT AS A SOUND. BOTH ARE FREE, IN CHROME ON A COMPUTER.</p>
+    <p class="lede zh" lang="zh-Hant">RINKŌ 是看聲音用的示波器；KATACHI 會把字、臉或東西變成聲音。都免費，用電腦的 Chrome 打開就能用。</p>
+    <p class="open"><a class="go" href="/rinko/">RINKŌ SCOPE</a><a class="go" href="/katachi/">KATACHI OSCILLATOR</a></p>
 
     <div class="form" id="form">
       <div class="stamp">INGESTED</div>
       <form id="f" novalidate>
-        <p class="next"><span lang="en">TWO MORE ARE NOT OPEN YET. LEAVE AN ADDRESS AND WE WILL WRITE WHEN THEY ARE.</span><span class="zh" lang="zh-Hant">另外兩台還沒開放。留下信箱，開放時通知您。</span></p>
+        <p class="next"><span lang="en">A THIRD IS NOT OPEN YET. LEAVE AN ADDRESS AND WE WILL WRITE WHEN IT IS.</span><span class="zh" lang="zh-Hant">第三台還沒開放。留下信箱，開放時通知您。</span></p>
         <div class="lbl"><span lang="en">RECEIVING ADDRESS</span><span class="zh" lang="zh-Hant">您的信箱</span></div>
         <div class="hp" aria-hidden="true"><label>LEAVE EMPTY <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
       <div class="field"><span>&gt;</span><input type="email" id="email" placeholder="name@example.com" autocomplete="email" inputmode="email" required></div>
@@ -318,7 +318,8 @@ h1[lang=en] { margin-bottom: 12px; }
       <div class="cls zh" lang="ja">形状発振器（試作）</div>
       <p lang="en">SHOW THE CAMERA A SHAPE AND IT PLAYS THAT SHAPE AS A SOUND.</p>
       <p class="zh" lang="zh-Hant">鏡頭看到什麼形狀，就發出什麼聲音。</p>
-      <div class="st">SEALED</div>
+      <a class="read" href="/katachi/oscillator/"><span lang="en">→ OPEN</span><span class="zh" lang="zh-Hant">→ 開啟儀器</span></a>
+      <div class="st on">IN SERVICE</div>
     </article>
     <article class="card x" id="x">
       <canvas class="pv" data-k="x"></canvas>
@@ -381,6 +382,7 @@ h1[lang=en] { margin-bottom: 12px; }
     'STATION <b>RES 51R</b> · EARTH · SOL',
     'INSTRUMENTS IN CUSTODY · <b>3</b>',
     'RINKŌ SCOPE · <b>IN SERVICE</b>',
+    'KATACHI OSCILLATOR · <b>IN SERVICE</b>',
     'AWAITING RECEIVING ADDRESS'
   ];
   var log = document.getElementById('log');
@@ -461,9 +463,8 @@ h1[lang=en] { margin-bottom: 12px; }
     arecibo(function () { shown = true; finish(); });
   });
 
-  // Previews. RINKŌ: an X-Y trace with afterglow. KATACHI: a shape on a 16-colour raster. Withheld: bars under noise.
+  // Previews. RINKŌ: an X-Y trace with afterglow. KATACHI: its eye on the plasma panel, dots lit or dark. Withheld: bars under noise.
   var pvs = [].slice.call(document.querySelectorAll('.pv'));
-  var EGA = ['#000000','#0000aa','#00aa00','#00aaaa','#aa0000','#aa00aa','#aa5500','#aaaaaa','#555555','#5555ff','#55ff55','#55ffff','#ff5555','#ff55ff','#ffff55','#ffffff'];
   function pvSize(c) { var w = c.clientWidth, h = Math.round(w * 9 / 16); if (c.width !== w * dpr) { c.width = w * dpr; c.height = h * dpr; } return [w, h]; }
   function preview(t) {
     pvs.forEach(function (c) {
@@ -493,8 +494,9 @@ h1[lang=en] { margin-bottom: 12px; }
         g.fillText('P31  0.5 V/DIV', gx, h - 5);
         g.textAlign = 'right'; g.fillText((220 * fa / 3).toFixed(1) + ' : 146.7 HZ', gx + gw, h - 5);
       } else if (k === 'katachi') {
-        var cols = 80, rows = 45, cw = w / cols, ch = h / rows; g.fillStyle = EGA[1]; g.fillRect(0, 0, w, h);
-        function px(xx, yy, c) { g.fillStyle = EGA[c]; g.fillRect(Math.floor(xx) * cw, Math.floor(yy) * ch, cw + .5, ch + .5); }
+        var cols = 128, rows = 72, cw = w / cols, ch = h / rows; g.fillStyle = '#0b0b0a'; g.fillRect(0, 0, w, h); g.fillStyle = '#ff7b00';
+        function px(xx, yy, c) { xx = Math.floor(xx); yy = Math.floor(yy); if (c === 0 || (c === 9 || c === 15) && ((xx + yy) & 1) || c === 3 && ((xx | yy) & 1)) return;   // no greys: a half tone is every second dot
+          g.fillRect((xx + .12) * cw, (yy + .12) * ch, cw * .8, ch * .8); }
         // the eye: lids, iris, pupil; it looks around and blinks
         var ex = cols * .36, ey = rows * .5, EW = cols * .28, EH = rows * .34;
         var bl = (s % 4.2) < .18 ? 1 - Math.abs((s % 4.2) - .09) / .09 : 0, open = 1 - bl;
@@ -516,7 +518,7 @@ h1[lang=en] { margin-bottom: 12px; }
         var prev = null;
         for (var k2 = 0; k2 < cols * .26; k2++) { var yv = Math.floor(rows * .5 + Math.sin(k2 * .55 + s * 4) * rows * .16 * (0.4 + .6 * open) + Math.sin(k2 * 1.7 + s * 6) * rows * .05);
           if (prev === null) prev = yv; for (var yz = Math.min(prev, yv); yz <= Math.max(prev, yv); yz++) px(cols * .69 + k2, yz, 10); prev = yv; }
-        var fs2 = Math.max(8, Math.round(w / 40)); g.font = fs2 + 'px S1, monospace'; g.textAlign = 'left'; g.fillStyle = EGA[11];
+        var fs2 = Math.max(8, Math.round(w / 40)); g.font = fs2 + 'px S1, monospace'; g.textAlign = 'left';
         g.fillText('EYE  ' + (open > .5 ? 'OPEN' : 'BLINK'), cw * 2, fs2 + 3);
         g.fillText('GAZE ' + (gzx >= 0 ? '+' : '-') + Math.abs(gzx).toFixed(2) + ' ' + (gzy >= 0 ? '+' : '-') + Math.abs(gzy).toFixed(2), cw * 2, h - 5);
         g.textAlign = 'right'; g.fillText('SHAPE > SOUND', w - cw * 2, h - 5);

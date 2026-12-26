@@ -194,6 +194,7 @@ if __name__ == '__main__':
     # rinko/scope (the instrument) and rinko/report carry their own fonts; they are not part of the site font.
     OWN_FONTS = {ROOT / 'rinko/scope', ROOT / 'rinko/report'}
     pages = [p for p in ROOT.rglob('*.html') if '.git' not in p.parts and p.parent not in OWN_FONTS]
+    pages.append(ROOT / 'tools/katachi-text.txt')     # the page about KATACHI is served from its own repository but uses these fonts
     text = ''.join(p.read_text(encoding='utf-8') for p in pages)
     cjk = ''.join(sorted(set(c for c in text if ord(c) >= 0x2E80 or c in '，。、：；「」（）·')))
     n = build_s1(ROOT / 'fonts/s1-v1.woff2')

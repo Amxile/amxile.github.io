@@ -1,14 +1,14 @@
 # bureauofobservation.com
 
 The website of the Bureau of Observation, served by GitHub Pages from this user-site repository under the custom domain in
-`CNAME`. Project sites of the same account appear under the same domain: `Amxile/katachi` is the KATACHI specimen page at
+`CNAME`. Project sites of the same account appear under the same domain: `Amxile/katachi` is KATACHI at
 `/katachi/` (the address inside every KATACHI QR code; it must keep working).
 
 ## Pages
 
 - `assets/lang.js`, `assets/lang.css`: one language at a time on `/`, `/rinko/` and the 404 page. Text in two languages is marked `lang="en"` and
   `lang="zh-Hant"`; names and catalogue codes carry neither and always show. `?lang=en` or `?lang=zh` in an address sets it.
-- `index.html`: the front page: RINKŌ SCOPE is open (`/rinko/scope/`); a visitor can leave an email address for the next instruments,
+- `index.html`: the front page: RINKŌ SCOPE and KATACHI OSCILLATOR are open; a visitor can leave an email address for the next instrument,
   posted to the Worker at `signal.bureauofobservation.com/register` (Cloudflare Worker `bora-signal` + D1; its code is in `signal/`).
   A KATACHI specimen link (format 1, `#1…`) that reaches the root is sent on to `/katachi/` with its fragment.
 - `records/index.html`: the former front page (masthead, the bureau, the station, records, the seal, sign-off strip). Unlinked
@@ -17,12 +17,14 @@ The website of the Bureau of Observation, served by GitHub Pages from this user-
 
 - `404.html`: a monitor that has lost its sync (raster deflected by brightness, H and V HOLD on the pointer); GitHub Pages serves it
   for any missing address.
-- `assets/share/`: the pictures shown when `/` and `/rinko/` are shared (1200 x 630).
+- `assets/share/`: the pictures shown when `/`, `/rinko/` and `/katachi/` are shared (1200 x 630).
 
 ## Where things are
 
 - `Amxile/amxile.github.io` (this repo, public): the website, and in `signal/` the sign-up receiver's code.
-- `Amxile/katachi` (public): KATACHI, served at `/katachi/`.
+- `Amxile/katachi` (public): KATACHI, served at `/katachi/`: the page about it, the specimen page (`specimen/`, where every
+  `/katachi/#1…` link goes) and the instrument (`oscillator/`). It uses this repo's `assets/` and `fonts/`; the characters of its
+  page are in `tools/katachi-text.txt`, so that the fonts hold them. Built in the private source repository.
 - `Amxile/bureau-of-observation` (private): the identity system (seal, station patch, rules).
 - The sign-up list itself: only in Cloudflare D1 `bora-signal`, never in git.
 
